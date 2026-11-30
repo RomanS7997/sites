@@ -825,7 +825,7 @@ footer.site{padding:60px 0 120px;border-top:1px solid var(--line);color:var(--mu
     $("#qBook").dataset.cls = cls;
     if (anim) { var o = $("#qOut"); o.classList.remove("pop"); void o.offsetWidth; o.classList.add("pop"); }
   }
-  $("#qBook").addEventListener("click", function () { var c = this.dataset.cls; if (c) $("#fClass").value = c; });
+  $("#qBook").addEventListener("click", function () { var c = this.dataset.cls; if (c) $("#fClass").value = c; $("#fLevel").value = sel.goal === "kid" ? "0" : sel.level; });
 
   // форма записи → WhatsApp
   var fClass = $("#fClass"), fLevel = $("#fLevel"), fDay = $("#fDay"), fTime = $("#fTime");
