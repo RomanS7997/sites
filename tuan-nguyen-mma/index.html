@@ -9,294 +9,343 @@
 <meta name="theme-color" content="#0b0b0d">
 <meta property="og:title" content="Tuấn Nguyễn MMA · Da Nang">
 <meta property="og:description" content="Muay Thai · Boxing · Kickboxing · MMA · BJJ · Kids Taekwondo · 72 Lê Cơ, Da Nang">
-<meta property="og:image" content="https://romans7997.github.io/sites/tuan-nguyen-mma/img/hero.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='29,2 71,2 98,29 98,71 71,98 29,98 2,71 2,29' fill='%23e0262b'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-family='Arial Black,Impact,Arial' font-weight='900' font-size='34' fill='%23fff'%3EMMA%3C/text%3E%3C/svg%3E">
+<meta property="og:image" content="https://romans7997.github.io/sites/tuan-nguyen-mma/img/hero2.jpg">
+<link rel="icon" type="image/png" href="img/logo-64.png"><link rel="apple-touch-icon" href="img/logo-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@500;700;900&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<!-- иконки: Material Symbols (Google, Apache 2.0), только нужные знаки -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=add,bolt,calendar_month,call,check_circle,escalator_warning,groups,local_fire_department,location_on,person,schedule,sports,sports_gymnastics,sports_kabaddi,sports_martial_arts,sports_mma,star,translate,workspace_premium&display=block" rel="stylesheet">
 <style>
-/* Tuấn Nguyễn MMA, 30.11: отдельная страница (не шаблон site-kit) по образцу «дорогого» сайта зала VIO.
-   Цвета их вывески: красный восьмиугольник MMA, оранжевые рамы зала, чёрный. Шрифты: Oswald (как надписи на грушах) и Inter. */
-:root{--red:#e0262b;--red-2:#b5161c;--orange:#ff6b1a;--ink:#0b0b0d;--ink-2:#111114;--ink-3:#18181c;--card:#151518;
-  --text:#f4f1ec;--muted:#a9a49e;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.16);--grad:linear-gradient(100deg,#e0262b 0%,#ff6b1a 100%);
-  --head:'Oswald','Arial Narrow',Impact,sans-serif;--r:18px}
+/* Tuấn Nguyễn MMA, 30.11: отдельная страница (не шаблон site-kit) по образцу сайта зала VIO.
+   Цвета вывески: красный восьмиугольник MMA, оранжевые рамы зала, чёрный. Шрифты: Oswald (как надписи на грушах) и Inter.
+   Иконки: Material Symbols Rounded; логотипы WhatsApp, Zalo, Google: Simple Icons (CC0).
+   Сетка отступов: 8 / 16 / 24 / 32 / 48 / 64 / 96 / 120; поля по краям 24 px, на телефоне 16 px. */
+:root{--red:#e0262b;--red-2:#b5161c;--orange:#ff6b1a;--ink:#0b0b0d;--ink-2:#111114;--card:#151518;--card-2:#1a1a1f;
+  --text:#f4f1ec;--muted:#aba69f;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.16);--grad:linear-gradient(100deg,#e0262b 0%,#ff6b1a 100%);
+  --head:'Oswald','Arial Narrow',Impact,sans-serif;--r:20px;--gut:24px;--sec:120px;--gap:24px;--pad:32px}
+@media (max-width:760px){:root{--gut:16px;--sec:80px;--gap:16px;--pad:24px;--r:18px}}
 html:lang(ko){--head:'Oswald','Noto Sans KR',sans-serif}
 html:lang(zh){--head:'Oswald','Noto Sans SC',sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
-body{margin:0;background:var(--ink);color:var(--text);font:400 16.5px/1.65 'Inter','Noto Sans KR','Noto Sans SC',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--ink);color:var(--text);font:400 16px/1.65 'Inter','Noto Sans KR','Noto Sans SC',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
-.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
-h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1.02;letter-spacing:.005em;text-transform:uppercase}
-html:lang(ko) h1,html:lang(ko) h2,html:lang(ko) h3,html:lang(zh) h1,html:lang(zh) h2,html:lang(zh) h3{font-weight:900;line-height:1.18;text-transform:none}
-html:lang(vi) h1,html:lang(vi) h2{line-height:1.14}
-h2{font-size:clamp(2.2rem,5vw,4rem)}
-.kicker{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;font:600 .78rem/1 'Inter',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--orange)}
-.kicker::before{content:"";width:34px;height:3px;border-radius:3px;background:var(--grad)}
-.lead{color:var(--muted);font-size:1.08rem;max-width:640px;margin:18px 0 0}
+p{margin:0}
+.wrap{width:min(1200px,100% - var(--gut) * 2);margin-inline:auto}
+.ms{font-family:'Material Symbols Rounded';font-weight:500;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;
+  direction:ltr;display:inline-block;flex:none;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24;user-select:none}
+.brand-ic{width:24px;height:24px;flex:none;fill:currentColor}
+h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1.04;letter-spacing:.005em;text-transform:uppercase}
+html:lang(ko) :is(h1,h2,h3),html:lang(zh) :is(h1,h2,h3){font-weight:900;line-height:1.2;text-transform:none}
+html:lang(vi) :is(h1,h2){line-height:1.16}
+h2{font-size:clamp(2.1rem,4.6vw,3.6rem)}
+.kicker{display:flex;align-items:center;gap:12px;margin:0 0 16px;font:600 .76rem/1 'Inter',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--orange)}
+.kicker::before{content:"";width:32px;height:3px;border-radius:3px;background:var(--grad);flex:none}
+.center .kicker{justify-content:center}
+.lead{color:var(--muted);font-size:1.06rem;line-height:1.7;max-width:600px}
+h2+.lead,h1+.lead{margin-top:20px}
 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 section{position:relative}
-.sec{padding:clamp(80px,11vw,140px) 0}
+.sec{padding:var(--sec) 0}
+.sec.tight-top{padding-top:0}
+.sec-head{display:grid;grid-template-columns:1fr minmax(0,420px);gap:24px 48px;align-items:end;margin-bottom:56px}
+.sec-head .lead{margin:0}
+.sec-head.center{display:block;text-align:center;margin-bottom:48px}
+@media (max-width:860px){.sec-head{grid-template-columns:1fr;margin-bottom:36px}}
 
 /* кнопки */
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;border:0;cursor:pointer;
-  font:700 .92rem/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s}
-.btn svg{width:20px;height:20px}
+  font:700 .86rem/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;overflow:hidden;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}
+.btn .ms{font-size:22px}
 .btn-red{background:var(--grad);color:#fff;box-shadow:0 18px 40px -18px rgba(224,38,43,.85)}
-.btn-red::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.6s ease-in-out infinite}
+.btn-red::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.32) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.6s ease-in-out infinite}
 @keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 .btn-red:hover{transform:translateY(-2px);box-shadow:0 24px 50px -18px rgba(224,38,43,.95)}
 .btn-ghost{background:rgba(255,255,255,.04);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line-2)}
 .btn-ghost:hover{background:rgba(255,255,255,.09)}
-.btn-wa{background:#25d366;color:#06240f}
-.btn-zalo{background:#0068ff;color:#fff}
+.btn-wa{background:#25d366;color:#05230e}
+.btn-sm{min-height:48px;padding:0 22px;font-size:.76rem}
 
 /* шапка */
 .progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:60}
-.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,backdrop-filter .3s,box-shadow .3s}
-.nav.solid{background:rgba(11,11,13,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-.nav-in{display:flex;align-items:center;gap:22px;height:78px;transition:height .3s}
-.nav.solid .nav-in{height:66px}
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(11,11,13,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav-in{display:flex;align-items:center;gap:32px;height:80px;transition:height .3s}
+.nav.solid .nav-in{height:68px}
 .brand{display:flex;align-items:center;gap:12px;flex:none}
-.brand svg{width:46px;height:46px;filter:drop-shadow(0 6px 14px rgba(224,38,43,.45))}
-.brand b{font:700 1.15rem/1 var(--head);letter-spacing:.04em;text-transform:uppercase}
-.brand small{display:block;font:600 .62rem/1.2 'Inter',sans-serif;letter-spacing:.24em;color:var(--orange);margin-top:4px}
-.links{display:flex;gap:26px;margin-left:auto;font-size:.86rem;font-weight:600;letter-spacing:.04em}
-.links a{opacity:.82;position:relative;padding:6px 0}
+.brand img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(224,38,43,.4))}
+.brand b{display:block;font:700 1.12rem/1 var(--head);letter-spacing:.04em;text-transform:uppercase}
+.brand small{display:block;margin-top:6px;font:600 .6rem/1 'Inter',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--orange)}
+.links{display:flex;gap:28px;margin-left:auto;font-size:.86rem;font-weight:600;letter-spacing:.03em}
+.links a{opacity:.8;position:relative;padding:8px 0}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--grad);transform:scaleX(0);transition:transform .25s}
 .links a:hover{opacity:1}.links a:hover::after{transform:scaleX(1)}
+.nav-end{display:flex;align-items:center;gap:12px}
 .lang{position:relative}
-.lang>button{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:transparent;cursor:pointer;font-weight:600;font-size:.82rem}
-.lang ul{position:absolute;right:0;top:48px;margin:0;padding:6px;list-style:none;background:#17171b;border:1px solid var(--line-2);border-radius:14px;min-width:150px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.lang>button{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:transparent;cursor:pointer;font-weight:600;font-size:.8rem}
+.lang ul{position:absolute;right:0;top:48px;margin:0;padding:6px;list-style:none;background:#17171b;border:1px solid var(--line-2);border-radius:14px;min-width:160px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
 .lang ul button{width:100%;text-align:left;padding:10px 12px;border:0;border-radius:10px;background:transparent;cursor:pointer;font-size:.92rem}
 .lang ul button:hover,.lang ul button[aria-current=true]{background:rgba(224,38,43,.16)}
-.nav .btn{min-height:44px;padding:0 20px;font-size:.78rem}
-@media (max-width:980px){.links{display:none}.lang{margin-left:auto}}
-@media (max-width:560px){.nav .nav-cta{display:none}.brand b{font-size:1rem}.brand svg{width:40px;height:40px}}
+@media (max-width:1020px){.links{display:none}.nav-end{margin-left:auto}}
+@media (max-width:600px){.nav-in,.nav.solid .nav-in{height:64px}.nav-cta{display:none}.brand b{font-size:.98rem}.brand img{width:40px;height:40px}.brand small{font-size:.54rem}}
 
 /* обложка */
-.hero{min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding:120px 0 64px}
+.hero{min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate;padding:128px 0 96px}
 .hero-bg{position:absolute;inset:-6% 0 0;z-index:-3}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;transform:scale(1.08);animation:kb 22s ease-in-out infinite alternate}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:58% 50%;transform:scale(1.08);animation:kb 22s ease-in-out infinite alternate}
 @keyframes kb{to{transform:scale(1.18) translate3d(-2%,1%,0)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
-  linear-gradient(90deg,rgba(11,11,13,.96) 0%,rgba(11,11,13,.82) 38%,rgba(11,11,13,.25) 75%,rgba(11,11,13,.55) 100%),
-  linear-gradient(0deg,var(--ink) 0%,rgba(11,11,13,0) 40%)}
-.hero::after{content:"";position:absolute;width:70vw;height:70vw;left:-25vw;bottom:-30vw;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(224,38,43,.35),rgba(224,38,43,0) 65%);filter:blur(10px)}
-.ghost-word{position:absolute;right:-2vw;top:14vh;z-index:-1;font:700 clamp(9rem,26vw,24rem)/.8 var(--head);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.07);letter-spacing:-.02em;pointer-events:none;white-space:nowrap}
-.hero h1{font-size:clamp(3.4rem,10vw,8.6rem);line-height:.9;max-width:11ch}
-html:lang(vi) .hero h1{line-height:1.02}
-html:lang(ko) .hero h1,html:lang(zh) .hero h1{font-size:clamp(2.8rem,8vw,6.4rem);line-height:1.08}
-.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
+  linear-gradient(90deg,rgba(11,11,13,.96) 0%,rgba(11,11,13,.84) 40%,rgba(11,11,13,.28) 76%,rgba(11,11,13,.55) 100%),
+  linear-gradient(0deg,var(--ink) 0%,rgba(11,11,13,0) 34%)}
+.hero::after{content:"";position:absolute;width:70vw;height:70vw;left:-25vw;bottom:-30vw;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(224,38,43,.32),rgba(224,38,43,0) 65%)}
+.ghost-word{position:absolute;right:-2vw;top:16vh;z-index:-1;font:700 clamp(9rem,26vw,24rem)/.8 var(--head);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.06);pointer-events:none;white-space:nowrap}
+.hero-in{max-width:760px}
+.hero h1{font-size:clamp(3.2rem,8.4vw,7.6rem);line-height:.92;max-width:640px}
+html:lang(vi) .hero h1{line-height:1.06}
+html:lang(ko) .hero h1,html:lang(zh) .hero h1{font-size:clamp(2.6rem,7vw,5.8rem);line-height:1.12}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.1em 0 .06em;margin:-.1em 0 -.06em}
 .hero h1 .w>span{display:inline-block;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
 .hero h1 .grad-text{background:none;color:inherit}
 .hero h1 .grad-text .w>span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes up{to{transform:none}}
-.hero .lead{color:#d6d0c9;max-width:560px}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
-.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
-.badge{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line-2);backdrop-filter:blur(6px);font-size:.86rem;font-weight:600}
-.badge svg{width:18px;height:18px;color:var(--orange)}
-.badge .stars{color:#ffc24b;letter-spacing:2px}
+.hero .lead{color:#d8d2cb;margin-top:24px;max-width:580px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.badge{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line-2);backdrop-filter:blur(6px);font-size:.84rem;font-weight:600}
+.badge .ms{font-size:20px;color:var(--orange)}
+.badge .ms.gold{color:#ffc24b}
 .fade-in{opacity:0;transform:translateY(18px);animation:fin .9s .55s cubic-bezier(.2,.8,.2,1) forwards}
 .fade-in.d2{animation-delay:.75s}.fade-in.d3{animation-delay:.95s}
 @keyframes fin{to{opacity:1;transform:none}}
-.scroll-hint{position:absolute;left:50%;bottom:20px;width:26px;height:42px;margin-left:-13px;border:2px solid rgba(255,255,255,.35);border-radius:14px}
+.scroll-hint{position:absolute;left:50%;bottom:24px;width:26px;height:42px;margin-left:-13px;border:2px solid rgba(255,255,255,.35);border-radius:14px}
 .scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sh 1.6s infinite}
 @keyframes sh{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
-@media (max-width:760px){.hero{padding-bottom:48px}.hero::before{background:linear-gradient(0deg,var(--ink) 8%,rgba(11,11,13,.78) 48%,rgba(11,11,13,.35) 100%)}.scroll-hint{display:none}}
+@media (max-width:760px){
+  .hero{align-items:flex-end;padding:104px 0 112px}
+  .hero::before{background:linear-gradient(0deg,var(--ink) 6%,rgba(11,11,13,.8) 50%,rgba(11,11,13,.38) 100%)}
+  .hero .lead{margin-top:20px;font-size:1rem}
+  .hero-ctas{margin-top:28px}.hero-ctas .btn{flex:1 1 220px}
+  .badges{margin-top:24px}.badge{height:38px;font-size:.8rem;padding:0 14px}
+  .scroll-hint,.ghost-word{display:none}
+}
 
 /* бегущие строки */
-.bands{position:relative;padding:34px 0;overflow:hidden}
-.band{display:flex;white-space:nowrap;padding:16px 0;transform:rotate(-2.2deg) scale(1.04)}
-.band.alt{transform:rotate(1.6deg) scale(1.04);margin-top:-6px}
+.bands{position:relative;padding:40px 0 32px;overflow:hidden}
+.band{display:flex;white-space:nowrap;padding:16px 0;transform:rotate(-2deg) scale(1.04)}
+.band.alt{transform:rotate(1.5deg) scale(1.04);margin-top:-4px}
 .band-red{background:var(--grad);box-shadow:0 20px 60px -20px rgba(224,38,43,.6)}
 .band-dark{background:#17171b;border-block:1px solid var(--line)}
-.track{display:flex;gap:34px;padding-right:34px;animation:mq 26s linear infinite;flex:none}
+.track{display:flex;align-items:center;gap:32px;padding-right:32px;animation:mq 26s linear infinite;flex:none}
 .band.alt .track{animation-direction:reverse;animation-duration:34s}
-.track span{display:inline-flex;align-items:center;gap:34px;font:700 clamp(1.4rem,3vw,2.2rem)/1 var(--head);text-transform:uppercase;letter-spacing:.04em}
+.track span{display:inline-flex;align-items:center;gap:32px;font:700 clamp(1.3rem,2.8vw,2.1rem)/1 var(--head);text-transform:uppercase;letter-spacing:.04em}
 .band-dark .track span{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55)}
-.track i{width:14px;height:14px;background:#fff;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);flex:none}
+.track i{width:10px;height:10px;border-radius:50%;background:#fff;flex:none}
 .band-dark .track i{background:var(--orange)}
 @keyframes mq{to{transform:translateX(-100%)}}
 
 /* цифры */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
-.stat{background:var(--ink-2);padding:34px 26px}
-.stat b{display:block;font:700 clamp(2.6rem,5vw,4.2rem)/1 var(--head)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--ink-2)}
+.stat{padding:36px 32px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:flex;align-items:baseline;gap:4px;font:700 clamp(2.6rem,4.6vw,4rem)/1 var(--head)}
 .stat b em{font-style:normal;color:var(--orange)}
-.stat>span{display:block;margin-top:10px;color:var(--muted);font-size:.92rem}
-@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:24px 18px}}
+.stat>span{display:block;margin-top:12px;color:var(--muted);font-size:.9rem;line-height:1.45}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:24px 20px}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
 
 /* направления */
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
-.sec-head .lead{margin:0;max-width:440px}
-.disc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.dcard{position:relative;padding:30px 28px 32px;border-radius:var(--r);background:linear-gradient(160deg,#18181c,#111114);border:1px solid var(--line);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;transform-style:preserve-3d;will-change:transform}
-.dcard::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(224,38,43,.22),transparent 45%);opacity:0;transition:opacity .3s}
+.disc{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.dcard{position:relative;display:flex;flex-direction:column;padding:var(--pad);border-radius:var(--r);background:linear-gradient(160deg,#18181c,#111114);border:1px solid var(--line);overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;will-change:transform}
+.dcard::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(224,38,43,.22),transparent 45%);opacity:0;transition:opacity .3s}
 .dcard:hover{border-color:rgba(224,38,43,.55);box-shadow:0 30px 60px -30px rgba(224,38,43,.55)}
 .dcard:hover::before{opacity:1}
-.dcard .num{font:700 .9rem/1 var(--head);color:var(--orange);letter-spacing:.12em}
-.dcard .ic{width:58px;height:58px;margin:22px 0 20px;border-radius:16px;display:grid;place-items:center;background:rgba(224,38,43,.12);border:1px solid rgba(224,38,43,.3)}
-.dcard .ic svg{width:30px;height:30px;color:#ff5a43}
-.dcard h3{font-size:1.9rem}
-.dcard p{margin:12px 0 0;color:var(--muted);font-size:.97rem}
-.dcard .big-n{position:absolute;right:-6px;bottom:-34px;font:700 9rem/1 var(--head);color:rgba(255,255,255,.03);pointer-events:none}
-@media (max-width:980px){.disc{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:620px){.disc{grid-template-columns:1fr}}
+.dtop{display:flex;align-items:center;justify-content:space-between}
+.dcard .num{font:700 .86rem/1 var(--head);color:var(--orange);letter-spacing:.12em}
+.dcard .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(224,38,43,.12);border:1px solid rgba(224,38,43,.3)}
+.dcard .ic .ms{font-size:30px;color:#ff5a43}
+.dcard h3{font-size:1.85rem;margin-top:28px}
+.dcard p{margin-top:12px;color:var(--muted);font-size:.96rem}
+@media (max-width:1020px){.disc{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.disc{grid-template-columns:1fr}.dcard h3{margin-top:22px;font-size:1.65rem}}
 
 /* тренер */
-.coach{background:var(--ink-2);overflow:hidden}
-.coach-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
-.coach-media{position:relative;min-height:560px}
-.cm-main{position:absolute;inset:0 18% 18% 0;border-radius:var(--r);overflow:hidden;clip-path:polygon(0 0,100% 0,100% 88%,88% 100%,0 100%)}
+.coach{background:var(--ink-2)}
+.coach-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.coach-media{position:relative;height:580px}
+.cm-main{position:absolute;inset:0 22% 12% 0;border-radius:var(--r);overflow:hidden}
 .cm-main img,.cm-sub img{width:100%;height:100%;object-fit:cover}
-.cm-sub{position:absolute;right:0;bottom:0;width:58%;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;border:6px solid var(--ink-2);box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
-.cm-tag{position:absolute;left:18px;bottom:calc(18% + 18px);display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(11,11,13,.78);backdrop-filter:blur(8px);border:1px solid var(--line-2);font-size:.82rem;font-weight:600}
-.cm-tag i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(224,38,43,.7);animation:pulse 1.8s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(224,38,43,0)}100%{box-shadow:0 0 0 0 rgba(224,38,43,0)}}
-.coach h2{font-size:clamp(3rem,7vw,5.6rem)}
-.creds{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
-.creds li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
-.creds svg{width:24px;height:24px;flex:none;color:var(--orange);margin-top:1px}
-.creds b{display:block;font-weight:700}
-.creds span{color:var(--muted);font-size:.92rem}
-.quote{margin:26px 0 0;padding:22px 24px;border-left:3px solid var(--red);background:linear-gradient(90deg,rgba(224,38,43,.1),transparent);border-radius:0 14px 14px 0;font-size:1.02rem;color:#e6e0d9}
-.quote cite{display:block;margin-top:10px;font-style:normal;color:var(--muted);font-size:.85rem}
-@media (max-width:900px){.coach-grid{grid-template-columns:1fr}.coach-media{min-height:420px}}
+.cm-sub img{object-position:50% 35%}
+.cm-sub{position:absolute;right:0;bottom:0;width:42%;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;border:6px solid var(--ink-2);box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.cm-tag{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:999px;background:rgba(11,11,13,.8);backdrop-filter:blur(8px);border:1px solid var(--line-2);font-size:.8rem;font-weight:600}
+.cm-tag i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,38,43,.7)}70%{box-shadow:0 0 0 12px rgba(224,38,43,0)}100%{box-shadow:0 0 0 0 rgba(224,38,43,0)}}
+.coach h2{font-size:clamp(3rem,6.4vw,5.4rem)}
+.creds{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:12px}
+.creds li{display:flex;gap:16px;align-items:flex-start;padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.creds .ms{font-size:26px;color:var(--orange)}
+.creds b{display:block;font-weight:700;line-height:1.4}
+.creds span:not(.ms){display:block;margin-top:2px;color:var(--muted);font-size:.9rem;line-height:1.5}
+.quote{margin:24px 0 0;padding:20px 24px;border-left:3px solid var(--red);background:linear-gradient(90deg,rgba(224,38,43,.1),transparent);border-radius:0 14px 14px 0;font-size:1rem;line-height:1.6;color:#e6e0d9}
+.quote cite{display:block;margin-top:10px;font-style:normal;color:var(--muted);font-size:.84rem}
+@media (max-width:960px){.coach-grid{grid-template-columns:1fr;gap:48px}.coach-media{height:440px}}
+@media (max-width:600px){.coach-media{height:400px}.cm-main{inset:0 16% 20% 0}.cm-sub{width:46%}}
 
-/* бойцы */
-.fight{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
-.fight figure{position:relative;margin:0;border-radius:var(--r);overflow:hidden;min-height:340px}
+/* бои */
+.fight{display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:260px 260px;gap:var(--gap)}
+.fight figure{position:relative;margin:0;border-radius:var(--r);overflow:hidden}
+.fight figure.big{grid-row:1/3}
+.fight figure:last-child{grid-column:2/4}
 .fight figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .fight figure:hover img{transform:scale(1.05)}
-.fight figure::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,11,13,.85),rgba(11,11,13,0) 55%)}
-.fight figcaption{position:absolute;left:22px;right:22px;bottom:20px;z-index:1;font:600 1.05rem/1.35 'Inter',sans-serif}
-.fight figcaption small{display:block;color:var(--orange);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;margin-bottom:6px}
-.fight .stack{display:grid;gap:18px}
-@media (max-width:820px){.fight{grid-template-columns:1fr}.fight figure{min-height:260px}}
+.fight figure::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,11,13,.88),rgba(11,11,13,0) 55%)}
+.fight figcaption{position:absolute;left:24px;right:24px;bottom:22px;z-index:1;font:600 1.02rem/1.35 'Inter',sans-serif}
+.fight figcaption small{display:block;margin-bottom:6px;color:var(--orange);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase}
+@media (max-width:860px){.fight{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto}.fight figure{aspect-ratio:4/3}.fight figure.big{grid-row:auto;grid-column:1/3;aspect-ratio:16/10}.fight figure:last-child{grid-column:1/3;aspect-ratio:16/9}}
+@media (max-width:520px){.fight figcaption{left:14px;right:14px;bottom:12px;font-size:.86rem}.fight figure:not(.big):not(:last-child) figcaption small{display:none}}
 
 /* подбор */
-.quiz{background:radial-gradient(900px 500px at 85% 0%,rgba(224,38,43,.18),transparent 60%),var(--ink)}
-.qbox{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:start}
-.qstep{margin-top:26px}
-.qstep p{margin:0 0 12px;font-weight:700;letter-spacing:.04em}
+.quiz{background:radial-gradient(900px 500px at 85% 0%,rgba(224,38,43,.16),transparent 60%),var(--ink)}
+.qbox{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.qstep{margin-top:28px}
+.qstep>p{margin:0 0 12px;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{padding:12px 18px;border-radius:999px;border:1.5px solid var(--line-2);background:rgba(255,255,255,.03);cursor:pointer;font-weight:600;font-size:.95rem;transition:all .2s}
+.chip{height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line-2);background:rgba(255,255,255,.03);cursor:pointer;font-weight:600;font-size:.92rem;transition:all .2s}
 .chip:hover{border-color:rgba(255,107,26,.6)}
 .chip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 12px 28px -12px rgba(224,38,43,.8)}
-.qres{position:relative;padding:34px 32px;border-radius:24px;background:linear-gradient(160deg,#1a1a1f,#121215);border:1px solid var(--line-2);overflow:hidden;min-height:330px}
-.qres::before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.7}
-.qres small{color:var(--orange);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem}
-.qres h3{font-size:2.6rem;margin:12px 0 0}
-.qres p{color:var(--muted);margin:14px 0 24px}
-.qres .pop{animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+.qres{position:relative;display:flex;flex-direction:column;padding:40px;border-radius:24px;background:linear-gradient(160deg,#1a1a1f,#121215);border:1px solid var(--line-2);min-height:340px}
+.qres::before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.7;pointer-events:none}
+.qres .kicker{margin-bottom:12px}
+.qres h3{font-size:2.6rem}
+.qres #qText{color:var(--muted);margin:16px 0 28px;flex:1}
+.qres .btn{align-self:flex-start}
+.pop{animation:pop .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (max-width:860px){.qbox{grid-template-columns:1fr}}
+@media (max-width:960px){.qbox{grid-template-columns:1fr;gap:40px}.qres{padding:28px 24px;min-height:0}.qres h3{font-size:2.1rem}.qres .btn{align-self:stretch}}
 
 /* форматы */
-.formats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.fcard{position:relative;display:flex;flex-direction:column;padding:30px 26px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:transform .3s,border-color .3s}
+.formats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.fcard{position:relative;display:flex;flex-direction:column;padding:var(--pad);border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:transform .3s,border-color .3s}
 .fcard:hover{transform:translateY(-6px);border-color:var(--line-2)}
-.fcard.hot{background:linear-gradient(170deg,#2a1012,#151518 55%);border-color:rgba(224,38,43,.55)}
-.ribbon{position:absolute;top:18px;right:18px;padding:6px 12px;border-radius:999px;background:var(--grad);font:700 .68rem/1 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase}
-.fcard h3{font-size:1.7rem;margin-top:8px}
-.fcard .ic{width:46px;height:46px;color:var(--orange)}
-.fcard p{color:var(--muted);font-size:.95rem;margin:12px 0 22px;flex:1}
-.fcard .price{font:700 1.05rem/1 var(--head);letter-spacing:.06em;color:#fff;margin-bottom:16px;text-transform:uppercase}
-.fcard .btn{min-height:48px;font-size:.76rem}
-.note{color:var(--muted);font-size:.9rem;margin-top:22px}
-@media (max-width:1020px){.formats{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.formats{grid-template-columns:1fr}}
+.fcard.hot{background:linear-gradient(170deg,#2a1012,#151518 58%);border-color:rgba(224,38,43,.55)}
+.fhead{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.fcard .ic{font-size:40px;color:var(--orange)}
+.ribbon{padding:6px 12px;border-radius:999px;background:var(--grad);font:700 .64rem/1.2 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.fcard h3{font-size:1.6rem;margin-top:24px}
+.fcard p{color:var(--muted);font-size:.94rem;margin-top:12px;flex:1}
+.fcard .price{font:700 .98rem/1 var(--head);letter-spacing:.06em;text-transform:uppercase;margin:24px 0 16px}
+.fcard .btn{width:100%}
+@media (max-width:1100px){.formats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.formats{grid-template-columns:1fr}}
 
-/* галерея */
-.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 24px;margin-inline:-16px;scrollbar-width:none;cursor:grab}
+picture{display:block;width:100%;height:100%}
+.sched{margin-bottom:var(--gap);padding:28px 32px;border-radius:var(--r);background:var(--ink-2);border:1px solid var(--line)}
+.sched .kicker{margin-bottom:20px}
+.sched-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.sitem{display:flex;align-items:center;gap:16px}
+.sitem .ms{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(224,38,43,.12);border:1px solid rgba(224,38,43,.3);color:#ff5a43;font-size:28px}
+.sitem b{display:block;font:700 1.15rem/1.2 var(--head);text-transform:uppercase;letter-spacing:.02em}
+html:lang(ko) .sitem b,html:lang(zh) .sitem b{text-transform:none}
+.sitem span:not(.ms){display:block;margin-top:4px;color:var(--muted);font-size:.9rem}
+@media (max-width:860px){.sched{padding:24px 20px}.sched-row{grid-template-columns:1fr;gap:16px}}
+
+/* галерея: все кадры одной высоты */
+.gallery{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);padding:0 var(--gut) 8px;scrollbar-width:none;cursor:grab}
 .gallery::-webkit-scrollbar{display:none}
 .gallery.drag{cursor:grabbing;scroll-snap-type:none}
-.gallery figure{flex:0 0 clamp(240px,30vw,380px);aspect-ratio:3/4;margin:0;border-radius:var(--r);overflow:hidden;scroll-snap-align:start;position:relative}
-.gallery figure.wide{flex-basis:clamp(320px,52vw,660px);aspect-ratio:16/10}
+.gallery figure{flex:none;height:clamp(320px,34vw,460px);aspect-ratio:3/4;margin:0;border-radius:var(--r);overflow:hidden;scroll-snap-align:start}
+.gallery figure.wide{aspect-ratio:16/10}
 .gallery img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .8s}
-.gallery figure:hover img{transform:scale(1.06)}
+.gallery figure:hover img{transform:scale(1.05)}
+@media (min-width:861px){.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(220px,22vw,290px);overflow:visible;padding:0;width:min(1200px,100% - var(--gut) * 2);margin-inline:auto;cursor:auto}
+  .gallery figure,.gallery figure.wide{height:auto;aspect-ratio:auto}.gallery figure.wide{grid-column:span 2}}
 
 /* отзывы */
-.rv-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:40px}
-.gscore{display:flex;align-items:center;gap:16px;padding:16px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
-.gscore b{font:700 3rem/1 var(--head)}
-.gscore .stars{color:#ffc24b;letter-spacing:3px}
-.gscore small{display:block;color:var(--muted)}
-.rv-rows{display:grid;gap:18px;overflow:hidden;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.rv-row{display:flex;gap:18px;width:max-content;animation:mq 70s linear infinite}
-.rv-row.r2{animation-direction:reverse;animation-duration:80s}
+.rv-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.gscore{display:flex;align-items:center;gap:16px;padding:16px 24px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.gscore .brand-ic{width:28px;height:28px}
+.gscore b{font:700 2.6rem/1 var(--head)}
+.gscore .stars{display:flex;color:#ffc24b}.gscore .stars .ms{font-size:18px}
+.gscore small{display:block;margin-top:4px;color:var(--muted);font-size:.84rem}
+.rv-rows{display:grid;gap:var(--gap);overflow:hidden;mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rv-row{display:flex;gap:var(--gap);width:max-content;animation:mq 75s linear infinite}
+.rv-row.r2{animation-direction:reverse;animation-duration:85s}
 .rv-rows:hover .rv-row{animation-play-state:paused}
-.rv{width:min(380px,82vw);flex:none;padding:24px 24px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
-.rv .stars{color:#ffc24b;letter-spacing:2px;font-size:.92rem}
-.rv p{margin:12px 0 16px;color:#ddd7d0;font-size:.96rem;flex:1}
-.rv footer{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.86rem}
-.rv footer i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font:700 .95rem/1 var(--head);font-style:normal}
+.rv{width:min(380px,82vw);height:248px;flex:none;padding:24px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.rv .stars{display:flex;color:#ffc24b}.rv .stars .ms{font-size:18px}
+.rv p{margin:14px 0 16px;color:#ddd7d0;font-size:.94rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.rv footer{display:flex;align-items:center;gap:10px;margin-top:auto;color:var(--muted);font-size:.84rem}
+.rv footer i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font:700 .9rem/1 var(--head);font-style:normal;flex:none}
 
 /* запись */
 .book{background:linear-gradient(180deg,var(--ink-2),var(--ink))}
-.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,70px);align-items:start}
-.form{padding:32px;border-radius:24px;background:#151518;border:1px solid var(--line-2);box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.f{display:block;margin-bottom:16px}
-.f span{display:block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.f input,.f select,.f textarea{width:100%;min-height:52px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line-2);background:#0f0f12;color:var(--text);font:500 1rem/1.4 'Inter',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
-.f textarea{padding:14px 16px;min-height:96px;resize:vertical}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.form{padding:40px;border-radius:24px;background:#151518;border:1px solid var(--line-2);box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:block;margin-bottom:20px}
+.f>span{display:block;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.f input,.f select,.f textarea{width:100%;height:52px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line-2);background:#0f0f12;color:var(--text);font:500 1rem/1.4 'Inter',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+.f textarea{height:auto;min-height:104px;padding:14px 16px;resize:vertical}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,107,26,.15)}
 .f .bad{border-color:#ff4b4b}
-.form .btn{width:100%;margin-top:6px}
-.or{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:14px;color:var(--muted);font-size:.9rem}
-.or a{color:#5aa2ff;font-weight:700}
-.book-side .lead{margin-bottom:26px}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
-.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;color:#ddd7d0}
-.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(224,38,43,.14);border:1px solid rgba(224,38,43,.4);font:700 .95rem/1 var(--head);color:#ff6a50}
-@media (max-width:900px){.book-grid{grid-template-columns:1fr}}
-@media (max-width:480px){.row{grid-template-columns:1fr;gap:0}.form{padding:24px 18px}}
+.form .btn{width:100%;margin-top:4px}
+.form .btn .brand-ic{width:22px;height:22px}
+.or{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:16px;color:var(--muted);font-size:.9rem}
+.or a{display:inline-flex;align-items:center;gap:6px;color:#4d97ff;font-weight:700}
+.or .brand-ic{width:20px;height:20px}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:16px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:16px;align-items:center;color:#ddd7d0}
+.steps li::before{content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(224,38,43,.14);border:1px solid rgba(224,38,43,.4);font:700 .95rem/1 var(--head);color:#ff6a50}
+@media (max-width:960px){.book-grid{grid-template-columns:1fr;gap:40px}}
+@media (max-width:600px){.row{grid-template-columns:1fr;gap:0}.form{padding:24px 20px}}
 
 /* адрес и вопросы */
-.visit-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
-.info{padding:30px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
-.info dl{margin:20px 0 26px;display:grid;gap:16px}
-.info dt{font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
-.info dd{margin:4px 0 0}
-.map{border-radius:var(--r);overflow:hidden;min-height:380px;border:1px solid var(--line);filter:grayscale(.35) contrast(1.05)}
-.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
-.faq{max-width:860px;margin:0 auto}
+.visit-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:var(--gap);align-items:stretch}
+.info{padding:40px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.info h2{font-size:clamp(2rem,3.6vw,2.8rem)}
+.info dl{margin:28px 0 32px;display:grid;gap:20px}
+.info dt{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
+.info dt .ms{font-size:18px}
+.info dd{margin:6px 0 0;line-height:1.5}
+.info .btn{align-self:flex-start;margin-top:auto}
+.map{border-radius:var(--r);overflow:hidden;min-height:420px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block;filter:grayscale(.3) contrast(1.05)}
+.faq{max-width:880px;margin:0 auto;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font:600 1.12rem/1.4 'Inter',sans-serif}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font:600 1.08rem/1.45 'Inter',sans-serif}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:500 1.8rem/1 var(--head);color:var(--orange);transition:transform .3s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{margin:-6px 0 24px;color:var(--muted)}
-@media (max-width:860px){.visit-grid{grid-template-columns:1fr}}
+.faq summary .ms{color:var(--orange);transition:transform .3s}
+.faq details[open] summary .ms{transform:rotate(45deg)}
+.faq details p{margin:-8px 48px 24px 0;color:var(--muted)}
+@media (max-width:860px){.visit-grid{grid-template-columns:1fr}.info{padding:28px 24px}.map,.map iframe{min-height:320px}}
 
-/* подвал и плавающие кнопки */
-footer.site{padding:60px 0 120px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
-.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
-.demo{margin-top:30px;font-size:.82rem;opacity:.7}
-.fab{position:fixed;right:18px;bottom:22px;display:grid;gap:12px;z-index:40}
+/* подвал и кнопки связи */
+footer.site{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.demo{margin-top:24px;font-size:.8rem;opacity:.7}
+.fab{position:fixed;right:24px;bottom:24px;display:grid;gap:12px;z-index:40}
 .fab a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(0,0,0,.7);transition:transform .2s}
 .fab a:hover{transform:scale(1.08)}
-.fab svg{width:28px;height:28px}
-.fab .wa{background:#25d366;color:#fff}.fab .zl{background:#0068ff;color:#fff;font:800 .9rem/1 'Inter',sans-serif}
+.fab .brand-ic{width:28px;height:28px;fill:#fff}
+.fab .wa{background:#25d366}.fab .zl{background:#0068ff}
 .mbar{display:none}
 @media (max-width:760px){
-  .fab{bottom:86px}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,13,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-  .mbar .btn{flex:1;min-height:50px;font-size:.78rem;padding:0 14px}
+  .fab{display:none}
+  footer.site{padding-bottom:112px}
+  .mbar{display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,13,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .mbar .btn{flex:1;min-height:52px;font-size:.8rem}
+  .mbar .ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .mbar .ico .brand-ic{width:26px;height:26px;fill:#fff}
+  .mbar .ico.wa{background:#25d366}.mbar .ico.zl{background:#0068ff}
 }
 
 /* появление при прокрутке */
-.rv-in{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv-in{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .rv-in.in{opacity:1;transform:none}
-.rv-l{opacity:0;transform:translateX(-50px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv-l{opacity:0;transform:translateX(-48px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv-l.in{opacity:1;transform:none}
-.clip{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
-.clip.in{clip-path:inset(0 0 0 0)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv-in,.rv-l{opacity:1;transform:none}.clip{clip-path:none}.hero h1 .w>span{transform:none}.fade-in{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv-in,.rv-l{opacity:1;transform:none}.hero h1 .w>span{transform:none}.fade-in{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -304,60 +353,43 @@ footer.site{padding:60px 0 120px;border-top:1px solid var(--line);color:var(--mu
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="logo" viewBox="0 0 100 100">
-      <polygon points="29,1 71,1 99,29 99,71 71,99 29,99 1,71 1,29" fill="#fff"/>
-      <polygon points="30.5,5 69.5,5 95,30.5 95,69.5 69.5,95 30.5,95 5,69.5 5,30.5" fill="#d7262c"/>
-      <polygon points="32,9 68,9 91,32 91,68 68,91 32,91 9,68 9,32" fill="none" stroke="#fff" stroke-width="1.2" opacity=".85"/>
-      <text x="50" y="58" text-anchor="middle" font-family="Oswald,Impact,Arial" font-weight="700" font-size="33" fill="#fff" letter-spacing="-.5">MMA</text>
-      <text x="50" y="73" text-anchor="middle" font-family="Oswald,Arial" font-weight="600" font-size="9.4" fill="#fff" letter-spacing=".6">TUẤN NGUYỄN</text>
-    </symbol>
-    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".16"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-glove" viewBox="0 0 24 24"><path d="M7 4.5h7.5a3.5 3.5 0 0 1 3.5 3.5v4.5a5 5 0 0 1-5 5H9.5A3.5 3.5 0 0 1 6 14V5.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10h6.5a2 2 0 0 0 0-4M9 17.5v2.5h6v-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-kick" viewBox="0 0 24 24"><circle cx="8" cy="4.5" r="2" fill="currentColor"/><path d="M8 8l-1 6 3 2.5L9 21M7 14l-3 1M8.5 9.5l4 2 7-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22l9-12h-6.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-    <symbol id="i-cage" viewBox="0 0 24 24"><polygon points="8,2.5 16,2.5 21.5,8 21.5,16 16,21.5 8,21.5 2.5,16 2.5,8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12h10M12 7v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></symbol>
-    <symbol id="i-grip" viewBox="0 0 24 24"><path d="M4 14c3-1 5-4 8-4s5 3 8 4M6 18c2.5-.8 4-2.6 6-2.6S15.5 17.2 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-    <symbol id="i-kid" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v7M8 11h8M12 15l-3 6M12 15l3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c1.2-3.4 3.6-5 6.5-5s5.3 1.6 6.5 5M15.5 14.5c2.6 0 4.6 1.6 5.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
-    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.2 1.4z"/></symbol>
+    <symbol id="b-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="b-zalo" viewBox="0 0 24 24"><path d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z"/></symbol>
+    <symbol id="b-google" viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></symbol>
   </defs>
 </svg>
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Tuấn Nguyễn MMA"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Tuấn Nguyễn MMA</b><small data-t="brandsub">Martial arts · Da Nang</small></span></a>
+    <a class="brand" href="#top" aria-label="Tuấn Nguyễn MMA"><img src="img/logo-180.png" alt="" width="46" height="46"><span><b>Tuấn Nguyễn MMA</b><small data-t="brandsub">Martial arts · Da Nang</small></span></a>
     <nav class="links" aria-label="Main">
       <a href="#classes" data-t="nav1">Classes</a><a href="#coach" data-t="nav2">Coach</a><a href="#formats" data-t="nav3">Prices</a><a href="#reviews" data-t="nav4">Reviews</a><a href="#visit" data-t="nav5">Contact</a>
     </nav>
-    <div class="lang"><button type="button" id="langBtn" aria-haspopup="listbox" aria-expanded="false"><span id="langCur">EN</span> ▾</button><ul id="langList" hidden></ul></div>
-    <a class="btn btn-red nav-cta" href="#book"><span data-t="topcta">Book a class</span></a>
+    <div class="nav-end">
+      <div class="lang"><button type="button" id="langBtn" aria-haspopup="listbox" aria-expanded="false"><span id="langCur">EN</span> ▾</button><ul id="langList" hidden></ul></div>
+      <a class="btn btn-red btn-sm nav-cta" href="#book"><span data-t="topcta">Book a class</span></a>
+    </div>
   </div>
 </header>
 
 <main id="top">
 <section class="hero">
-  <div class="hero-bg" id="heroBg"><picture><source srcset="img/hero.webp" type="image/webp"><img src="img/hero.jpg" alt="" fetchpriority="high"></picture></div>
+  <div class="hero-bg" id="heroBg"><picture><source srcset="img/hero2.webp" type="image/webp"><img src="img/hero2.jpg" alt="" fetchpriority="high"></picture></div>
   <div class="ghost-word" aria-hidden="true" id="ghost">FIGHT</div>
-  <div class="wrap">
+  <div class="wrap"><div class="hero-in">
     <p class="kicker fade-in" data-t="kicker">72 Lê Cơ · Da Nang</p>
     <h1 id="h1"><span data-t="h1a">Train like</span> <span class="grad-text" data-t="h1b">a fighter</span></h1>
     <p class="lead fade-in d2" data-t="lead">Muay Thai, boxing, kickboxing, MMA, BJJ and kids taekwondo in Da Nang. Head coach Tuấn Nguyễn is a former national taekwondo champion and an MMA referee. Beginners and pros train side by side.</p>
     <div class="hero-ctas fade-in d3">
-      <a class="btn btn-red" href="#book"><svg><use href="#i-cal"/></svg><span data-t="cta1">Book a trial class</span></a>
+      <a class="btn btn-red" href="#book"><span class="ms">calendar_month</span><span data-t="cta1">Book a trial class</span></a>
       <a class="btn btn-ghost" href="#classes"><span data-t="cta2">See classes</span></a>
     </div>
     <div class="badges fade-in d3">
-      <span class="badge"><span class="stars">★★★★★</span><span data-t="b1">5.0 · 317 Google reviews</span></span>
-      <span class="badge"><svg><use href="#i-clock"/></svg><span data-t="b2">Open daily 6:00–21:00</span></span>
-      <span class="badge"><svg><use href="#i-chat"/></svg><span data-t="b3">Coaches speak English</span></span>
+      <span class="badge"><span class="ms gold">star</span><span data-t="b1">5.0 · 317 Google reviews</span></span>
+      <span class="badge"><span class="ms">schedule</span><span data-t="b2">Open daily 6:00–21:00</span></span>
+      <span class="badge"><span class="ms">translate</span><span data-t="b3">Coaches speak English</span></span>
     </div>
-  </div>
+  </div></div>
   <span class="scroll-hint" aria-hidden="true"></span>
 </section>
 
@@ -366,30 +398,30 @@ footer.site{padding:60px 0 120px;border-top:1px solid var(--line);color:var(--mu
   <div class="band band-dark alt"><div class="track" id="mq2"></div><div class="track" id="mq2b"></div></div>
 </div>
 
-<section class="sec" style="padding-top:40px">
+<section class="sec tight-top" style="padding-top:48px">
   <div class="wrap">
     <div class="stats rv-in">
       <div class="stat"><b><span data-count="5.0" data-dec="1">0</span><em>★</em></b><span data-t="st1">Google rating</span></div>
       <div class="stat"><b><span data-count="317">0</span></b><span data-t="st2">reviews on Google</span></div>
-      <div class="stat"><b><span data-count="131">0</span>+</b><span data-t="st3">reviews from guests abroad</span></div>
+      <div class="stat"><b><span data-count="131">0</span><em>+</em></b><span data-t="st3">reviews from guests abroad</span></div>
       <div class="stat"><b><span data-count="7">0</span><em>/7</em></b><span data-t="st4">open every day, 6:00–21:00</span></div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="classes" style="padding-top:20px">
+<section class="sec tight-top" id="classes">
   <div class="wrap">
     <div class="sec-head">
       <div><p class="kicker rv-in" data-t="dk">Disciplines</p><h2 class="rv-in" data-t="dh">Six ways to fight</h2></div>
       <p class="lead rv-in" data-t="dl">Pick one style or mix them. Group classes run up to 90 minutes: warm-up, conditioning, then technique. Private sessions are 60 minutes.</p>
     </div>
     <div class="disc" id="disc">
-      <article class="dcard rv-in"><span class="num">01</span><div class="ic"><svg><use href="#i-kick"/></svg></div><h3 data-t="d1">Muay Thai</h3><p data-t="d1p">The art of eight limbs: punches, kicks, elbows and knees. Pad work with coaches who correct every detail.</p><span class="big-n">01</span></article>
-      <article class="dcard rv-in" style="--d:.08s"><span class="num">02</span><div class="ic"><svg><use href="#i-glove"/></svg></div><h3 data-t="d2">Boxing</h3><p data-t="d2p">Footwork, defence and combinations. Great for fitness and for confidence on the street.</p><span class="big-n">02</span></article>
-      <article class="dcard rv-in" style="--d:.16s"><span class="num">03</span><div class="ic"><svg><use href="#i-bolt"/></svg></div><h3 data-t="d3">Kickboxing</h3><p data-t="d3p">Fast, loud and fun, often to music. Burns calories, builds stamina and clears your head.</p><span class="big-n">03</span></article>
-      <article class="dcard rv-in"><span class="num">04</span><div class="ic"><svg><use href="#i-cage"/></svg></div><h3 data-t="d4">MMA</h3><p data-t="d4p">Striking, wrestling and ground work together, from the basics to ground and pound.</p><span class="big-n">04</span></article>
-      <article class="dcard rv-in" style="--d:.08s"><span class="num">05</span><div class="ic"><svg><use href="#i-grip"/></svg></div><h3 data-t="d5">BJJ</h3><p data-t="d5p">Brazilian jiu-jitsu: positions, escapes and submissions. Self-defence that works for any size.</p><span class="big-n">05</span></article>
-      <article class="dcard rv-in" style="--d:.16s"><span class="num">06</span><div class="ic"><svg><use href="#i-kid"/></svg></div><h3 data-t="d6">Kids Taekwondo</h3><p data-t="d6p">Discipline, flexibility and confidence for children. Some kids have trained with us for years.</p><span class="big-n">06</span></article>
+      <article class="dcard rv-in"><div class="dtop"><div class="ic"><span class="ms">sports_martial_arts</span></div><span class="num">01</span></div><h3 data-t="d1">Muay Thai</h3><p data-t="d1p">The art of eight limbs: punches, kicks, elbows and knees. Pad work with coaches who correct every detail.</p></article>
+      <article class="dcard rv-in" style="--d:.08s"><div class="dtop"><div class="ic"><span class="ms">sports_mma</span></div><span class="num">02</span></div><h3 data-t="d2">Boxing</h3><p data-t="d2p">Footwork, defence and combinations. Great for fitness and for confidence on the street.</p></article>
+      <article class="dcard rv-in" style="--d:.16s"><div class="dtop"><div class="ic"><span class="ms">local_fire_department</span></div><span class="num">03</span></div><h3 data-t="d3">Kickboxing</h3><p data-t="d3p">Fast, loud and fun, often to music. Burns calories, builds stamina and clears your head.</p></article>
+      <article class="dcard rv-in"><div class="dtop"><div class="ic"><span class="ms">sports_kabaddi</span></div><span class="num">04</span></div><h3 data-t="d4">MMA</h3><p data-t="d4p">Striking, wrestling and ground work together, from the basics to ground and pound.</p></article>
+      <article class="dcard rv-in" style="--d:.08s"><div class="dtop"><div class="ic"><span class="ms">sports_gymnastics</span></div><span class="num">05</span></div><h3 data-t="d5">BJJ</h3><p data-t="d5p">Brazilian jiu-jitsu: positions, escapes and submissions. Self-defence that works for any size.</p></article>
+      <article class="dcard rv-in" style="--d:.16s"><div class="dtop"><div class="ic"><span class="ms">escalator_warning</span></div><span class="num">06</span></div><h3 data-t="d6">Kids Taekwondo</h3><p data-t="d6p">Discipline, flexibility and confidence for children. Some kids have trained with us for years.</p></article>
     </div>
   </div>
 </section>
@@ -397,8 +429,8 @@ footer.site{padding:60px 0 120px;border-top:1px solid var(--line);color:var(--mu
 <section class="sec coach" id="coach">
   <div class="wrap coach-grid">
     <div class="coach-media rv-l">
-      <div class="cm-main" id="cmMain"><picture><source srcset="img/ref-win.webp" type="image/webp"><img src="img/ref-win.jpg" alt="Tuấn Nguyễn refereeing an MMA fight" loading="lazy"></picture></div>
-      <div class="cm-sub rv-in" style="--d:.35s"><picture><source srcset="img/faceoff.webp" type="image/webp"><img src="img/faceoff.jpg" alt="Tuấn Nguyễn as referee before a fight" loading="lazy"></picture></div>
+      <div class="cm-main"><picture><source srcset="img/win.webp" type="image/webp"><img src="img/win.jpg" alt="Tuấn Nguyễn refereeing an MMA fight" loading="lazy"></picture></div>
+      <div class="cm-sub rv-in" style="--d:.35s"><picture><source srcset="img/congress.webp" type="image/webp"><img src="img/congress.jpg" alt="Tuấn Nguyễn at the Vietnam MMA Federation congress" loading="lazy"></picture></div>
       <span class="cm-tag"><i></i><span data-t="cmtag">Referee at major MMA events</span></span>
     </div>
     <div>
@@ -406,25 +438,26 @@ footer.site{padding:60px 0 120px;border-top:1px solid var(--line);color:var(--mu
       <h2 class="rv-in">Tuấn<br><span class="grad-text">Nguyễn</span></h2>
       <p class="lead rv-in" data-t="cl">Former national taekwondo champion. Today he referees fights for major MMA organisations, and the rest of the time he is here on the mats, holding pads for beginners and pros.</p>
       <ul class="creds">
-        <li class="rv-in"><svg><use href="#i-check"/></svg><div><b data-t="c1">Former national taekwondo champion</b><span data-t="c1p">Competed for years before starting his own gym.</span></div></li>
-        <li class="rv-in" style="--d:.1s"><svg><use href="#i-check"/></svg><div><b data-t="c2">Referee for major MMA organisations</b><span data-t="c2p">Knows what works in a real fight, and what is safe in training.</span></div></li>
-        <li class="rv-in" style="--d:.2s"><svg><use href="#i-check"/></svg><div><b data-t="c3">A team of coaches</b><span data-t="c3p">Train with Tuấn, Sa and Roel: every session adjusted to your level.</span></div></li>
+        <li class="rv-in"><span class="ms">workspace_premium</span><div><b data-t="c1">Former national taekwondo champion</b><span data-t="c1p">Competed for years before starting his own gym.</span></div></li>
+        <li class="rv-in" style="--d:.08s"><span class="ms">sports</span><div><b data-t="c2">Referee for major MMA organisations</b><span data-t="c2p">Knows what works in a real fight, and what is safe in training.</span></div></li>
+        <li class="rv-in" style="--d:.16s"><span class="ms">groups</span><div><b data-t="c5">Vietnam MMA Federation</b><span data-t="c5p">Delegate at the federation's national congress, term 2025–2030.</span></div></li>
+        <li class="rv-in" style="--d:.24s"><span class="ms">sports_mma</span><div><b data-t="c4">Runs his own tournament</b><span data-t="c4p">Tuấn Nguyễn Championship 2025.</span></div></li>
       </ul>
+      <p class="lead rv-in" style="margin-top:24px" data-t="c3p2">Train with Tuấn and coaches Sa and Roel: every session adjusted to your level.</p>
       <blockquote class="quote rv-in">“The owner of this gym is a former taekwondo national champion. He is also a referee of major MMA organizations now. He is a great teacher.”<cite>kei ku · Google review</cite></blockquote>
     </div>
   </div>
 </section>
 
-<section class="sec" style="padding-bottom:40px">
+<section class="sec">
   <div class="wrap">
     <div class="sec-head"><div><p class="kicker rv-in" data-t="fk">Fight night</p><h2 class="rv-in" data-t="fh">From our mats to the cage</h2></div>
       <p class="lead rv-in" data-t="fl">Tuấn Nguyễn refereeing at big MMA events. The same eye for detail he brings to every class.</p></div>
     <div class="fight">
-      <figure class="rv-in"><picture><source srcset="img/fight-flag.webp" type="image/webp"><img src="img/fight-flag.jpg" alt="MMA fight night" loading="lazy"></picture><figcaption><small data-t="fc1k">Fight night</small><span data-t="fc1">Victory under the lights</span></figcaption></figure>
-      <div class="stack">
-        <figure class="rv-in" style="--d:.12s"><picture><source srcset="img/faceoff.webp" type="image/webp"><img src="img/faceoff.jpg" alt="Fighters face off with Tuấn Nguyễn as referee" loading="lazy"></picture><figcaption><small data-t="fc2k">Referee</small><span data-t="fc2">Face-off before the bell</span></figcaption></figure>
-        <figure class="rv-in" style="--d:.2s"><picture><source srcset="img/ref-win.webp" type="image/webp"><img src="img/ref-win.jpg" alt="Tuấn Nguyễn raises the winner's hand" loading="lazy"></picture><figcaption><small data-t="fc3k">Referee</small><span data-t="fc3">Raising the winner's hand</span></figcaption></figure>
-      </div>
+      <figure class="big rv-in"><picture><source srcset="img/win.webp" type="image/webp"><img src="img/win.jpg" alt="Tuấn Nguyễn raises the winner's hand" loading="lazy"></picture><figcaption><small data-t="fc3k">Referee</small><span data-t="fc3">Raising the winner's hand</span></figcaption></figure>
+      <figure class="rv-in" style="--d:.08s"><picture><source srcset="img/championship.webp" type="image/webp"><img src="img/championship.jpg" alt="Tuấn Nguyễn Championship 2025" loading="lazy"></picture><figcaption><small data-t="fc5k">Tournament</small><span data-t="fc5">Tuấn Nguyễn Championship 2025</span></figcaption></figure>
+      <figure class="rv-in" style="--d:.16s"><picture><source srcset="img/ref-cage.webp" type="image/webp"><img src="img/ref-cage.jpg" alt="Referee in the cage" loading="lazy"></picture><figcaption><small data-t="fc7k">Referee</small><span data-t="fc7">Inside the cage</span></figcaption></figure>
+      <figure class="rv-in" style="--d:.24s"><picture><source srcset="img/ref-team.webp" type="image/webp"><img src="img/ref-team.jpg" alt="Referee team at Rising Legends" loading="lazy"></picture><figcaption><small data-t="fc6k">Referee</small><span data-t="fc6">Referee team at Rising Legends</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -454,8 +487,10 @@ footer.site{padding:60px 0 120px;border-top:1px solid var(--line);color:var(--mu
         </div></div>
     </div>
     <div class="qres rv-in" aria-live="polite">
-      <div id="qOut" class="pop"><small data-t="qrk">We recommend</small><h3 id="qName">Kickboxing</h3><p id="qText"></p></div>
-      <a class="btn btn-red" href="#book" id="qBook"><svg><use href="#i-cal"/></svg><span data-t="qbtn">Book this class</span></a>
+      <p class="kicker" data-t="qrk">We recommend</p>
+      <div id="qOut" class="pop"><h3 id="qName">Kickboxing</h3></div>
+      <p id="qText"></p>
+      <a class="btn btn-red" href="#book" id="qBook"><span class="ms">calendar_month</span><span data-t="qbtn">Book this class</span></a>
     </div>
   </div>
 </section>
@@ -464,31 +499,45 @@ footer.site{padding:60px 0 120px;border-top:1px solid var(--line);color:var(--mu
   <div class="wrap">
     <div class="sec-head"><div><p class="kicker rv-in" data-t="pk">Ways to train</p><h2 class="rv-in" data-t="ph">Choose your format</h2></div>
       <p class="lead rv-in" data-t="pl">Tell us your plan, and we'll send the current prices on WhatsApp or Zalo.</p></div>
+    <div class="sched rv-in">
+      <p class="kicker" data-t="sk">Class times</p>
+      <div class="sched-row">
+        <div class="sitem"><span class="ms">sports_martial_arts</span><div><b data-t="s1">Muay Thai</b><span data-t="s1t">Tue &amp; Thu 15:00 · Sat 11:30</span></div></div>
+        <div class="sitem"><span class="ms">sports_kabaddi</span><div><b data-t="s2">Jiu-jitsu</b><span data-t="s2t">10:00</span></div></div>
+        <div class="sitem"><span class="ms">person</span><div><b data-t="s3">Private 1-on-1</b><span data-t="s3t">Any time 6:00–21:00, by booking</span></div></div>
+      </div>
+    </div>
     <div class="formats">
-      <article class="fcard rv-in"><svg class="ic"><use href="#i-bolt"/></svg><h3 data-t="p1">Drop-in class</h3><p data-t="p1p">One group class, any style. Perfect if you're in Da Nang for a few days.</p><div class="price" data-t="ask">Price on request</div><a class="btn btn-ghost" data-ask="p1" href="#"><span data-t="askbtn">Ask the price</span></a></article>
-      <article class="fcard hot rv-in" style="--d:.08s"><span class="ribbon" data-t="fav">Guests' favourite</span><svg class="ic"><use href="#i-user"/></svg><h3 data-t="p2">Private 1-on-1</h3><p data-t="p2p">60 minutes with Tuấn or another coach, built around your goals. Many guests book it twice a week.</p><div class="price" data-t="ask">Price on request</div><a class="btn btn-red" data-ask="p2" href="#"><span data-t="askbtn">Ask the price</span></a></article>
-      <article class="fcard rv-in" style="--d:.16s"><svg class="ic"><use href="#i-cal"/></svg><h3 data-t="p3">Monthly membership</h3><p data-t="p3p">Group classes for a whole month. The best value if you live in Da Nang or stay longer.</p><div class="price" data-t="ask">Price on request</div><a class="btn btn-ghost" data-ask="p3" href="#"><span data-t="askbtn">Ask the price</span></a></article>
-      <article class="fcard rv-in" style="--d:.24s"><svg class="ic"><use href="#i-kid"/></svg><h3 data-t="p4">Kids classes</h3><p data-t="p4p">Taekwondo and martial arts for children, with patient coaches and clear progress.</p><div class="price" data-t="ask">Price on request</div><a class="btn btn-ghost" data-ask="p4" href="#"><span data-t="askbtn">Ask the price</span></a></article>
+      <article class="fcard rv-in"><div class="fhead"><span class="ms ic">bolt</span></div><h3 data-t="p1">Drop-in class</h3><p data-t="p1p">One group class, any style. Perfect if you're in Da Nang for a few days.</p><div class="price" data-t="ask">Price on request</div><a class="btn btn-ghost btn-sm" data-ask="p1" href="#"><span data-t="askbtn">Ask the price</span></a></article>
+      <article class="fcard hot rv-in" style="--d:.08s"><div class="fhead"><span class="ms ic">person</span><span class="ribbon" data-t="fav">Guests' favourite</span></div><h3 data-t="p2">Private 1-on-1</h3><p data-t="p2p">60 minutes with Tuấn or another coach, built around your goals. Many guests book it twice a week.</p><div class="price" data-t="ask">Price on request</div><a class="btn btn-red btn-sm" data-ask="p2" href="#"><span data-t="askbtn">Ask the price</span></a></article>
+      <article class="fcard rv-in" style="--d:.16s"><div class="fhead"><span class="ms ic">calendar_month</span></div><h3 data-t="p3">Monthly membership</h3><p data-t="p3p">Group classes for a whole month. The best value if you live in Da Nang or stay longer.</p><div class="price" data-t="ask">Price on request</div><a class="btn btn-ghost btn-sm" data-ask="p3" href="#"><span data-t="askbtn">Ask the price</span></a></article>
+      <article class="fcard rv-in" style="--d:.24s"><div class="fhead"><span class="ms ic">escalator_warning</span></div><h3 data-t="p4">Kids classes</h3><p data-t="p4p">Taekwondo and martial arts for children, with patient coaches and clear progress.</p><div class="price" data-t="ask">Price on request</div><a class="btn btn-ghost btn-sm" data-ask="p4" href="#"><span data-t="askbtn">Ask the price</span></a></article>
     </div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:20px">
+<section class="sec tight-top">
   <div class="wrap">
     <div class="sec-head"><div><p class="kicker rv-in" data-t="gk">The gym</p><h2 class="rv-in" data-t="gh">Inside the gym</h2></div>
       <p class="lead rv-in" data-t="gl">Freshly renovated, airy and clean: a cage, heavy bags along the wall and flags of the countries our members come from.</p></div>
-    <div class="gallery" id="gallery">
-      <figure class="rv-in"><picture><source srcset="img/hero.webp" type="image/webp"><img src="img/hero.jpg" alt="Heavy bags and the cage" loading="lazy"></picture></figure>
-      <figure class="rv-in" style="--d:.08s"><picture><source srcset="img/flags.webp" type="image/webp"><img src="img/flags.jpg" alt="Training hall with flags" loading="lazy"></picture></figure>
-      <figure class="wide rv-in" style="--d:.16s"><picture><source srcset="img/ref-win.webp" type="image/webp"><img src="img/ref-win.jpg" alt="Fight night" loading="lazy"></picture></figure>
-    </div>
+  </div>
+  <div class="gallery" id="gallery">
+    <figure class="wide rv-in" style="--d:0.00s"><picture><source srcset="img/corridor.webp" type="image/webp"><img src="img/corridor.jpg" alt="Training hall with orange columns and flags" loading="lazy"></picture></figure>
+    <figure class="rv-in" style="--d:0.06s"><picture><source srcset="img/bags3.webp" type="image/webp"><img src="img/bags3.jpg" alt="Heavy bags with the gym logo" loading="lazy"></picture></figure>
+    <figure class="rv-in" style="--d:0.12s"><picture><source srcset="img/logo-shelf.webp" type="image/webp"><img src="img/logo-shelf.jpg" alt="Gym logo, belts and trophies" loading="lazy"></picture></figure>
+    <figure class="rv-in" style="--d:0.18s"><picture><source srcset="img/bag-logo.webp" type="image/webp"><img src="img/bag-logo.jpg" alt="Tuấn Nguyễn MMA heavy bag" loading="lazy"></picture></figure>
+    <figure class="wide rv-in" style="--d:0.24s"><picture><source srcset="img/bags-row.webp" type="image/webp"><img src="img/bags-row.jpg" alt="Row of heavy bags" loading="lazy"></picture></figure>
+    <figure class="rv-in" style="--d:0.30s"><picture><source srcset="img/hall.webp" type="image/webp"><img src="img/hall.jpg" alt="Main hall" loading="lazy"></picture></figure>
+    <figure class="rv-in" style="--d:0.36s"><picture><source srcset="img/boxreal.webp" type="image/webp"><img src="img/boxreal.jpg" alt="Uppercut bag" loading="lazy"></picture></figure>
+    <figure class="rv-in" style="--d:0.42s"><picture><source srcset="img/dummy.webp" type="image/webp"><img src="img/dummy.jpg" alt="Grappling dummy" loading="lazy"></picture></figure>
+    <figure class="wide rv-in" style="--d:0.48s"><picture><source srcset="img/cage.webp" type="image/webp"><img src="img/cage.jpg" alt="Boxing and MMA cage" loading="lazy"></picture></figure>
   </div>
 </section>
 
-<section class="sec" id="reviews" style="padding-top:40px">
+<section class="sec" id="reviews">
   <div class="wrap">
     <div class="rv-top"><div><p class="kicker rv-in" data-t="rk">Reviews</p><h2 class="rv-in" data-t="rh">Fighters from all over the world</h2></div>
-      <a class="gscore rv-in" href="https://www.google.com/maps/place/?q=place_id:ChIJ2wioYcoZQjER4QuUZYmTSLU" target="_blank" rel="noopener"><b>5.0</b><span><span class="stars">★★★★★</span><small data-t="rall">317 reviews on Google</small></span></a>
+      <a class="gscore rv-in" href="https://www.google.com/maps/place/?q=place_id:ChIJ2wioYcoZQjER4QuUZYmTSLU" target="_blank" rel="noopener"><svg class="brand-ic" aria-hidden="true"><use href="#b-google"/></svg><b>5.0</b><span><span class="stars"><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span></span><small data-t="rall">317 reviews on Google</small></span></a>
     </div>
   </div>
   <div class="rv-rows rv-in" id="rvRows"><div class="rv-row" id="rv1"></div><div class="rv-row r2" id="rv2"></div></div>
@@ -496,7 +545,7 @@ footer.site{padding:60px 0 120px;border-top:1px solid var(--line);color:var(--mu
 
 <section class="sec book" id="book">
   <div class="wrap book-grid">
-    <div class="book-side">
+    <div>
       <p class="kicker rv-in" data-t="bk">Book</p>
       <h2 class="rv-in" data-t="bh">Book a trial class</h2>
       <p class="lead rv-in" data-t="bl">Pick a class, a day and a time. Your request opens in WhatsApp with everything filled in, and the coach confirms.</p>
@@ -514,37 +563,37 @@ footer.site{padding:60px 0 120px;border-top:1px solid var(--line);color:var(--mu
       </div>
       <label class="f"><span data-t="fp">People</span><select id="fPeople"><option>1</option><option>2</option><option>3</option><option>4+</option></select></label>
       <label class="f"><span data-t="fno">Anything we should know? (optional)</span><textarea id="fNote"></textarea></label>
-      <button class="btn btn-wa" type="submit"><svg><use href="#i-wa"/></svg><span data-t="send">Send via WhatsApp</span></button>
+      <button class="btn btn-wa" type="submit"><svg class="brand-ic" aria-hidden="true"><use href="#b-wa"/></svg><span data-t="send">Send via WhatsApp</span></button>
       <p class="or"><span data-t="or">or message us on</span> <a href="https://zalo.me/0888690069" target="_blank" rel="noopener">Zalo</a></p>
     </form>
   </div>
 </section>
 
-<section class="sec" id="visit" style="padding-top:60px">
+<section class="sec tight-top" id="visit">
   <div class="wrap visit-grid">
     <div class="info rv-in">
       <p class="kicker" data-t="vk">Find us</p>
-      <h2 style="font-size:clamp(2rem,4vw,3rem)">72 Lê Cơ</h2>
+      <h2>72 Lê Cơ</h2>
       <dl>
-        <div><dt data-t="va">Address</dt><dd>72–76 Lê Cơ, Hòa Cường, Hải Châu, Đà Nẵng</dd></div>
-        <div><dt data-t="vh">Hours</dt><dd data-t="vhv">Every day 6:00–21:00</dd></div>
-        <div><dt data-t="vp">Phone · Zalo · WhatsApp</dt><dd><a href="tel:+84888690069">0888 690 069</a></dd></div>
+        <div><dt><span class="ms">location_on</span><span data-t="va">Address</span></dt><dd>72–76 Lê Cơ, Hòa Cường, Hải Châu, Đà Nẵng</dd></div>
+        <div><dt><span class="ms">schedule</span><span data-t="vh">Hours</span></dt><dd data-t="vhv">Every day 6:00–21:00</dd></div>
+        <div><dt><span class="ms">call</span><span data-t="vp">Phone · Zalo · WhatsApp</span></dt><dd><a href="tel:+84888690069">0888 690 069</a></dd></div>
       </dl>
-      <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&destination=Tu%E1%BA%A5n+Nguy%E1%BB%85n+MMA&destination_place_id=ChIJ2wioYcoZQjER4QuUZYmTSLU" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span data-t="dir">Directions</span></a>
+      <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&destination=Tu%E1%BA%A5n+Nguy%E1%BB%85n+MMA&destination_place_id=ChIJ2wioYcoZQjER4QuUZYmTSLU" target="_blank" rel="noopener"><span class="ms">location_on</span><span data-t="dir">Directions</span></a>
     </div>
     <div class="map rv-in" style="--d:.12s"><iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=16.0416117,108.219869&z=16&output=embed"></iframe></div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:40px">
+<section class="sec tight-top">
   <div class="wrap">
-    <div style="text-align:center;margin-bottom:30px"><p class="kicker rv-in" data-t="qa">Questions</p><h2 class="rv-in" data-t="qah">Before your first class</h2></div>
+    <div class="sec-head center"><p class="kicker rv-in" data-t="qa">Questions</p><h2 class="rv-in" data-t="qah">Before your first class</h2></div>
     <div class="faq rv-in">
-      <details open><summary data-t="a1q">I've never trained. Can I join?</summary><p data-t="a1">Yes. Many members started from zero. Coaches show every technique step by step and adjust the intensity to you.</p></details>
-      <details><summary data-t="a2q">Do the coaches speak English?</summary><p data-t="a2">Yes. Coaches explain in simple English, and many of our members are from abroad.</p></details>
-      <details><summary data-t="a3q">I'm only here for a few days. Can I train?</summary><p data-t="a3">Of course. Book a drop-in class or a private session, no membership needed.</p></details>
-      <details><summary data-t="a4q">Do you have classes for kids?</summary><p data-t="a4">Yes, taekwondo and martial arts classes for children of all levels.</p></details>
-      <details><summary data-t="a5q">What should I bring?</summary><p data-t="a5">Comfortable sportswear, a towel and water. Ask us about gloves and wraps when you book.</p></details>
+      <details open><summary><span data-t="a1q">I've never trained. Can I join?</span><span class="ms">add</span></summary><p data-t="a1">Yes. Many members started from zero. Coaches show every technique step by step and adjust the intensity to you.</p></details>
+      <details><summary><span data-t="a2q">Do the coaches speak English?</span><span class="ms">add</span></summary><p data-t="a2">Yes. Coaches explain in simple English, and many of our members are from abroad.</p></details>
+      <details><summary><span data-t="a3q">I'm only here for a few days. Can I train?</span><span class="ms">add</span></summary><p data-t="a3">Of course. Book a drop-in class or a private session, no membership needed.</p></details>
+      <details><summary><span data-t="a4q">Do you have classes for kids?</span><span class="ms">add</span></summary><p data-t="a4">Yes, taekwondo and martial arts classes for children of all levels.</p></details>
+      <details><summary><span data-t="a5q">What should I bring?</span><span class="ms">add</span></summary><p data-t="a5">Comfortable sportswear, a towel and water. Ask us about gloves and wraps when you book.</p></details>
     </div>
   </div>
 </section>
@@ -553,15 +602,15 @@ footer.site{padding:60px 0 120px;border-top:1px solid var(--line);color:var(--mu
 <footer class="site">
   <div class="wrap">
     <div class="foot">
-      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Tuấn Nguyễn MMA</b><small>NEVER GIVE UP · WE ARE MMA</small></span></a>
+      <a class="brand" href="#top"><img src="img/logo-180.png" alt="" width="46" height="46"><span><b>Tuấn Nguyễn MMA</b><small>Never give up · We are MMA</small></span></a>
       <span>72–76 Lê Cơ, Hải Châu, Đà Nẵng · 0888 690 069</span>
     </div>
     <p class="demo" data-t="demo">Demo website · made by Roman, webchoban.com</p>
   </div>
 </footer>
 
-<div class="fab"><a class="zl" href="https://zalo.me/0888690069" target="_blank" rel="noopener" aria-label="Zalo">Zalo</a><a class="wa" href="https://wa.me/84888690069" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a></div>
-<div class="mbar"><a class="btn btn-red" href="#book"><span data-t="topcta">Book a class</span></a><a class="btn btn-ghost" href="tel:+84888690069"><span data-t="call">Call</span></a></div>
+<div class="fab"><a class="zl" href="https://zalo.me/0888690069" target="_blank" rel="noopener" aria-label="Zalo"><svg class="brand-ic"><use href="#b-zalo"/></svg></a><a class="wa" href="https://wa.me/84888690069" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="brand-ic"><use href="#b-wa"/></svg></a></div>
+<div class="mbar"><a class="btn btn-red" href="#book"><span class="ms">calendar_month</span><span data-t="topcta">Book a class</span></a><a class="ico zl" href="https://zalo.me/0888690069" target="_blank" rel="noopener" aria-label="Zalo"><svg class="brand-ic"><use href="#b-zalo"/></svg></a><a class="ico wa" href="https://wa.me/84888690069" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="brand-ic"><use href="#b-wa"/></svg></a></div>
 
 <script>
 (function () {
@@ -766,6 +815,26 @@ footer.site{padding:60px 0 120px;border-top:1px solid var(--line);color:var(--mu
       few: "只待几天？选单次课或私教课，不用办卡。", long: "长住的话，月卡加每周 1–2 节私教最划算。",
       lv: ["从基础开始，安全第一。", "打磨技术，提升强度。", "高强度训练、实战对练和战术。"]}
   };
+  var ADD = {
+    vi: {c4: "Có giải đấu mang tên mình", c4p: "Tuấn Nguyễn Championship 2025.", c5: "Liên đoàn Võ thuật tổng hợp Việt Nam", c5p: "Đại biểu Đại hội toàn quốc nhiệm kỳ 2025–2030.",
+      c3p2: "Tập cùng Tuấn và các HLV Sa, Roel: mỗi buổi điều chỉnh theo trình độ của bạn.",
+      fc5k: "Giải đấu", fc5: "Tuấn Nguyễn Championship 2025", fc6k: "Trọng tài", fc6: "Tổ trọng tài giải Rising Legends", fc7k: "Trọng tài", fc7: "Trong lồng đấu",
+      sk: "Lịch tập", s1: "Muay Thai", s1t: "Thứ 3 & thứ 5 15:00 · thứ 7 11:30", s2: "Jiu-jitsu", s2t: "10:00", s3: "Kèm riêng 1-1", s3t: "Mọi giờ 6:00–21:00, đặt trước"},
+    ru: {c4: "Свой турнир", c4p: "Tuấn Nguyễn Championship 2025.", c5: "Федерация ММА Вьетнама", c5p: "Делегат национального съезда федерации, созыв 2025–2030.",
+      c3p2: "Тренируйтесь с Tuấn и тренерами Sa и Roel: каждое занятие под ваш уровень.",
+      fc5k: "Турнир", fc5: "Tuấn Nguyễn Championship 2025", fc6k: "Рефери", fc6: "Судейская бригада турнира Rising Legends", fc7k: "Рефери", fc7: "В клетке",
+      sk: "Расписание", s1: "Муай-тай", s1t: "Вт и чт 15:00 · сб 11:30", s2: "Джиу-джитсу", s2t: "10:00", s3: "Индивидуально", s3t: "В любое время 6:00–21:00, по записи"},
+    ko: {c4: "자신의 이름을 건 대회", c4p: "Tuấn Nguyễn Championship 2025.", c5: "베트남 MMA 연맹", c5p: "연맹 전국 대의원 대회 대의원 (2025–2030).",
+      c3p2: "뚜언, 사, 로엘 코치와 함께: 매 수업이 실력에 맞춰져요.",
+      fc5k: "대회", fc5: "Tuấn Nguyễn Championship 2025", fc6k: "심판", fc6: "Rising Legends 심판단", fc7k: "심판", fc7: "케이지 안에서",
+      sk: "수업 시간", s1: "무에타이", s1t: "화·목 15:00 · 토 11:30", s2: "주짓수", s2t: "10:00", s3: "1:1 개인 레슨", s3t: "6:00–21:00 언제든, 예약제"},
+    zh: {c4: "以他命名的赛事", c4p: "Tuấn Nguyễn Championship 2025。", c5: "越南综合格斗联合会", c5p: "联合会全国代表大会代表（2025–2030 届）。",
+      c3p2: "和 Tuấn 以及 Sa、Roel 教练一起训练：每节课都按你的水平调整。",
+      fc5k: "赛事", fc5: "Tuấn Nguyễn Championship 2025", fc6k: "裁判", fc6: "Rising Legends 裁判团队", fc7k: "裁判", fc7: "八角笼中",
+      sk: "上课时间", s1: "泰拳", s1t: "周二、周四 15:00 · 周六 11:30", s2: "柔术", s2t: "10:00", s3: "一对一私教", s3t: "6:00–21:00 随时，需预约"}
+  };
+  Object.keys(ADD).forEach(function (k) { Object.assign(L[k], ADD[k]); });
+
   var EN = {};
   document.querySelectorAll("[data-t]").forEach(function (el) { EN[el.getAttribute("data-t")] = el.textContent; });
   Object.assign(EN, {name: "English", today: "Today", tomorrow: "Tomorrow", lvls: ["Never trained", "Some experience", "Experienced"],
@@ -807,7 +876,7 @@ footer.site{padding:60px 0 120px;border-top:1px solid var(--line);color:var(--mu
   fillMq("mq1", MQ1); fillMq("mq1b", MQ1); fillMq("mq2", MQ2); fillMq("mq2b", MQ2);
 
   // отзывы двумя лентами
-  function rvCard(r) { return '<article class="rv"><span class="stars">★★★★★</span><p lang="' + r[1] + '"></p><footer><i>' + r[0].charAt(0) + "</i><span>" + r[0] + " · Google</span></footer></article>"; }
+  function rvCard(r) { return '<article class="rv"><span class="stars"><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span></span><p lang="' + r[1] + '"></p><footer><i>' + r[0].charAt(0) + "</i><span>" + r[0] + " · Google</span></footer></article>"; }
   function fillRv(id, arr) { var el = document.getElementById(id); el.innerHTML = arr.concat(arr).map(rvCard).join("");
     el.querySelectorAll("p").forEach(function (p, i) { p.textContent = arr[i % arr.length][2]; }); }
   fillRv("rv1", REVIEWS.slice(0, 5)); fillRv("rv2", REVIEWS.slice(5));
