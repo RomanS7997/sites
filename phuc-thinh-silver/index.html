@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phúc Thịnh Silver · Silver ring making class in Hội An</title>
+<meta name="description" content="Phúc Thịnh Silver, 10E Bà Triệu, Hội An. Make your own 925 silver ring with a family of silversmiths: plain ring 700,000₫ (1 hour), ring with a stone or complex design 1,500,000₫ (3 hours), bangle 1,200,000–1,400,000₫, plus silver at 150,000₫ per gram. 5.0 on Google.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121010">
+<meta property="og:title" content="Phúc Thịnh Silver · Silver ring making class, Hội An">
+<meta property="og:description" content="Melt · Shape · Engrave · Polish · 925 sterling silver">
+<meta property="og:image" content="https://romans7997.github.io/sites/phuc-thinh-silver/img/hero.jpg">
+<link rel="icon" type="image/png" href="img/logo-64.png"><link rel="apple-touch-icon" href="img/logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- иконки: Material Symbols (Google, Apache 2.0), только нужные знаки -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=arrow_forward,build,calendar_month,check_circle,diamond,directions,expand_more,favorite,local_fire_department,location_on,schedule,scale,star,storefront,waving_hand,workspace_premium&display=block" rel="stylesheet">
+<style>
+/* Phúc Thịnh Silver, 01.12: отдельная страница (не шаблон site-kit) по прайсу мастерской.
+   Цвета их вывески и фартуков: красный, золото знака, чёрный; серебро для заголовков. Знак — круглый иероглиф долголетия с визитки.
+   Шрифты: Cormorant Garamond (заголовки), Inter (текст). Иконки: Material Symbols Rounded; WhatsApp, Zalo, Google: Simple Icons (CC0).
+   Сетка отступов: 8 / 16 / 24 / 32 / 48 / 64 / 96 / 120; поля 24 px, на телефоне 16 px. */
+:root{--bg:#121010;--bg-2:#191615;--card:#1f1b1a;--card-2:#262120;--text:#f3eee8;--muted:#b3a8a0;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.16);
+  --red:#b81d24;--red-2:#8c1218;--gold:#e8b84a;--gold-2:#f5d27e;
+  --silver:linear-gradient(100deg,#ffffff 0%,#c4c9cf 38%,#f7f7f7 55%,#9ea4ab 100%);
+  --head:'Cormorant Garamond',Georgia,serif;--r:22px;--gut:24px;--sec:120px;--gap:24px;--pad:32px}
+@media (max-width:760px){:root{--gut:16px;--sec:80px;--gap:16px;--pad:24px;--r:18px}}
+html:lang(ko){--head:'Noto Serif KR','Cormorant Garamond',serif}
+html:lang(zh){--head:'Noto Serif SC','Cormorant Garamond',serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 'Inter','Noto Sans KR','Noto Sans SC',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+p{margin:0}
+.wrap{width:min(1200px,100% - var(--gut) * 2);margin-inline:auto}
+.ms{font-family:'Material Symbols Rounded';font-weight:500;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;
+  direction:ltr;display:inline-block;flex:none;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24;user-select:none}
+.brand-ic{width:24px;height:24px;flex:none;fill:currentColor}
+h1,h2,h3{font-family:var(--head);font-weight:600;margin:0;line-height:1.08;letter-spacing:.005em}
+html:lang(vi) :is(h1,h2,h3){line-height:1.2}
+html:lang(ko) :is(h1,h2,h3),html:lang(zh) :is(h1,h2,h3){line-height:1.3;font-weight:700}
+html:lang(ko) body{word-break:keep-all}
+h2{font-size:clamp(2.3rem,4.6vw,3.6rem)}
+.silver{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{display:flex;align-items:center;gap:12px;margin:0 0 16px;font:600 .76rem/1.3 'Inter',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.kicker::before{content:"";width:28px;height:1.5px;background:currentColor;flex:none}
+.center .kicker{justify-content:center}
+.lead{color:var(--muted);font-size:1.06rem;line-height:1.72;max-width:620px}
+h2+.lead{margin-top:20px}
+section{position:relative}
+.sec{padding:var(--sec) 0}
+.sec.tight-top{padding-top:0}
+.sec-head{display:grid;grid-template-columns:1fr minmax(0,440px);gap:24px 48px;align-items:end;margin-bottom:56px}
+.sec-head .lead{margin:0}
+.sec-head.center{display:block;text-align:center;margin-bottom:48px}
+.sec-head.center .lead{margin:20px auto 0}
+@media (max-width:860px){.sec-head{grid-template-columns:1fr;margin-bottom:36px}}
+
+/* кнопки */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;border:0;cursor:pointer;
+  font:600 .95rem/1 'Inter',sans-serif;overflow:hidden;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}
+.btn .ms{font-size:22px}
+.btn-main{background:linear-gradient(135deg,#c8232b,#8c1218);color:#fff;box-shadow:0 18px 38px -18px rgba(184,29,36,.9)}
+.btn-main::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,230,190,.3) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%,62%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 24px 46px -18px rgba(184,29,36,1)}
+.btn-line{background:rgba(255,255,255,.03);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.btn-line:hover{background:rgba(255,255,255,.08)}
+.btn-wa{background:#25d366;color:#05230e}
+.btn-sm{min-height:46px;padding:0 20px;font-size:.88rem}
+
+/* шапка */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--red),var(--gold));z-index:60}
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(18,16,16,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav-in{display:flex;align-items:center;gap:32px;height:84px;transition:height .3s}
+.nav.solid .nav-in{height:70px}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.brand img{width:46px;height:46px;flex:none;filter:drop-shadow(0 6px 14px rgba(232,184,74,.25))}
+.wordmark{display:block;line-height:1}
+.wordmark b{display:block;font:700 1.45rem/1 var(--head);letter-spacing:.12em;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wordmark small{display:block;margin-top:5px;font:600 .58rem/1 'Inter',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.links{display:flex;gap:28px;margin-left:auto;font-size:.9rem;font-weight:500}
+.links a{opacity:.78;position:relative;padding:8px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+.links a:hover{opacity:1}.links a:hover::after{transform:scaleX(1)}
+.nav-end{display:flex;align-items:center;gap:12px}
+.lang{position:relative}
+.lang>button{display:flex;align-items:center;gap:4px;height:42px;padding:0 12px 0 16px;border-radius:999px;border:1px solid var(--line-2);background:transparent;cursor:pointer;font-weight:600;font-size:.82rem}
+.lang>button .ms{font-size:20px}
+.lang ul{position:absolute;right:0;top:50px;margin:0;padding:6px;list-style:none;background:var(--card-2);border:1px solid var(--line-2);border-radius:16px;min-width:168px;box-shadow:0 24px 48px -16px rgba(0,0,0,.7)}
+.lang ul button{width:100%;text-align:left;padding:10px 12px;border:0;border-radius:10px;background:transparent;cursor:pointer;font-size:.92rem}
+.lang ul button:hover,.lang ul button[aria-current=true]{background:rgba(184,29,36,.22)}
+@media (max-width:1060px){.links{display:none}.nav-end{margin-left:auto}}
+@media (max-width:600px){.nav-in,.nav.solid .nav-in{height:66px}.nav-cta{display:none}.brand img{width:40px;height:40px}.wordmark b{font-size:1.22rem}.wordmark small{font-size:.5rem;letter-spacing:.24em}}
+
+/* обложка */
+.hero{min-height:100svh;display:flex;align-items:center;padding:136px 0 96px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;width:760px;height:760px;right:-200px;top:-220px;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(184,29,36,.32),rgba(184,29,36,0) 65%)}
+.hero::after{content:"";position:absolute;width:640px;height:640px;left:-280px;bottom:-300px;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(232,184,74,.16),rgba(232,184,74,0) 65%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
+.hero h1{font-size:clamp(3rem,5.6vw,5.4rem);line-height:1.02}
+html:lang(vi) .hero h1{line-height:1.14}
+html:lang(ko) .hero h1,html:lang(zh) .hero h1{font-size:clamp(2.6rem,5vw,4.4rem);line-height:1.22}
+.hero h1 .ln{display:block;opacity:0;transform:translateY(28px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;padding-bottom:.04em}
+.hero h1 .ln:nth-child(2){animation-delay:.12s}.hero h1 .ln:nth-child(3){animation-delay:.24s}
+.hero h1 em{font-style:italic;font-weight:600;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.12em}
+html:lang(ko) .hero h1 em,html:lang(zh) .hero h1 em{font-style:normal}
+.hero h1 .ln3{font-size:.5em;font-weight:500;font-style:italic;color:var(--gold-2);margin-top:.3em;letter-spacing:.01em}
+html:lang(ko) .hero h1 .ln3,html:lang(zh) .hero h1 .ln3{font-style:normal}
+@keyframes rise{to{opacity:1;transform:none}}
+.fade{opacity:0;transform:translateY(16px);animation:rise .8s .4s cubic-bezier(.2,.8,.2,1) forwards}
+.fade.d2{animation-delay:.52s}.fade.d3{animation-delay:.64s}
+.hero .lead{margin-top:24px;font-size:1.1rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.badge{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line-2);font-size:.86rem;font-weight:500}
+.badge .ms{font-size:20px;color:var(--gold)}
+/* коллаж */
+.collage{position:relative;aspect-ratio:1/1.1;max-width:560px;justify-self:end;width:100%}
+.c-main{position:absolute;inset:0 4% 8% 14%;border-radius:999px 999px 26px 26px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(232,184,74,.25);animation:rise 1s .1s cubic-bezier(.2,.8,.2,1) both}
+.c-main img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.05);animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.13) translate(-1%,1%)}}
+.c-a{position:absolute;left:0;bottom:0;width:40%;aspect-ratio:3/4;border-radius:20px;overflow:hidden;border:5px solid var(--card-2);box-shadow:0 30px 60px -30px rgba(0,0,0,.9);transform:rotate(-5deg);animation:float 7s ease-in-out infinite}
+.c-b{position:absolute;right:-2%;bottom:6%;width:38%;aspect-ratio:1/1;border-radius:20px;overflow:hidden;border:5px solid var(--card-2);box-shadow:0 30px 60px -30px rgba(0,0,0,.9);transform:rotate(4deg);animation:float 8s 1s ease-in-out infinite}
+.c-a img,.c-b img{width:100%;height:100%;object-fit:cover}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.seal{position:absolute;left:3%;top:5%;width:128px;height:128px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#2a2322,#141110);display:grid;place-items:center;box-shadow:0 20px 40px -18px rgba(0,0,0,.9),0 0 0 1px rgba(232,184,74,.35)}
+.seal svg.ring{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);animation:spin 28s linear infinite}
+.seal svg.ring text{font:700 10px 'Inter',sans-serif;letter-spacing:2.4px;fill:var(--gold)}
+.seal img{width:56px;height:56px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:960px){.hero{padding:112px 0 72px;min-height:0}.hero-grid{grid-template-columns:1fr;gap:48px}.collage{justify-self:center;max-width:520px}}
+@media (max-width:600px){.hero .lead{font-size:1.02rem}.hero-ctas .btn{flex:1 1 220px}.seal{width:100px;height:100px}.seal img{width:44px;height:44px}.seal svg.ring text{font-size:8.6px;letter-spacing:1.6px}}
+
+/* бегущая строка */
+.band{background:linear-gradient(90deg,#8c1218,#b81d24 50%,#8c1218);color:var(--gold-2);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:0 -2%}
+.mq{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font:600 italic 1.55rem/1 var(--head);white-space:nowrap}
+html:lang(ko) .mq span,html:lang(zh) .mq span{font-style:normal;font-size:1.3rem}
+.mq span i{width:8px;height:8px;transform:rotate(45deg);background:var(--gold);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* цифры */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.stat{padding:28px 24px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.stat b{display:flex;align-items:baseline;gap:6px;font:700 clamp(2rem,3.2vw,2.7rem)/1 var(--head)}
+.stat b span{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat b .ms{font-size:24px;color:var(--gold);align-self:center}
+.stat>span{display:block;margin-top:10px;color:var(--muted);font-size:.92rem;line-height:1.45}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:22px 16px;min-width:0}.stat b{font-size:clamp(1.5rem,6.6vw,2.4rem);flex-wrap:wrap}}
+
+/* мастер-классы */
+.exp{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.xcard{position:relative;display:flex;flex-direction:column;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform .3s,box-shadow .3s}
+.xcard:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(232,184,74,.35),0 30px 60px -36px rgba(0,0,0,.9)}
+.xmedia{position:relative;aspect-ratio:4/5;overflow:hidden}
+.xmedia img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.xcard:hover .xmedia img{transform:scale(1.05)}
+.xmedia::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(0deg,rgba(31,27,26,1),rgba(31,27,26,0))}
+.xtime{position:absolute;left:16px;top:16px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(18,16,16,.78);backdrop-filter:blur(6px);font-size:.8rem;font-weight:600}
+.xtime .ms{font-size:17px;color:var(--gold)}
+.xfav{position:absolute;right:14px;top:16px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--gold);color:#2a1a07;font-size:.76rem;font-weight:700}
+.xfav .ms{font-size:16px}
+.xbody{display:flex;flex-direction:column;flex:1;padding:0 24px 24px;margin-top:-28px;position:relative;z-index:1}
+.xbody h3{font-size:1.65rem}
+.xbody>p{margin-top:10px;color:var(--muted);font-size:.94rem;line-height:1.6}
+.steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;font-size:.93rem}
+.steps li{display:flex;gap:8px;align-items:flex-start;line-height:1.45;color:#ddd4cc}
+.steps li .ms{font-size:18px;color:var(--gold);margin-top:1px}
+.xfoot{margin-top:auto;padding-top:20px}
+.price b{display:block;font:700 1.75rem/1.05 var(--head);background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.price small{display:block;margin-top:4px;color:var(--gold-2);font-size:.82rem;font-weight:600}
+.xcard .btn{margin-top:16px;width:100%;min-height:48px}
+@media (max-width:1100px){.exp{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.exp{grid-template-columns:1fr}.xmedia{aspect-ratio:16/11}}
+.also{display:flex;align-items:center;gap:14px;margin-top:var(--gap);padding:18px 24px;border-radius:18px;background:rgba(232,184,74,.08);box-shadow:inset 0 0 0 1px rgba(232,184,74,.28);font-size:.98rem}
+.also .ms{color:var(--gold)}
+
+/* как считается цена */
+.formula{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--gap);align-items:stretch}
+.fcard{padding:36px var(--pad);border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.fcard.b{background:linear-gradient(160deg,#2a2321,#1b1716);box-shadow:inset 0 0 0 1px rgba(232,184,74,.3)}
+.fic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;margin-bottom:22px;background:rgba(184,29,36,.18);color:#ff8f8f}
+.fcard.b .fic{background:rgba(232,184,74,.16);color:var(--gold-2)}
+.fic .ms{font-size:32px}
+.fcard h3{font-size:1.9rem}
+.fcard p{margin-top:12px;color:var(--muted);line-height:1.7}
+.fcard .big{display:block;margin-top:18px;font:700 2.2rem/1 var(--head);background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plus{display:grid;place-items:center;font:600 3rem/1 var(--head);color:var(--gold)}
+@media (max-width:860px){.formula{grid-template-columns:1fr}.plus{font-size:2.4rem;padding:0}}
+
+/* как это проходит */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);position:relative}
+.how::before{content:"";position:absolute;left:12%;right:12%;top:40px;border-top:1.5px dashed rgba(232,184,74,.3)}
+.hstep{position:relative;z-index:1;text-align:center;padding:0 8px}
+.hic{width:80px;height:80px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:inset 0 0 0 1px rgba(232,184,74,.35),0 16px 30px -18px rgba(0,0,0,.9);color:var(--gold);position:relative}
+.hic .ms{font-size:34px}
+.hic i{position:absolute;right:-4px;top:-4px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font:700 .8rem/28px 'Inter',sans-serif;font-style:normal}
+.hstep h3{font-size:1.6rem}
+.hstep p{margin-top:8px;color:var(--muted);font-size:.95rem;line-height:1.6}
+@media (max-width:860px){.how{grid-template-columns:1fr 1fr;row-gap:40px}.how::before{display:none}}
+@media (max-width:460px){.how{grid-template-columns:1fr}.hstep{display:grid;grid-template-columns:64px 1fr;gap:16px;text-align:left;padding:0}.hic{width:64px;height:64px;margin:0}.hic .ms{font-size:28px}}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:72px}
+.wcard{padding:var(--pad) 24px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s}
+.wcard:hover{transform:translateY(-4px)}
+.wcard .ms{font-size:30px;color:var(--gold)}
+.wcard h3{margin-top:16px;font-size:1.45rem}
+.wcard p{margin-top:8px;color:var(--muted);font-size:.94rem;line-height:1.6}
+@media (max-width:960px){.why{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.why{grid-template-columns:1fr;margin-top:48px}}
+
+/* галерея */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;grid-auto-flow:dense;gap:var(--gap)}
+.gallery figure{margin:0;border-radius:var(--r);overflow:hidden;position:relative;background:var(--card)}
+.gallery figure.tall{grid-row:span 2}
+.gallery figure.wide{grid-column:span 2}
+.gallery picture{display:block;width:100%;height:100%}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.gallery figure:hover img{transform:scale(1.06)}
+@media (max-width:860px){
+  .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 var(--gut) 8px;margin:0 calc(var(--gut) * -1);scrollbar-width:none}
+  .gallery::-webkit-scrollbar{display:none}
+  .gallery figure,.gallery figure.tall,.gallery figure.wide{flex:0 0 76%;height:auto;aspect-ratio:4/5;scroll-snap-align:center}
+}
+
+/* отзывы */
+.rv-rows{display:grid;gap:var(--gap);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rv-row{display:flex;gap:var(--gap);width:max-content;animation:mq 70s linear infinite}
+.rv-row.rev{animation-direction:reverse;animation-duration:80s}
+.rv-rows:hover .rv-row{animation-play-state:paused}
+.rv{width:380px;flex:none;display:flex;flex-direction:column;padding:28px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.rv .stars{display:flex;gap:2px;color:var(--gold)}.rv .stars .ms{font-size:20px}
+.rv p{margin-top:14px;line-height:1.62;font-size:.97rem;color:#e6ded6}
+.rv p[dir=rtl]{text-align:right}
+.rv footer{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:20px;font-size:.88rem;color:var(--muted)}
+.rv footer i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(184,29,36,.25);color:var(--gold-2);font:700 1rem/1 var(--head);font-style:normal}
+.rv-all{display:flex;justify-content:center;margin-top:40px}
+@media (max-width:600px){.rv{width:300px;padding:24px}}
+
+/* запись */
+.book{background:linear-gradient(160deg,#1d1715,#121010);overflow:hidden;border-block:1px solid var(--line)}
+.book::before{content:"";position:absolute;width:760px;height:760px;right:-260px;top:-300px;border-radius:50%;background:radial-gradient(circle,rgba(184,29,36,.28),rgba(184,29,36,0) 62%)}
+.book-grid{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.bsteps{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:16px}
+.bsteps li{display:flex;align-items:center;gap:16px;font-weight:500}
+.bsteps li b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(232,184,74,.14);color:var(--gold-2);font:700 1.1rem/1 var(--head)}
+.walk{display:flex;gap:12px;margin-top:32px;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line-2);color:#e6ddd4;line-height:1.55}
+.walk .ms{color:var(--gold)}
+.form{padding:var(--pad);border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line-2),0 40px 80px -40px rgba(0,0,0,.8);display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.form label{display:flex;flex-direction:column;gap:8px;font-size:.84rem;font-weight:600;color:var(--muted)}
+.form label.full{grid-column:1/-1}
+.form input,.form select,.form textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1px solid var(--line-2);background:#141110;font-size:1rem;font-weight:500;color:var(--text);outline:none;transition:border .2s,box-shadow .2s}
+.form select option{background:#1f1b1a}
+.form textarea{min-height:96px;resize:vertical}
+.form :is(input,select,textarea):focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,184,74,.15)}
+.form .bad{border-color:#e05555;box-shadow:0 0 0 4px rgba(224,85,85,.15)}
+.form .btn{grid-column:1/-1;width:100%}
+.form .alt{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.form .alt a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#7fb2ff}
+.form .alt a .brand-ic{width:20px;height:20px}
+@media (max-width:960px){.book-grid{grid-template-columns:1fr;gap:40px}}
+@media (max-width:520px){.form{grid-template-columns:1fr 1fr}.form label.span2m{grid-column:1/-1}}
+
+/* адрес */
+.visit-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--gap);align-items:start}
+.info{padding:var(--pad);border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:24px;align-content:start}
+.irow{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start}
+.irow>.ms{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(232,184,74,.12);color:var(--gold)}
+.irow small{display:block;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.irow p{margin-top:4px;font-weight:500;line-height:1.55}
+.info .btns{display:flex;flex-wrap:wrap;gap:12px}
+.map{border-radius:var(--r);overflow:hidden;min-height:400px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.map iframe{width:100%;height:100%;min-height:400px;border:0;display:block;filter:grayscale(.25) contrast(1.05)}
+@media (max-width:860px){.visit-grid{grid-template-columns:1fr}.map,.map iframe{min-height:320px}}
+
+/* вопросы */
+.faq{display:grid;gap:12px;max-width:860px;margin:0 auto}
+.faq details{border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;cursor:pointer;list-style:none;font:600 1.3rem/1.35 var(--head)}
+html:lang(ko) .faq summary,html:lang(zh) .faq summary{font-size:1.08rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ms{transition:transform .3s;color:var(--gold)}
+.faq details[open] summary .ms{transform:rotate(180deg)}
+.faq details p{padding:0 24px 22px;color:var(--muted);line-height:1.7}
+
+/* подвал */
+footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
+.foot-links{display:flex;flex-wrap:wrap;gap:12px}
+.foot-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:.9rem;font-weight:500}
+.foot-links a:hover{background:rgba(255,255,255,.06)}
+.foot-links .brand-ic{width:20px;height:20px}
+.foot small.demo{display:block;width:100%;margin-top:24px;color:#8f857c;font-size:.82rem}
+@media (min-width:861px){footer.site{padding-bottom:64px}}
+
+/* плавающие кнопки */
+.fab{position:fixed;right:24px;bottom:24px;z-index:40;display:flex;flex-direction:column;gap:12px}
+.fab a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 16px 30px -12px rgba(0,0,0,.6);transition:transform .2s}
+.fab a:hover{transform:scale(1.08)}
+.fab .wa{background:#25d366}.fab .zl{background:#0068ff}
+.fab .brand-ic{width:28px;height:28px}
+.mbar{display:none}
+@media (max-width:860px){
+  .fab{display:none}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom));background:rgba(18,16,16,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--line)}
+  .mbar .btn{flex:1;min-height:52px}
+  .mbar .ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+  .mbar .wa{background:#25d366}.mbar .zl{background:#0068ff}
+}
+
+/* появление */
+.rv-in{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.rv-in.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv-in,.fade,.hero h1 .ln{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="b-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="b-zalo" viewBox="0 0 24 24"><path d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z"/></symbol>
+    <symbol id="b-google" viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Phúc Thịnh Silver">
+      <img src="img/emblem-256.png" alt="" width="46" height="46">
+      <span class="wordmark"><b>PHÚC THỊNH</b><small>Silver · Jewellery · 92.5</small></span>
+    </a>
+    <nav class="links" aria-label="Menu">
+      <a href="#workshops" data-t="n1">Workshops</a><a href="#how" data-t="n2">How it works</a><a href="#gallery-s" data-t="n3">Gallery</a><a href="#reviews" data-t="n4">Reviews</a><a href="#visit" data-t="n5">Visit</a>
+    </nav>
+    <div class="nav-end">
+      <div class="lang"><button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false"><span id="langCur">EN</span><span class="ms">expand_more</span></button><ul id="langList" hidden></ul></div>
+      <a class="btn btn-main btn-sm nav-cta" href="#book"><span data-t="book">Book</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker fade" data-t="kicker">Silver making class · Hội An Old Town</p>
+      <h1><span class="ln" data-t="h1a">Make your own</span><span class="ln"><em data-t="h1b">silver ring</em></span><span class="ln ln3" data-t="h1c">with a family of silversmiths</span></h1>
+      <p class="lead fade d2" data-t="lead">Melt the silver, shape it, stamp your initials and polish it until it shines. A husband-and-wife workshop near Hội An Old Town: walk in, choose a design, and leave wearing your ring.</p>
+      <div class="hero-ctas fade d3">
+        <a class="btn btn-main" href="#book"><span class="ms">calendar_month</span><span data-t="cta1">Book a workshop</span></a>
+        <a class="btn btn-line" href="#workshops"><span data-t="cta2">See prices</span><span class="ms">arrow_forward</span></a>
+      </div>
+      <div class="badges fade d3">
+        <span class="badge"><span class="ms">star</span><span data-t="b1">5.0 · 110 Google reviews</span></span>
+        <span class="badge"><span class="ms">schedule</span><span data-t="b2">From 1 hour</span></span>
+        <span class="badge"><span class="ms">workspace_premium</span><span data-t="b3">925 sterling silver</span></span>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="c-main"><picture><source srcset="img/hero.webp" type="image/webp"><img src="img/hero.jpg" alt="" fetchpriority="high"></picture></div>
+      <div class="c-a"><picture><source srcset="img/tools.webp" type="image/webp"><img src="img/tools.jpg" alt=""></picture></div>
+      <div class="c-b"><picture><source srcset="img/rings-card.webp" type="image/webp"><img src="img/rings-card.jpg" alt=""></picture></div>
+      <div class="seal">
+        <svg class="ring" viewBox="0 0 112 112"><defs><path id="circ" d="M56,56 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#circ">PHÚC THỊNH · SILVER 92.5 · HỘI AN ·</textPath></text></svg>
+        <img src="img/emblem-256.png" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="mq" id="mq"></div></div>
+
+<section class="sec" style="padding-bottom:0">
+  <div class="wrap stats">
+    <div class="stat rv-in"><b><span data-t="r50">5.0</span><i class="ms">star</i></b><span data-t="s1">Google rating</span></div>
+    <div class="stat rv-in" style="--d:.08s"><b><span>110</span></b><span data-t="s2">Google reviews</span></div>
+    <div class="stat rv-in" style="--d:.16s"><b><span data-t="pr700">700,000₫</span></b><span data-t="s3">plain ring workshop, 1 hour</span></div>
+    <div class="stat rv-in" style="--d:.24s"><b><span data-t="pr150">150,000₫</span></b><span data-t="s4">per gram of 925 silver</span></div>
+  </div>
+</section>
+
+<section class="sec" id="workshops">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker rv-in" data-t="wk">Workshops &amp; prices</p><h2 class="rv-in silver" data-t="wh">Choose your piece</h2></div>
+      <p class="lead rv-in" data-t="wl">Workshop fee plus the silver you use: 925 sterling silver at 150,000₫ per gram, weighed when your piece is finished.</p>
+    </div>
+    <div class="exp">
+      <article class="xcard rv-in">
+        <div class="xmedia"><picture><source srcset="img/plain.webp" type="image/webp"><img src="img/plain.jpg" alt="Two handmade silver rings" loading="lazy"></picture><span class="xtime"><span class="ms">schedule</span><span data-t="x1d">1 hour</span></span><span class="xfav"><span class="ms">favorite</span><span data-t="tagc">Popular with couples</span></span></div>
+        <div class="xbody">
+          <h3 data-t="x1">Plain silver ring</h3>
+          <ul class="steps">
+            <li><span class="ms">check_circle</span><span data-t="x1s1">Choose a ring style</span></li>
+            <li><span class="ms">check_circle</span><span data-t="x1s2">Melt and shape the silver</span></li>
+            <li><span class="ms">check_circle</span><span data-t="x1s3">Stamp initials or a pattern</span></li>
+            <li><span class="ms">check_circle</span><span data-t="x1s4">Polish it and wear it</span></li>
+          </ul>
+          <div class="xfoot"><div class="price"><b data-t="pr700">700,000₫</b><small data-t="plus">+ silver by weight</small></div><a class="btn btn-main" href="#book" data-pick="o1"><span data-t="bookthis">Book this</span><span class="ms">arrow_forward</span></a></div>
+        </div>
+      </article>
+      <article class="xcard rv-in" style="--d:.08s">
+        <div class="xmedia"><picture><source srcset="img/stone.webp" type="image/webp"><img src="img/stone.jpg" alt="Silver ring with a stone" loading="lazy"></picture><span class="xtime"><span class="ms">schedule</span><span data-t="x2d">3 hours</span></span></div>
+        <div class="xbody">
+          <h3 data-t="x2">Ring with a stone</h3>
+          <p data-t="x2p">A ring with a set stone. The silversmith shows you, step by step, how to make the setting and fix the stone.</p>
+          <div class="xfoot"><div class="price"><b data-t="pr1500">1,500,000₫</b><small data-t="plus">+ silver by weight</small></div><a class="btn btn-main" href="#book" data-pick="o2"><span data-t="bookthis">Book this</span><span class="ms">arrow_forward</span></a></div>
+        </div>
+      </article>
+      <article class="xcard rv-in" style="--d:.16s">
+        <div class="xmedia"><picture><source srcset="img/complex.webp" type="image/webp"><img src="img/complex.jpg" alt="Patterned silver ring" loading="lazy"></picture><span class="xtime"><span class="ms">schedule</span><span data-t="x3d">3 hours</span></span></div>
+        <div class="xbody">
+          <h3 data-t="x3">Complex design ring</h3>
+          <p data-t="x3p">Bring your own design or a reference photo: wide bands, patterns, details.</p>
+          <div class="xfoot"><div class="price"><b data-t="pr1500">1,500,000₫</b><small data-t="plus">+ silver by weight</small></div><a class="btn btn-main" href="#book" data-pick="o3"><span data-t="bookthis">Book this</span><span class="ms">arrow_forward</span></a></div>
+        </div>
+      </article>
+      <article class="xcard rv-in" style="--d:.24s">
+        <div class="xmedia"><picture><source srcset="img/bangle.webp" type="image/webp"><img src="img/bangle.jpg" alt="Handmade silver bangle" loading="lazy" style="object-position:50% 70%"></picture></div>
+        <div class="xbody">
+          <h3 data-t="x4">Silver bangle</h3>
+          <p data-t="x4p">A solid silver bangle, hammered and polished by you.</p>
+          <div class="xfoot"><div class="price"><b data-t="prk">1,200,000–1,400,000₫</b><small data-t="plus">+ silver by weight</small></div><a class="btn btn-main" href="#book" data-pick="o4"><span data-t="bookthis">Book this</span><span class="ms">arrow_forward</span></a></div>
+        </div>
+      </article>
+    </div>
+    <p class="also rv-in"><span class="ms">diamond</span><span data-t="also">Want a pendant or earrings? Ask us.</span></p>
+  </div>
+</section>
+
+<section class="sec tight-top">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker rv-in" data-t="pk">How the price works</p><h2 class="rv-in silver" data-t="ph">Workshop fee + silver by weight</h2></div>
+    <div class="formula">
+      <div class="fcard rv-in"><div class="fic"><span class="ms">build</span></div><h3 data-t="p1h">Workshop fee</h3><p data-t="p1p">Your time at the bench and the silversmith's guidance at every step: plain ring 700,000₫, ring with a stone or complex design 1,500,000₫, bangle 1,200,000–1,400,000₫.</p></div>
+      <div class="plus rv-in" aria-hidden="true">+</div>
+      <div class="fcard b rv-in" style="--d:.1s"><div class="fic"><span class="ms">scale</span></div><h3 data-t="p2h">Silver by weight</h3><p data-t="p2p">925 sterling silver at 150,000₫ per gram. Your piece is weighed when it's finished, so you pay only for the silver in it.</p><span class="big"><span data-t="pr150">150,000₫</span> / g</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight-top" id="how">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker rv-in" data-t="hk">How it works</p><h2 class="rv-in silver" data-t="hh">From silver grain to your ring</h2></div>
+    <div class="how">
+      <div class="hstep rv-in"><div class="hic"><span class="ms">diamond</span><i>1</i></div><div><h3 data-t="h1t">Choose</h3><p data-t="h1p">Pick a ring style, or show a photo of what you like.</p></div></div>
+      <div class="hstep rv-in" style="--d:.08s"><div class="hic"><span class="ms">local_fire_department</span><i>2</i></div><div><h3 data-t="h2t">Melt &amp; shape</h3><p data-t="h2p">Melt the silver into an ingot, then roll and bend it into a ring.</p></div></div>
+      <div class="hstep rv-in" style="--d:.16s"><div class="hic"><span class="ms">build</span><i>3</i></div><div><h3 data-t="h3t">Engrave</h3><p data-t="h3p">Stamp your initials, a date or a little heart.</p></div></div>
+      <div class="hstep rv-in" style="--d:.24s"><div class="hic"><span class="ms">workspace_premium</span><i>4</i></div><div><h3 data-t="h4t">Polish &amp; wear</h3><p data-t="h4p">Polish it until it shines, weigh it, and it's yours.</p></div></div>
+    </div>
+    <div class="why">
+      <div class="wcard rv-in"><span class="ms">waving_hand</span><h3 data-t="w1t">A family workshop</h3><p data-t="w1p">Run by a husband-and-wife team who guide you at every step.</p></div>
+      <div class="wcard rv-in" style="--d:.08s"><span class="ms">storefront</span><h3 data-t="w2t">Walk in or book</h3><p data-t="w2p">Walk-ins are welcome; book ahead to keep a bench for two.</p></div>
+      <div class="wcard rv-in" style="--d:.16s"><span class="ms">favorite</span><h3 data-t="w3t">Couple rings</h3><p data-t="w3p">Matching rings with your initials: a favourite with couples.</p></div>
+      <div class="wcard rv-in" style="--d:.24s"><span class="ms">build</span><h3 data-t="w4t">Repairs &amp; polishing</h3><p data-t="w4p">They also polish and repair the silver you already wear.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight-top" id="gallery-s">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker rv-in" data-t="gk">Inside the workshop</p><h2 class="rv-in silver" data-t="gh">Fire, hammers and silver</h2></div>
+      <p class="lead rv-in" data-t="gl">Real photos from the workshop near Hội An Old Town.</p>
+    </div>
+    <div class="gallery" id="gallery">
+      <figure class="tall rv-in" style="--d:0.00s"><picture><source srcset="img/ingot.webp" type="image/webp"><img src="img/ingot.jpg" alt="Silver ingot on the anvil" loading="lazy"></picture></figure>
+      <figure class="wide rv-in" style="--d:0.05s"><picture><source srcset="img/shaping.webp" type="image/webp"><img src="img/shaping.jpg" alt="Shaping the silver" loading="lazy"></picture></figure>
+      <figure class=" rv-in" style="--d:0.10s"><picture><source srcset="img/earrings.webp" type="image/webp"><img src="img/earrings.jpg" alt="Handmade silver earrings" loading="lazy"></picture></figure>
+      <figure class=" rv-in" style="--d:0.15s"><picture><source srcset="img/pendant.webp" type="image/webp"><img src="img/pendant.jpg" alt="Handmade silver pendant" loading="lazy"></picture></figure>
+      <figure class=" rv-in" style="--d:0.20s"><picture><source srcset="img/torch.webp" type="image/webp"><img src="img/torch.jpg" alt="Working the silver with fire" loading="lazy"></picture></figure>
+      <figure class="wide rv-in" style="--d:0.25s"><picture><source srcset="img/rings-hands.webp" type="image/webp"><img src="img/rings-hands.jpg" alt="Rings made in the workshop" loading="lazy"></picture></figure>
+      <figure class="tall rv-in" style="--d:0.30s"><picture><source srcset="img/sign2.webp" type="image/webp"><img src="img/sign2.jpg" alt="Phúc Thịnh sign" loading="lazy"></picture></figure>
+      <figure class=" rv-in" style="--d:0.35s"><picture><source srcset="img/bench.webp" type="image/webp"><img src="img/bench.jpg" alt="The workbench" loading="lazy"></picture></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight-top" id="reviews">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker rv-in" data-t="rk">Reviews</p><h2 class="rv-in silver" data-t="rh">Loved by travellers</h2></div>
+  </div>
+  <div class="rv-rows rv-in"><div class="rv-row" id="rv1"></div><div class="rv-row rev" id="rv2"></div></div>
+  <div class="wrap rv-all"><a class="btn btn-line" href="https://www.google.com/maps/place/?q=place_id:ChIJJ6ZaQwAPQjERYspu3hmYFi0" target="_blank" rel="noopener"><svg class="brand-ic" style="width:20px;height:20px"><use href="#b-google"/></svg><span data-t="rall">All 110 reviews on Google</span></a></div>
+</section>
+
+<section class="sec book" id="book">
+  <div class="wrap book-grid">
+    <div>
+      <p class="kicker rv-in" data-t="bk">Booking</p>
+      <h2 class="rv-in silver" data-t="bh">Book your workshop</h2>
+      <p class="lead rv-in" data-t="bl">Pick a piece, a day and a time. Your request opens in WhatsApp with all the details, and we'll confirm.</p>
+      <ol class="bsteps rv-in">
+        <li><b>1</b><span data-t="bs1">Choose a piece and a time</span></li>
+        <li><b>2</b><span data-t="bs2">Send the request on WhatsApp</span></li>
+        <li><b>3</b><span data-t="bs3">Come to 10E Bà Triệu and start with the fire</span></li>
+      </ol>
+      <p class="walk rv-in"><span class="ms">waving_hand</span><span data-t="walk">Walk-ins are welcome. Booking keeps a bench ready for you.</span></p>
+    </div>
+    <form class="form rv-in" id="form" novalidate>
+      <label class="full"><span data-t="fn">Your name</span><input id="fName" autocomplete="name"></label>
+      <label class="full"><span data-t="fx">Piece</span><select id="fExp"></select></label>
+      <label><span data-t="fd">Day</span><select id="fDay"></select></label>
+      <label><span data-t="ft">Time</span><select id="fTime"></select></label>
+      <label class="span2m"><span data-t="fp">People</span><select id="fPeople"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8+</option></select></label>
+      <label class="full"><span data-t="fno">Note (optional)</span><textarea id="fNote"></textarea></label>
+      <button class="btn btn-wa" type="submit"><svg class="brand-ic"><use href="#b-wa"/></svg><span data-t="send">Send on WhatsApp</span></button>
+      <p class="alt"><span data-t="or">or message us on</span><a href="https://zalo.me/0988617574" target="_blank" rel="noopener"><svg class="brand-ic"><use href="#b-zalo"/></svg>Zalo</a></p>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="visit">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="kicker rv-in" data-t="vk">Visit</p><h2 class="rv-in silver" data-t="vh">Find us in Hội An</h2></div></div>
+    <div class="visit-grid">
+      <div class="info rv-in">
+        <div class="irow"><span class="ms">location_on</span><div><small data-t="va">Address</small><p>10E Bà Triệu, Hội An</p></div></div>
+        <div class="irow"><span class="ms">directions</span><div><small data-t="vg">Getting here</small><p data-t="vgv">About 10 minutes' walk from the Old Town.</p></div></div>
+        <div class="irow"><span class="ms">schedule</span><div><small data-t="vo">Hours</small><p data-t="vov">Open daily 8:00–22:00</p></div></div>
+        <div class="btns">
+          <a class="btn btn-main btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=15.8834995,108.3245284&amp;destination_place_id=ChIJJ6ZaQwAPQjERYspu3hmYFi0" target="_blank" rel="noopener"><span class="ms">directions</span><span data-t="dir">Directions</span></a>
+          <a class="btn btn-wa btn-sm" href="https://wa.me/84988617574" target="_blank" rel="noopener"><svg class="brand-ic" style="width:20px;height:20px"><use href="#b-wa"/></svg>WhatsApp</a>
+          <a class="btn btn-line btn-sm" href="https://zalo.me/0988617574" target="_blank" rel="noopener"><svg class="brand-ic" style="width:20px;height:20px;color:#3d8bff"><use href="#b-zalo"/></svg>Zalo</a>
+        </div>
+      </div>
+      <div class="map rv-in" style="--d:.12s"><iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=15.8834995,108.3245284&amp;z=16&amp;output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight-top">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker rv-in" data-t="qk">Questions</p><h2 class="rv-in silver" data-t="qh">Before you come</h2></div>
+    <div class="faq">
+      <details class="rv-in"><summary><span data-t="a1q">Do I need to book?</span><span class="ms">expand_more</span></summary><p data-t="a1">Walk-ins are welcome. If you come as a couple or a group, or want an evening session, book ahead.</p></details>
+      <details class="rv-in"><summary><span data-t="a2q">How is the price calculated?</span><span class="ms">expand_more</span></summary><p data-t="a2">Workshop fee plus silver: 925 sterling silver at 150,000₫ per gram, weighed when your piece is finished.</p></details>
+      <details class="rv-in"><summary><span data-t="a3q">How long does it take?</span><span class="ms">expand_more</span></summary><p data-t="a3">A plain ring takes about 1 hour; a ring with a stone or a complex design about 3 hours.</p></details>
+      <details class="rv-in"><summary><span data-t="a4q">Can I take it home the same day?</span><span class="ms">expand_more</span></summary><p data-t="a4">Yes. You leave with your finished piece.</p></details>
+      <details class="rv-in"><summary><span data-t="a5q">Can I engrave it?</span><span class="ms">expand_more</span></summary><p data-t="a5">Yes: initials, a date or a little heart.</p></details>
+      <details class="rv-in"><summary><span data-t="a6q">Do you repair or polish old jewellery?</span><span class="ms">expand_more</span></summary><p data-t="a6">Yes, bring it in and ask us.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <a class="brand" href="#top"><img src="img/emblem-256.png" alt="" width="46" height="46"><span class="wordmark"><b>PHÚC THỊNH</b><small>Silver · Jewellery · 92.5</small></span></a>
+    <div class="foot-links">
+      <a href="https://wa.me/84988617574" target="_blank" rel="noopener"><svg class="brand-ic"><use href="#b-wa"/></svg>WhatsApp</a>
+      <a href="https://zalo.me/0988617574" target="_blank" rel="noopener"><svg class="brand-ic"><use href="#b-zalo"/></svg>Zalo</a>
+      <a href="https://www.google.com/maps/place/?q=place_id:ChIJJ6ZaQwAPQjERYspu3hmYFi0" target="_blank" rel="noopener"><svg class="brand-ic"><use href="#b-google"/></svg>Google Maps</a>
+    </div>
+    <small class="demo"><span data-t="ft1">Phúc Thịnh Silver · Silver making class, Hội An</span> · <span data-t="demo">Demo website · made by Roman, webchoban.com</span></small>
+  </div>
+</footer>
+
+<div class="fab"><a class="zl" href="https://zalo.me/0988617574" target="_blank" rel="noopener" aria-label="Zalo"><svg class="brand-ic"><use href="#b-zalo"/></svg></a><a class="wa" href="https://wa.me/84988617574" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="brand-ic"><use href="#b-wa"/></svg></a></div>
+<div class="mbar"><a class="btn btn-main" href="#book"><span class="ms">calendar_month</span><span data-t="book">Book</span></a><a class="ico zl" href="https://zalo.me/0988617574" target="_blank" rel="noopener" aria-label="Zalo"><svg class="brand-ic"><use href="#b-zalo"/></svg></a><a class="ico wa" href="https://wa.me/84988617574" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="brand-ic"><use href="#b-wa"/></svg></a></div>
+
+<script>
+(function () {
+  "use strict";
+  var WA = "84988617574";
+  var OPTS = ["o1", "o2", "o3", "o4", "o5"];
+  var REVIEWS = [
+    ["Scott Bougie", "en", "Had a great experience making a custom ring. The class is run by a friendly couple that are very helpful throughout the entire class. You get to start by selecting a ring style and get to customize it from there. You get to go through the full process from smelting the ingot, through the ring formation and engraving, to the final finishing and polishing."],
+    ["Isabella Rymill", "en", "We had the most amazing silver workshop here. Made some lovely souvenirs. The owners were so kind and helpful. Very reasonable price and they help you perfect it until you’re happy :)"],
+    ["Hanna Kassa", "he", "הבן אדם שמעביר את הסדנה מאוד חמוד וסבלני, הייתה חוויה ממש נעימה והתליון יצא מטורף מאוד יפה ומקצועי!"],
+    ["Anna RJ", "en", "The couple who run the class are amazing and are very welcoming and helpful. You can make any design you want and it’s so much fun!! 🥰"],
+    ["Christian Smith", "en", "Such a good experience. The family were incredibly welcoming and friendly, we turned up and we were the only ones so it was really informative! They also polished my girlfriend’s old silver rings, a must do and would definitely do again!"],
+    ["Maya Kurtzbard", "en", "The workshop was amazing, we did most of the work with close and great guidance, and the results turned out beautiful! I made a pendant that I really like, and the prices are good."],
+    ["Grace Taylor", "en", "Phuc and thinh are the owners are really lovely and we made some beautiful rings with their help! They give certain ring choices to choose from and then you get to do it with their help! Highly recommend"],
+    ["Max Vainer", "he", "יצרנו פה טבעות גם הוספנו חריטת שם. חוויה ממש כיפית ומיוחדת. והזוג שמעביר את הסדנה חמודים ביותר"],
+    ["Filo Simo", "en", "It was me and my girlfriend who tried to make the ring and the result is really beautiful, it was fun and interesting, the owners of the place are very kind and super friendly, we highly recommend having this experience."],
+    ["Holly Burgess", "en", "Great experience making 2 rings here. Lots of choices of design and they walk you through the process. Teachers were very nice and patience."]
+  ];
+  var EN = {name: "English",
+    o1: "Plain silver ring · 1 h · 700,000₫ + silver", o2: "Ring with a stone · 3 h · 1,500,000₫ + silver", o3: "Complex design ring · 3 h · 1,500,000₫ + silver",
+    o4: "Silver bangle · 1,200,000–1,400,000₫ + silver", o5: "Pendant or earrings · ask the price", today: "Today", tomorrow: "Tomorrow",
+    mq: ["Melt", "Shape", "Engrave", "Polish", "Take it home", "925 sterling silver"]};
+  var L = {
+    vi: {name: "Tiếng Việt", n1: "Workshop", n2: "Cách làm", n3: "Hình ảnh", n4: "Đánh giá", n5: "Địa chỉ", book: "Đặt lịch",
+      kicker: "Lớp làm bạc · Phố cổ Hội An", h1a: "Tự tay làm", h1b: "nhẫn bạc", h1c: "cùng gia đình thợ bạc",
+      lead: "Nấu chảy bạc, uốn nhẫn, dập chữ cái tên và đánh bóng tới khi sáng lấp lánh. Xưởng bạc của hai vợ chồng gần phố cổ Hội An: ghé vào, chọn mẫu và đeo chiếc nhẫn của mình ra về.",
+      cta1: "Đặt lịch workshop", cta2: "Xem bảng giá", b1: "5,0 · 110 đánh giá Google", b2: "Từ 1 giờ", b3: "Bạc 925",
+      mq: ["Nấu bạc", "Uốn nhẫn", "Khắc chữ", "Đánh bóng", "Mang về", "Bạc 925"],
+      r50: "5,0", s1: "điểm trên Google", s2: "đánh giá trên Google", s3: "workshop nhẫn trơn, 1 giờ", s4: "mỗi gram bạc 925",
+      wk: "Workshop & bảng giá", wh: "Chọn món bạn muốn làm", wl: "Giá workshop cộng tiền bạc: bạc 925 giá 150.000đ/gram, cân khi sản phẩm hoàn thành.",
+      x1: "Nhẫn bạc trơn", x1d: "1 giờ", tagc: "Cặp đôi hay chọn", x1s1: "Chọn kiểu nhẫn", x1s2: "Nấu chảy và uốn bạc", x1s3: "Dập chữ cái hoặc hoa văn", x1s4: "Đánh bóng và đeo luôn",
+      x2: "Nhẫn đính đá", x2d: "3 giờ", x2p: "Nhẫn có gắn đá: thợ bạc hướng dẫn từng bước làm ổ và gắn đá.",
+      x3: "Nhẫn kiểu khó", x3d: "3 giờ", x3p: "Mang mẫu tự vẽ hoặc ảnh tham khảo: bản to, hoa văn, chi tiết riêng.",
+      x4: "Kiềng tay bạc", x4p: "Chiếc kiềng bạc đặc, tự tay gò và đánh bóng.",
+      plus: "+ tiền bạc theo gram", bookthis: "Đặt món này", also: "Muốn làm mặt dây chuyền hay bông tai? Cứ hỏi chúng tôi.",
+      pr700: "700.000đ", pr1500: "1.500.000đ", prk: "1.200.000–1.400.000đ", pr150: "150.000đ",
+      pk: "Cách tính giá", ph: "Phí workshop + bạc theo cân", p1h: "Phí workshop",
+      p1p: "Thời gian làm và thợ bạc kèm từng bước: nhẫn trơn 700.000đ, nhẫn đính đá hoặc kiểu khó 1.500.000đ, kiềng tay 1.200.000–1.400.000đ.",
+      p2h: "Bạc theo cân", p2p: "Bạc 925 giá 150.000đ mỗi gram. Sản phẩm được cân khi làm xong, bạn chỉ trả đúng lượng bạc trong món của mình.",
+      hk: "Cách làm", hh: "Từ hạt bạc đến chiếc nhẫn", h1t: "Chọn mẫu", h1p: "Chọn kiểu nhẫn có sẵn hoặc đưa ảnh mẫu bạn thích.",
+      h2t: "Nấu và uốn", h2p: "Nấu chảy bạc thành thỏi, rồi cán và uốn thành nhẫn.", h3t: "Khắc chữ", h3p: "Dập chữ cái tên, ngày kỷ niệm hay hình trái tim.",
+      h4t: "Đánh bóng", h4p: "Đánh bóng tới khi sáng, cân bạc, và nhẫn là của bạn.",
+      w1t: "Xưởng gia đình", w1p: "Hai vợ chồng chủ xưởng kèm bạn từng bước.", w2t: "Ghé thẳng hoặc đặt trước", w2p: "Khách ghé thẳng vẫn được; đặt trước để giữ chỗ cho hai người.",
+      w3t: "Nhẫn đôi", w3p: "Nhẫn đôi khắc chữ cái tên: món các cặp đôi rất thích.", w4t: "Sửa và đánh bóng", w4p: "Xưởng còn đánh bóng, sửa đồ bạc bạn đang đeo.",
+      gk: "Bên trong xưởng", gh: "Lửa, búa và bạc", gl: "Hình thật từ xưởng gần phố cổ Hội An.",
+      rk: "Đánh giá", rh: "Du khách yêu thích", rall: "Xem 110 đánh giá trên Google",
+      bk: "Đặt lịch", bh: "Đặt lịch workshop", bl: "Chọn món, ngày và giờ. Yêu cầu mở trong WhatsApp với đầy đủ thông tin, chúng tôi sẽ xác nhận.",
+      bs1: "Chọn món và giờ", bs2: "Gửi yêu cầu qua WhatsApp", bs3: "Tới 10E Bà Triệu và bắt đầu với ngọn lửa", walk: "Khách ghé thẳng vẫn được. Đặt trước để giữ sẵn bàn cho bạn.",
+      fn: "Tên của bạn", fx: "Món muốn làm", fd: "Ngày", ft: "Giờ", fp: "Số người", fno: "Ghi chú (không bắt buộc)", send: "Gửi qua WhatsApp", or: "hoặc nhắn qua", today: "Hôm nay", tomorrow: "Ngày mai",
+      o1: "Nhẫn trơn · 1 giờ · 700.000đ + bạc", o2: "Nhẫn đính đá · 3 giờ · 1.500.000đ + bạc", o3: "Nhẫn kiểu khó · 3 giờ · 1.500.000đ + bạc",
+      o4: "Kiềng tay · 1.200.000–1.400.000đ + bạc", o5: "Mặt dây chuyền, bông tai · hỏi giá",
+      vk: "Địa chỉ", vh: "Ghé xưởng ở Hội An", va: "Địa chỉ", vg: "Đường đi", vgv: "Khoảng 10 phút đi bộ từ phố cổ.", vo: "Giờ mở cửa", vov: "Mỗi ngày 8:00–22:00", dir: "Chỉ đường",
+      qk: "Câu hỏi", qh: "Trước khi đến", a1q: "Có cần đặt trước không?", a1: "Ghé thẳng vẫn được. Đi cặp đôi, đi nhóm hoặc muốn làm buổi tối thì nên đặt trước.",
+      a2q: "Giá tính thế nào?", a2: "Phí workshop cộng tiền bạc: bạc 925 giá 150.000đ/gram, cân khi làm xong.",
+      a3q: "Mất bao lâu?", a3: "Nhẫn trơn khoảng 1 giờ, nhẫn đính đá hoặc kiểu khó khoảng 3 giờ.",
+      a4q: "Có mang về ngay trong ngày không?", a4: "Có. Làm xong bạn đeo luôn món của mình ra về.",
+      a5q: "Có khắc chữ được không?", a5: "Được: chữ cái tên, ngày kỷ niệm hay hình trái tim.",
+      a6q: "Có sửa, đánh bóng đồ bạc cũ không?", a6: "Có, bạn mang tới và hỏi chúng tôi.",
+      ft1: "Phúc Thịnh Silver · Lớp làm bạc, Hội An", demo: "Bản web demo · làm bởi Roman, webchoban.com"},
+    ru: {name: "Русский", n1: "Мастер-классы", n2: "Как это", n3: "Фото", n4: "Отзывы", n5: "Адрес", book: "Записаться",
+      kicker: "Мастер-класс по серебру · Хойан", h1a: "Сделайте сами", h1b: "серебряное кольцо", h1c: "в семейной мастерской",
+      lead: "Расплавите серебро, согнёте кольцо, выбьете инициалы и отполируете до блеска. Мастерская мужа и жены рядом со старым городом Хойана: приходите, выбирайте модель и уходите уже с кольцом на пальце.",
+      cta1: "Записаться", cta2: "Смотреть цены", b1: "5,0 · 110 отзывов в Google", b2: "От 1 часа", b3: "Серебро 925",
+      mq: ["Плавим", "Гнём", "Гравируем", "Полируем", "Забираете с собой", "Серебро 925"],
+      r50: "5,0", s1: "оценка в Google", s2: "отзывов в Google", s3: "гладкое кольцо, 1 час", s4: "за грамм серебра 925",
+      wk: "Мастер-классы и цены", wh: "Выберите изделие", wl: "Плата за мастер-класс плюс серебро: 925-я проба по 150 000 ₫ за грамм, изделие взвешивают, когда оно готово.",
+      x1: "Гладкое серебряное кольцо", x1d: "1 час", tagc: "Любят пары", x1s1: "Выбираете модель", x1s2: "Плавите и гнёте серебро", x1s3: "Выбиваете инициалы или узор", x1s4: "Полируете и сразу надеваете",
+      x2: "Кольцо с камнем", x2d: "3 часа", x2p: "Кольцо со вставкой: ювелир шаг за шагом показывает, как сделать оправу и закрепить камень.",
+      x3: "Кольцо сложной формы", x3d: "3 часа", x3p: "Принесите свой эскиз или фото-образец: широкое кольцо, узор, детали.",
+      x4: "Серебряный браслет-обруч", x4p: "Цельный браслет из серебра, который вы сами выковываете и полируете.",
+      plus: "+ серебро по весу", bookthis: "Записаться", also: "Хотите кулон или серьги? Спросите нас.",
+      pr700: "700 000 ₫", pr1500: "1 500 000 ₫", prk: "1 200 000–1 400 000 ₫", pr150: "150 000 ₫",
+      pk: "Как считается цена", ph: "Мастер-класс + серебро по весу", p1h: "Плата за мастер-класс",
+      p1p: "Время за верстаком и помощь ювелира на каждом шаге: гладкое кольцо 700 000 ₫, кольцо с камнем или сложное 1 500 000 ₫, браслет 1 200 000–1 400 000 ₫.",
+      p2h: "Серебро по весу", p2p: "925-я проба по 150 000 ₫ за грамм. Готовое изделие взвешивают, и вы платите ровно за серебро в нём.",
+      hk: "Как это проходит", hh: "От серебра до кольца", h1t: "Выбор", h1p: "Выбираете модель или показываете фото того, что хотите.",
+      h2t: "Плавка и форма", h2p: "Плавите серебро в слиток, затем раскатываете и сгибаете в кольцо.", h3t: "Гравировка", h3p: "Выбиваете инициалы, дату или сердечко.",
+      h4t: "Полировка", h4p: "Полируете до блеска, изделие взвешивают, и кольцо ваше.",
+      w1t: "Семейная мастерская", w1p: "Хозяева, муж и жена, ведут вас на каждом шаге.", w2t: "С записью или без", w2p: "Можно зайти без записи; запись нужна, чтобы держать места для двоих.",
+      w3t: "Парные кольца", w3p: "Парные кольца с инициалами: любимое занятие пар.", w4t: "Ремонт и полировка", w4p: "Здесь же отполируют и починят серебро, которое вы носите.",
+      gk: "Внутри мастерской", gh: "Огонь, молотки и серебро", gl: "Настоящие фото мастерской рядом со старым городом Хойана.",
+      rk: "Отзывы", rh: "Путешественники в восторге", rall: "Все 110 отзывов в Google",
+      bk: "Запись", bh: "Запишитесь на мастер-класс", bl: "Выберите изделие, день и время. Заявка откроется в WhatsApp со всеми деталями, и мы подтвердим.",
+      bs1: "Выберите изделие и время", bs2: "Отправьте заявку в WhatsApp", bs3: "Приходите на 10E Bà Triệu и начинайте с огня", walk: "Можно прийти и без записи. Запись нужна, чтобы для вас держали место.",
+      fn: "Ваше имя", fx: "Изделие", fd: "День", ft: "Время", fp: "Человек", fno: "Примечание (необязательно)", send: "Отправить в WhatsApp", or: "или напишите в", today: "Сегодня", tomorrow: "Завтра",
+      o1: "Гладкое кольцо · 1 ч · 700 000 ₫ + серебро", o2: "Кольцо с камнем · 3 ч · 1 500 000 ₫ + серебро", o3: "Сложное кольцо · 3 ч · 1 500 000 ₫ + серебро",
+      o4: "Браслет-обруч · 1 200 000–1 400 000 ₫ + серебро", o5: "Кулон или серьги · узнать цену",
+      vk: "Адрес", vh: "Ждём вас в Хойане", va: "Адрес", vg: "Как добраться", vgv: "Около 10 минут пешком от старого города.", vo: "Часы работы", vov: "Каждый день 8:00–22:00", dir: "Маршрут",
+      qk: "Вопросы", qh: "Перед визитом", a1q: "Нужно ли записываться?", a1: "Можно прийти без записи. Если вы вдвоём, компанией или хотите вечером, лучше записаться.",
+      a2q: "Как считается цена?", a2: "Плата за мастер-класс плюс серебро: 925-я проба по 150 000 ₫ за грамм, изделие взвешивают в конце.",
+      a3q: "Сколько это длится?", a3: "Гладкое кольцо около часа, кольцо с камнем или сложное около 3 часов.",
+      a4q: "Можно забрать в тот же день?", a4: "Да. Вы уходите уже с готовым изделием.",
+      a5q: "Можно сделать гравировку?", a5: "Да: инициалы, дату или сердечко.",
+      a6q: "Чините и полируете старые украшения?", a6: "Да, приносите и спросите нас.",
+      ft1: "Phúc Thịnh Silver · Мастер-класс по серебру, Хойан", demo: "Демо-версия сайта · сделал Роман, webchoban.com"},
+    ko: {name: "한국어", n1: "공방 클래스", n2: "진행 방법", n3: "사진", n4: "후기", n5: "오시는 길", book: "예약",
+      kicker: "실버 공방 클래스 · 호이안 구시가지", h1a: "직접 만드는", h1b: "은반지", h1c: "은세공 가족 공방에서",
+      lead: "은을 녹이고, 반지 모양을 잡고, 이니셜을 새기고, 반짝일 때까지 광을 내요. 호이안 구시가지 근처 부부가 운영하는 공방: 들러서 디자인을 고르고, 완성한 반지를 끼고 나가세요.",
+      cta1: "클래스 예약", cta2: "가격 보기", b1: "5.0 · 구글 후기 110개", b2: "1시간부터", b3: "925 실버",
+      mq: ["녹이기", "모양 잡기", "각인", "광내기", "당일 가져가기", "925 실버"],
+      s1: "구글 평점", s2: "구글 후기", s3: "기본 반지 클래스, 1시간", s4: "925 실버 1g당",
+      wk: "클래스 · 가격", wh: "만들 작품을 골라보세요", wl: "클래스 비용 + 은값: 925 실버 1g당 150,000₫, 완성 후 무게를 재요.",
+      x1: "기본 은반지", x1d: "1시간", tagc: "커플 인기", x1s1: "반지 스타일 고르기", x1s2: "은을 녹이고 모양 잡기", x1s3: "이니셜이나 무늬 각인", x1s4: "광내고 바로 착용",
+      x2: "스톤 반지", x2d: "3시간", x2p: "스톤이 들어간 반지: 장인이 세팅 만드는 법을 하나하나 알려줘요.",
+      x3: "디자인 반지", x3d: "3시간", x3p: "직접 그린 디자인이나 참고 사진을 가져오세요: 넓은 밴드, 무늬, 디테일.",
+      x4: "은 뱅글", x4p: "직접 두드리고 광낸 통은 뱅글.",
+      plus: "+ 은 무게값", bookthis: "이 클래스 예약", also: "펜던트나 귀걸이도 만들고 싶다면 문의하세요.",
+      pk: "가격 계산 방법", ph: "클래스 비용 + 은 무게값", p1h: "클래스 비용",
+      p1p: "작업 시간과 장인의 단계별 지도: 기본 반지 700,000₫, 스톤 · 디자인 반지 1,500,000₫, 뱅글 1,200,000–1,400,000₫.",
+      p2h: "은 무게값", p2p: "925 실버 1g당 150,000₫. 완성된 작품의 무게를 재서 들어간 은만큼만 내요.",
+      hk: "진행 방법", hh: "은 알갱이에서 반지까지", h1t: "디자인 선택", h1p: "기본 스타일을 고르거나 원하는 사진을 보여주세요.",
+      h2t: "녹이고 모양 잡기", h2p: "은을 녹여 막대로 만든 뒤 늘리고 구부려 반지를 만들어요.", h3t: "각인", h3p: "이니셜, 기념일, 하트를 새겨요.",
+      h4t: "광내기", h4p: "반짝일 때까지 광을 내고 무게를 재면 완성이에요.",
+      w1t: "가족 공방", w1p: "부부 사장님이 단계마다 도와드려요.", w2t: "예약 없이도 OK", w2p: "그냥 방문해도 되지만, 두 사람 자리를 잡으려면 예약하세요.",
+      w3t: "커플링", w3p: "이니셜을 새긴 커플링, 커플들이 가장 좋아해요.", w4t: "수리 · 광택", w4p: "끼고 있는 은 액세서리 광택과 수리도 해드려요.",
+      gk: "공방 안", gh: "불, 망치, 그리고 은", gl: "호이안 구시가지 근처 공방의 실제 사진.",
+      rk: "후기", rh: "여행자들의 후기", rall: "구글 후기 110개 보기",
+      bk: "예약", bh: "클래스 예약하기", bl: "작품, 날짜, 시간을 고르세요. 모든 정보가 담긴 WhatsApp 메시지가 열리고, 확인 연락을 드려요.",
+      bs1: "작품과 시간 고르기", bs2: "WhatsApp으로 요청 보내기", bs3: "10E Bà Triệu에서 불로 시작하기", walk: "예약 없이 방문해도 돼요. 예약하면 자리를 미리 준비해 둬요.",
+      fn: "이름", fx: "만들 작품", fd: "날짜", ft: "시간", fp: "인원", fno: "메모 (선택)", send: "WhatsApp으로 보내기", or: "또는 메시지:", today: "오늘", tomorrow: "내일",
+      o1: "기본 반지 · 1시간 · 700,000₫ + 은값", o2: "스톤 반지 · 3시간 · 1,500,000₫ + 은값", o3: "디자인 반지 · 3시간 · 1,500,000₫ + 은값",
+      o4: "뱅글 · 1,200,000–1,400,000₫ + 은값", o5: "펜던트 · 귀걸이 · 가격 문의",
+      vk: "오시는 길", vh: "호이안에서 만나요", va: "주소", vg: "가는 방법", vgv: "구시가지에서 걸어서 약 10분.", vo: "영업시간", vov: "매일 8:00–22:00", dir: "길찾기",
+      qk: "자주 묻는 질문", qh: "방문 전에", a1q: "예약이 필요한가요?", a1: "그냥 와도 돼요. 커플, 단체, 저녁 시간이라면 예약을 추천해요.",
+      a2q: "가격은 어떻게 계산하나요?", a2: "클래스 비용 + 은값: 925 실버 1g당 150,000₫, 완성 후 무게를 재요.",
+      a3q: "얼마나 걸리나요?", a3: "기본 반지 약 1시간, 스톤 · 디자인 반지 약 3시간이에요.",
+      a4q: "당일 가져갈 수 있나요?", a4: "네. 완성한 작품을 바로 가져가요.",
+      a5q: "각인할 수 있나요?", a5: "네: 이니셜, 날짜, 하트 모두 가능해요.",
+      a6q: "오래된 은 액세서리 수리 · 광택도 되나요?", a6: "네, 가져와서 문의하세요.",
+      ft1: "Phúc Thịnh Silver · 실버 공방 클래스, 호이안", demo: "데모 웹사이트 · 제작 Roman, webchoban.com"},
+    zh: {name: "中文", n1: "手作课程", n2: "流程", n3: "图片", n4: "评价", n5: "交通", book: "预约",
+      kicker: "银饰手作课 · 会安古镇", h1a: "亲手打造", h1b: "一枚银戒", h1c: "在银匠之家",
+      lead: "熔化银料、弯出戒圈、敲上名字缩写，再抛光到闪闪发亮。会安古镇附近的夫妻银饰工坊：走进来，选好款式，戴着自己做的戒指离开。",
+      cta1: "预约课程", cta2: "查看价格", b1: "5.0 · 谷歌评价 110 条", b2: "最快 1 小时", b3: "925 纯银",
+      mq: ["熔银", "塑形", "刻字", "抛光", "当天带走", "925 纯银"],
+      s1: "谷歌评分", s2: "谷歌评价", s3: "素圈戒指课，1 小时", s4: "每克 925 银",
+      wk: "课程与价格", wh: "选择你想做的饰品", wl: "课程费 + 银料费：925 银每克 150,000₫，完成后称重计价。",
+      x1: "素圈银戒", x1d: "1 小时", tagc: "情侣热门", x1s1: "选择戒指款式", x1s2: "熔银并塑形", x1s3: "敲上字母或花纹", x1s4: "抛光后直接戴上",
+      x2: "镶石戒指", x2d: "3 小时", x2p: "带宝石的戒指：银匠一步步教你做镶座、固定宝石。",
+      x3: "复杂款戒指", x3d: "3 小时", x3p: "带上自己的设计或参考图：宽版、花纹、细节都可以。",
+      x4: "银手镯", x4p: "亲手锻打、抛光的实心银手镯。",
+      plus: "+ 按克计银料", bookthis: "预约此项", also: "想做吊坠或耳环？欢迎询问。",
+      pk: "价格怎么算", ph: "课程费 + 按重量计银料", p1h: "课程费",
+      p1p: "制作时间和银匠的全程指导：素圈戒指 700,000₫，镶石或复杂款 1,500,000₫，手镯 1,200,000–1,400,000₫。",
+      p2h: "银料按重量", p2p: "925 银每克 150,000₫。作品完成后称重，只付作品里用到的银。",
+      hk: "流程", hh: "从银粒到戒指", h1t: "选款", h1p: "选择现有款式，或给我们看你喜欢的图片。",
+      h2t: "熔银塑形", h2p: "把银熔成银条，再压延、弯成戒圈。", h3t: "刻字", h3p: "敲上名字缩写、纪念日或爱心。",
+      h4t: "抛光", h4p: "抛光到发亮，称重后就是你的了。",
+      w1t: "家庭工坊", w1p: "夫妻店主一步步带你完成。", w2t: "可直接到店", w2p: "无需预约也可以来；提前预约可为两人留好位置。",
+      w3t: "情侣对戒", w3p: "刻上名字缩写的对戒，情侣们最爱。", w4t: "维修与抛光", w4p: "也可以帮你抛光、修理正在戴的银饰。",
+      gk: "工坊内部", gh: "火焰、锤子和银", gl: "会安古镇附近工坊的真实照片。",
+      rk: "评价", rh: "旅行者的好评", rall: "查看谷歌上的 110 条评价",
+      bk: "预约", bh: "预约手作课", bl: "选择饰品、日期和时间。将打开包含完整信息的 WhatsApp 消息，我们会与你确认。",
+      bs1: "选择饰品和时间", bs2: "通过 WhatsApp 发送预约", bs3: "来到 10E Bà Triệu，从火焰开始", walk: "无需预约也可直接到店。提前预约可为你留好位置。",
+      fn: "你的名字", fx: "想做的饰品", fd: "日期", ft: "时间", fp: "人数", fno: "备注（选填）", send: "通过 WhatsApp 发送", or: "或通过以下方式联系", today: "今天", tomorrow: "明天",
+      o1: "素圈戒指 · 1 小时 · 700,000₫ + 银料", o2: "镶石戒指 · 3 小时 · 1,500,000₫ + 银料", o3: "复杂款戒指 · 3 小时 · 1,500,000₫ + 银料",
+      o4: "银手镯 · 1,200,000–1,400,000₫ + 银料", o5: "吊坠、耳环 · 询价",
+      vk: "交通", vh: "会安见", va: "地址", vg: "怎么去", vgv: "从古镇步行约 10 分钟。", vo: "营业时间", vov: "每天 8:00–22:00", dir: "导航",
+      qk: "常见问题", qh: "来之前", a1q: "需要预约吗？", a1: "可以直接到店。情侣、多人或想晚上来，建议提前预约。",
+      a2q: "价格怎么算？", a2: "课程费加银料费：925 银每克 150,000₫，完成后称重。",
+      a3q: "需要多长时间？", a3: "素圈戒指约 1 小时，镶石或复杂款约 3 小时。",
+      a4q: "当天能带走吗？", a4: "可以。做好就能直接戴走。",
+      a5q: "可以刻字吗？", a5: "可以：名字缩写、日期或爱心。",
+      a6q: "能修理、抛光旧银饰吗？", a6: "可以，带来问我们就好。",
+      ft1: "Phúc Thịnh Silver · 银饰手作课，会安", demo: "演示网站 · 由 Roman 制作，webchoban.com"}
+  };
+  var ORDER = ["en", "vi", "ko", "zh", "ru"];
+  var $ = function (s) { return document.querySelector(s); };
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  document.querySelectorAll("[data-t]").forEach(function (el) { var k = el.getAttribute("data-t"); if (!(k in EN)) EN[k] = el.textContent; });
+  L.en = EN;
+  var cur = "en";
+  function t(k) { return (L[cur] && L[cur][k] !== undefined) ? L[cur][k] : EN[k]; }
+
+  function setLang(l) {
+    cur = L[l] ? l : "en"; document.documentElement.lang = cur;
+    document.querySelectorAll("[data-t]").forEach(function (el) { var v = t(el.getAttribute("data-t")); if (typeof v === "string") el.textContent = v; });
+    $("#langCur").textContent = cur.toUpperCase();
+    document.querySelectorAll("#langList button").forEach(function (b) { b.setAttribute("aria-current", String(b.dataset.l === cur)); });
+    fillMq(); fillForm(); store("pts-lang", cur);
+  }
+  var list = $("#langList"), lb = $("#langBtn");
+  ORDER.forEach(function (l) { var li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.dataset.l = l; b.textContent = L[l].name;
+    b.addEventListener("click", function () { setLang(l); list.hidden = true; lb.setAttribute("aria-expanded", "false"); }); li.appendChild(b); list.appendChild(li); });
+  lb.addEventListener("click", function (e) { e.stopPropagation(); list.hidden = !list.hidden; lb.setAttribute("aria-expanded", String(!list.hidden)); });
+  document.addEventListener("click", function () { list.hidden = true; lb.setAttribute("aria-expanded", "false"); });
+
+  function fillMq() { var h = "", items = t("mq"); for (var k = 0; k < 4; k++) items.forEach(function (x) { h += "<span>" + x + "<i></i></span>"; }); $("#mq").innerHTML = h; }
+
+  function rvCard(r) { return '<article class="rv"><span class="stars"><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span></span><p lang="' + r[1] + '"' + (r[1] === "he" ? ' dir="rtl"' : "") + '></p><footer><i>' + r[0].charAt(0) + "</i><span>" + r[0] + " · Google</span></footer></article>"; }
+  function fillRv(id, arr) { var el = document.getElementById(id); el.innerHTML = arr.concat(arr).map(rvCard).join("");
+    el.querySelectorAll("p").forEach(function (p, i) { p.textContent = arr[i % arr.length][2]; }); }
+  fillRv("rv1", REVIEWS.slice(0, 5)); fillRv("rv2", REVIEWS.slice(5));
+
+  var fExp = $("#fExp"), fDay = $("#fDay"), fTime = $("#fTime");
+  function fillForm() {
+    var ev = fExp.value, dv = fDay.value;
+    fExp.innerHTML = OPTS.map(function (k) { return '<option value="' + k + '">' + t(k) + "</option>"; }).join("");
+    var days = [], d = new Date();
+    for (var i = 0; i < 14; i++) { var x = new Date(d); x.setDate(d.getDate() + i);
+      var lab = i === 0 ? t("today") : i === 1 ? t("tomorrow") : x.toLocaleDateString(cur === "zh" ? "zh-CN" : cur, {weekday: "short", day: "numeric", month: "numeric"});
+      days.push('<option value="' + x.toISOString().slice(0, 10) + '">' + lab + "</option>"); }
+    fDay.innerHTML = days.join("");
+    if (ev) fExp.value = ev; if (dv) fDay.value = dv;
+  }
+  var times = []; for (var h = 8; h <= 20; h++) { times.push(h + ":00"); times.push(h + ":30"); }
+  fTime.innerHTML = times.map(function (x) { return "<option>" + x + "</option>"; }).join(""); fTime.value = "10:00";
+  document.querySelectorAll("[data-pick]").forEach(function (a) { a.addEventListener("click", function () { fExp.value = a.dataset.pick; }); });
+  function openWA(txt) { var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt); if (!window.open(url, "_blank", "noopener")) location.href = url; }
+  $("#form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = $("#fName"); if (!n.value.trim()) { n.classList.add("bad"); n.focus(); return; } n.classList.remove("bad");
+    var note = $("#fNote").value.trim(), day = fDay.value.split("-").reverse().join("/");
+    var txt = "Xin chào Phúc Thịnh Silver! Tôi muốn đặt lịch workshop:\n- Tên: " + n.value.trim() + "\n- Món: " + L.vi[fExp.value] + "\n- Ngày: " + day + ", giờ " + fTime.value +
+      "\n- Số người: " + $("#fPeople").value + (note ? "\n- Ghi chú: " + note : "") +
+      "\n\nHi! I'd like to book: " + EN[fExp.value] + ", " + day + " at " + fTime.value + ", " + $("#fPeople").value + " people.";
+    openWA(txt);
+  });
+
+  var io = new IntersectionObserver(function (ents) { ents.forEach(function (en) { if (!en.isIntersecting) return; en.target.classList.add("in"); io.unobserve(en.target); }); }, {threshold: .12, rootMargin: "0px 0px -6% 0px"});
+  document.querySelectorAll(".rv-in").forEach(function (el) { io.observe(el); });
+  var nav = $("#nav"), prog = $("#progress"), ticking = false;
+  var pending = [].slice.call(document.querySelectorAll(".rv-in"));
+  function onScroll() { var y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle("solid", y > 30); prog.style.transform = "scaleX(" + (H > 0 ? y / H : 0) + ")";
+    pending = pending.filter(function (el) { if (el.classList.contains("in")) return false; if (el.getBoundingClientRect().top < innerHeight * 0.96) { el.classList.add("in"); return false; } return true; });
+    ticking = false; }
+  addEventListener("scroll", function () { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, {passive: true}); onScroll();
+  var g = $("#gallery"), down = false, sx = 0, sl = 0;
+  g.addEventListener("mousedown", function (e) { if (g.scrollWidth <= g.clientWidth) return; down = true; sx = e.pageX; sl = g.scrollLeft; });
+  addEventListener("mouseup", function () { down = false; });
+  g.addEventListener("mousemove", function (e) { if (!down) return; e.preventDefault(); g.scrollLeft = sl - (e.pageX - sx) * 1.3; });
+
+  var saved = store("pts-lang"), q = (location.search.match(/lang=(\w\w)/) || [])[1], navL = (navigator.language || "en").slice(0, 2);
+  setLang(q || saved || (L[navL] ? navL : "en"));
+})();
+
+</script>
+</body>
+</html>
