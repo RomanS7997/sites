@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pottery Mỹ Linh · Pottery class in Thanh Hà Village, Hội An</title>
+<meta name="description" content="Pottery Mỹ Linh, Thanh Hà Pottery Village, Hội An. Shape your own piece on the potter's wheel, paint it and take it home: 80,000₫. Wheel only from 50,000₫, glaze painting and kiln firing from 350,000₫. 4.9 on Google, 1,100+ reviews.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6e1a1f">
+<meta property="og:title" content="Pottery Mỹ Linh · Thanh Hà Pottery Village, Hội An">
+<meta property="og:description" content="Pottery wheel · Painting · Glaze & kiln firing · Take it home">
+<meta property="og:image" content="https://romans7997.github.io/sites/pottery-my-linh/img/hero.jpg">
+<link rel="icon" type="image/png" href="img/logo-64.png"><link rel="apple-touch-icon" href="img/logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- иконки: Material Symbols (Google, Apache 2.0), только нужные знаки -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=arrow_forward,calendar_month,check_circle,confirmation_number,cyclone,dark_mode,directions,expand_more,family_restroom,local_fire_department,location_on,palette,rainy,schedule,shopping_bag,star,timer,translate,waving_hand&display=block" rel="stylesheet">
+<style>
+/* Pottery Mỹ Linh, 01.12: отдельная страница (не шаблон site-kit) по прайсу мастерской.
+   Цвета вывески: бордовый фон, горчичное золото кувшина; кремовый фон страницы, терракота и кобальт с полок.
+   Шрифты: Lora (заголовки), Dancing Script (название, как на вывеске), Inter (текст).
+   Иконки: Material Symbols Rounded; WhatsApp, Zalo, Google: Simple Icons (CC0).
+   Сетка отступов: 8 / 16 / 24 / 32 / 48 / 64 / 96 / 120; поля по краям 24 px, на телефоне 16 px. */
+:root{--maroon:#6e1a1f;--maroon-2:#4c1014;--gold:#e0a12a;--gold-2:#f3c65f;--clay:#c4623a;--clay-2:#e08a5c;--cobalt:#2d5a8c;
+  --cream:#fbf4e9;--paper:#fffaf3;--sand:#f3e5d0;--sand-2:#ead6b9;--ink:#2a1913;--muted:#76615a;--line:rgba(42,25,19,.12);--line-2:rgba(42,25,19,.2);
+  --head:'Lora',Georgia,serif;--script:'Dancing Script',cursive;--r:24px;--gut:24px;--sec:120px;--gap:24px;--pad:32px}
+@media (max-width:760px){:root{--gut:16px;--sec:80px;--gap:16px;--pad:24px;--r:20px}}
+html:lang(ko){--head:'Noto Serif KR','Lora',serif}
+html:lang(zh){--head:'Noto Serif SC','Lora',serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.65 'Inter','Noto Sans KR','Noto Sans SC',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+p{margin:0}
+.wrap{width:min(1200px,100% - var(--gut) * 2);margin-inline:auto}
+.ms{font-family:'Material Symbols Rounded';font-weight:500;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;
+  direction:ltr;display:inline-block;flex:none;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24;user-select:none}
+.brand-ic{width:24px;height:24px;flex:none;fill:currentColor}
+h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1.1;letter-spacing:-.01em;color:var(--maroon-2)}
+html:lang(vi) :is(h1,h2,h3){line-height:1.22}
+html:lang(ko) :is(h1,h2,h3),html:lang(zh) :is(h1,h2,h3){line-height:1.28;letter-spacing:0}
+h2{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+h2 em,h1 em{font-style:italic;font-weight:600;color:var(--clay)}
+.kicker{display:flex;align-items:center;gap:12px;margin:0 0 16px;font:600 .76rem/1.3 'Inter',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--clay)}
+.kicker::before{content:"";width:28px;height:2px;border-radius:2px;background:currentColor;flex:none}
+.center .kicker{justify-content:center}
+.lead{color:var(--muted);font-size:1.08rem;line-height:1.72;max-width:620px}
+h2+.lead{margin-top:20px}
+section{position:relative}
+.sec{padding:var(--sec) 0}
+.sec.tight-top{padding-top:0}
+.sec-head{display:grid;grid-template-columns:1fr minmax(0,440px);gap:24px 48px;align-items:end;margin-bottom:56px}
+.sec-head .lead{margin:0}
+.sec-head.center{display:block;text-align:center;margin-bottom:48px}
+.sec-head.center .lead{margin:20px auto 0}
+@media (max-width:860px){.sec-head{grid-template-columns:1fr;margin-bottom:36px}}
+
+/* кнопки */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;border:0;cursor:pointer;
+  font:600 .95rem/1 'Inter',sans-serif;letter-spacing:.01em;overflow:hidden;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}
+.btn .ms{font-size:22px}
+.btn-main{background:var(--maroon);color:#fff6e6;box-shadow:0 18px 36px -18px rgba(110,26,31,.75)}
+.btn-main::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,236,200,.28) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%,62%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn-main:hover{transform:translateY(-2px);background:#7d2026;box-shadow:0 24px 44px -18px rgba(110,26,31,.85)}
+.btn-gold{background:var(--gold);color:var(--maroon-2);box-shadow:0 16px 34px -18px rgba(224,161,42,.9)}
+.btn-gold:hover{transform:translateY(-2px);background:var(--gold-2)}
+.btn-line{background:transparent;color:var(--maroon-2);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.btn-line:hover{background:rgba(110,26,31,.05)}
+.btn-wa{background:#25d366;color:#05230e}
+.btn-sm{min-height:46px;padding:0 20px;font-size:.88rem}
+
+/* шапка */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--clay),var(--gold));z-index:60}
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(251,244,233,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav-in{display:flex;align-items:center;gap:32px;height:84px;transition:height .3s}
+.nav.solid .nav-in{height:70px}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.mark{width:48px;height:48px;border-radius:14px;background:var(--maroon);display:grid;place-items:center;flex:none;box-shadow:0 10px 22px -12px rgba(76,16,20,.8)}
+.mark svg{width:32px;height:38px}
+.wordmark{display:block;line-height:1}
+.wordmark small{display:block;font:700 .62rem/1 var(--head);letter-spacing:.32em;color:var(--clay);text-transform:uppercase}
+.wordmark b{display:block;margin-top:2px;font:700 1.7rem/1 var(--script);color:var(--maroon)}
+.links{display:flex;gap:28px;margin-left:auto;font-size:.9rem;font-weight:500}
+.links a{opacity:.78;position:relative;padding:8px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--clay);transform:scaleX(0);transition:transform .25s}
+.links a:hover{opacity:1}.links a:hover::after{transform:scaleX(1)}
+.nav-end{display:flex;align-items:center;gap:12px}
+.lang{position:relative}
+.lang>button{display:flex;align-items:center;gap:4px;height:42px;padding:0 12px 0 16px;border-radius:999px;border:1px solid var(--line-2);background:transparent;cursor:pointer;font-weight:600;font-size:.82rem}
+.lang>button .ms{font-size:20px}
+.lang ul{position:absolute;right:0;top:50px;margin:0;padding:6px;list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;min-width:168px;box-shadow:0 24px 48px -16px rgba(42,25,19,.35)}
+.lang ul button{width:100%;text-align:left;padding:10px 12px;border:0;border-radius:10px;background:transparent;cursor:pointer;font-size:.92rem}
+.lang ul button:hover,.lang ul button[aria-current=true]{background:var(--sand)}
+@media (max-width:1060px){.links{display:none}.nav-end{margin-left:auto}}
+@media (max-width:600px){.nav-in,.nav.solid .nav-in{height:66px}.nav-cta{display:none}.mark{width:42px;height:42px;border-radius:12px}.mark svg{width:28px;height:33px}.wordmark b{font-size:1.5rem}.wordmark small{font-size:.56rem}}
+
+/* обложка */
+.hero{min-height:100svh;display:flex;align-items:center;padding:136px 0 96px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;width:680px;height:680px;right:-180px;top:-160px;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(224,161,42,.28),rgba(224,161,42,0) 65%)}
+.hero::after{content:"";position:absolute;width:620px;height:620px;left:-260px;bottom:-280px;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(196,98,58,.2),rgba(196,98,58,0) 65%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
+.hero h1{font-size:clamp(3rem,5.4vw,5rem);line-height:1.04}
+html:lang(vi) .hero h1{line-height:1.14}
+html:lang(ko) .hero h1,html:lang(zh) .hero h1{font-size:clamp(2.6rem,5.2vw,4.6rem);line-height:1.2}
+.hero h1 .ln{display:block;opacity:0;transform:translateY(28px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln:nth-child(2){animation-delay:.12s}.hero h1 .ln:nth-child(3){animation-delay:.24s}
+.hero h1 em{font-family:var(--script);font-style:normal;font-weight:700;color:var(--clay);font-size:1.22em;line-height:.9;letter-spacing:0}
+html:lang(ko) .hero h1 em,html:lang(zh) .hero h1 em{font-family:var(--head);font-size:1em}
+.hero h1 .ln3{font-size:.62em;font-weight:600;font-style:italic;color:var(--maroon);margin-top:.12em}
+@keyframes rise{to{opacity:1;transform:none}}
+.fade{opacity:0;transform:translateY(16px);animation:rise .8s .4s cubic-bezier(.2,.8,.2,1) forwards}
+.fade.d2{animation-delay:.52s}.fade.d3{animation-delay:.64s}
+.hero .lead{margin-top:24px;font-size:1.12rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.badge{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-size:.86rem;font-weight:500}
+.badge .ms{font-size:20px;color:var(--clay)}
+.badge .ms.gold{color:var(--gold)}
+/* коллаж */
+.collage{position:relative;aspect-ratio:1/1.08;max-width:560px;justify-self:end;width:100%}
+.c-main{position:absolute;inset:0 0 10% 12%;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(76,16,20,.6);animation:rise 1s .1s cubic-bezier(.2,.8,.2,1) both}
+.c-main img{width:100%;height:100%;object-fit:cover;object-position:40% 50%;transform:scale(1.06);animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.14) translate(-2%,1%)}}
+.c-a{position:absolute;left:0;bottom:0;width:40%;aspect-ratio:3/4;border-radius:22px;overflow:hidden;border:6px solid var(--paper);box-shadow:0 30px 60px -30px rgba(42,25,19,.6);transform:rotate(-5deg);animation:float 7s ease-in-out infinite}
+.c-b{position:absolute;right:-2%;bottom:4%;width:34%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;border:6px solid var(--paper);box-shadow:0 30px 60px -30px rgba(42,25,19,.6);transform:rotate(4deg);animation:float 8s 1s ease-in-out infinite}
+.c-a img,.c-b img{width:100%;height:100%;object-fit:cover}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.seal{position:absolute;left:4%;top:6%;width:132px;height:132px;border-radius:50%;background:var(--maroon);color:var(--gold-2);display:grid;place-items:center;box-shadow:0 20px 40px -18px rgba(76,16,20,.8)}
+.seal svg.ring{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);animation:spin 26s linear infinite}
+.seal svg.ring text{font:700 10.5px 'Inter',sans-serif;letter-spacing:2.6px;fill:var(--gold-2)}
+.seal b{font:700 1.9rem/1 var(--head);color:#fff6e6;display:flex;align-items:center;gap:2px}
+.seal b .ms{font-size:22px;color:var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:960px){.hero{padding:112px 0 72px;min-height:0}.hero-grid{grid-template-columns:1fr;gap:48px}.collage{justify-self:center;max-width:520px}}
+@media (max-width:600px){.hero .lead{font-size:1.02rem}.hero-ctas .btn{flex:1 1 220px}.seal{width:104px;height:104px}.seal b{font-size:1.5rem}.seal svg.ring text{font-size:9px;letter-spacing:1.6px}}
+
+/* бегущая строка */
+.band{background:var(--maroon);color:var(--gold-2);overflow:hidden;padding:20px 0;transform:rotate(-1.2deg);margin:0 -2%;box-shadow:0 20px 40px -30px rgba(76,16,20,.8)}
+.mq{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font:600 italic 1.5rem/1 var(--head);white-space:nowrap}
+html:lang(ko) .mq span,html:lang(zh) .mq span{font-style:normal}
+.mq span i{width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* цифры */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.stat{padding:28px 24px;border-radius:var(--r);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.stat b{display:flex;align-items:baseline;gap:6px;font:700 clamp(2rem,3.4vw,2.8rem)/1 var(--head);color:var(--maroon)}
+.stat b .ms{font-size:26px;color:var(--gold);align-self:center}
+.stat>span{display:block;margin-top:10px;color:var(--muted);font-size:.92rem;line-height:1.45}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:22px 18px}}
+
+/* занятия */
+.exp{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap)}
+.xcard{position:relative;display:flex;flex-direction:column;border-radius:var(--r);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -48px rgba(42,25,19,.5);overflow:hidden;transition:transform .3s,box-shadow .3s}
+.xcard:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--line),0 40px 70px -40px rgba(42,25,19,.55)}
+.xmedia{position:relative;aspect-ratio:16/10;overflow:hidden}
+.xmedia img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.xcard:hover .xmedia img{transform:scale(1.05)}
+.xnum{position:absolute;left:20px;top:20px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 1.4rem/1 var(--head);color:#fff;background:var(--c);box-shadow:0 10px 20px -8px rgba(0,0,0,.45)}
+.xfav{position:absolute;right:16px;top:20px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--gold);color:var(--maroon-2);font-size:.8rem;font-weight:700}
+.xfav .ms{font-size:18px}
+.xbody{display:flex;flex-direction:column;flex:1;padding:var(--pad)}
+.xbody h3{font-size:clamp(1.45rem,2.2vw,1.8rem)}
+.xbody>p{margin-top:12px;color:var(--muted)}
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.steps li{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.steps li .ms{font-size:20px;color:var(--c);margin-top:2px}
+.xnote{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--sand);font-size:.9rem;line-height:1.5;color:var(--ink)}
+.xnote .ms{font-size:20px;color:var(--c);margin-top:1px}
+.xfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:auto;padding-top:24px}
+.price{display:flex;flex-direction:column}
+.price b{font:700 clamp(1.6rem,2.4vw,2rem)/1.05 var(--head);color:var(--maroon)}
+.price small{margin-top:4px;color:var(--muted);font-size:.84rem}
+.pricepair{display:flex;gap:12px}
+.pricepair .pp{padding:10px 14px;border-radius:14px;background:var(--sand)}
+.pricepair .pp small{display:block;color:var(--muted);font-size:.8rem}
+.xcard .pricepair+.btn{margin-left:auto}
+.pricepair .pp b{display:block;font:700 1.35rem/1.1 var(--head);color:var(--maroon);margin-top:2px}
+.spacer{height:16px}
+.xcard .btn{min-height:48px}
+@media (max-width:860px){.exp{grid-template-columns:1fr}}
+@media (max-width:420px){.xfoot .btn{width:100%}}
+.ticket{display:flex;align-items:center;gap:14px;margin-top:var(--gap);padding:18px 24px;border-radius:18px;background:rgba(224,161,42,.14);box-shadow:inset 0 0 0 1px rgba(224,161,42,.35);font-size:.98rem}
+.ticket .ms{color:var(--clay)}
+
+/* сегодня или обжиг */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.vcard{position:relative;padding:40px var(--pad) var(--pad);border-radius:var(--r);overflow:hidden}
+.vcard.a{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.vcard.b{background:var(--maroon);color:#fbeedd}
+.vcard.b h3{color:#fff6e6}.vcard.b p{color:#e9d6c2}
+.vic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;margin-bottom:24px}
+.vcard.a .vic{background:var(--sand);color:var(--clay)}
+.vcard.b .vic{background:rgba(224,161,42,.18);color:var(--gold-2)}
+.vic .ms{font-size:32px}
+.vcard h3{font-size:clamp(1.5rem,2.4vw,1.9rem)}
+.vcard p{margin-top:12px;color:var(--muted)}
+.vtag{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:8px 14px;border-radius:999px;font-size:.86rem;font-weight:600}
+.vcard.a .vtag{background:var(--sand);color:var(--maroon)}
+.vcard.b .vtag{background:var(--gold);color:var(--maroon-2)}
+.vtag .ms{font-size:18px}
+@media (max-width:760px){.vs{grid-template-columns:1fr}}
+
+/* как это проходит */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);counter-reset:s;position:relative}
+.how::before{content:"";position:absolute;left:12%;right:12%;top:40px;border-top:2px dashed var(--sand-2);z-index:0}
+.hstep{position:relative;z-index:1;text-align:center;padding:0 8px}
+.hic{width:80px;height:80px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line),0 16px 30px -18px rgba(42,25,19,.5);color:var(--clay);position:relative}
+.hic .ms{font-size:34px}
+.hic i{position:absolute;right:-4px;top:-4px;width:28px;height:28px;border-radius:50%;background:var(--maroon);color:#fff;font:700 .8rem/28px 'Inter',sans-serif;font-style:normal}
+.hstep h3{font-size:1.4rem}
+.hstep p{margin-top:8px;color:var(--muted);font-size:.95rem;line-height:1.6}
+@media (max-width:860px){.how{grid-template-columns:1fr 1fr;row-gap:40px}.how::before{display:none}}
+@media (max-width:460px){.how{grid-template-columns:1fr}.hstep{display:grid;grid-template-columns:64px 1fr;gap:16px;text-align:left;padding:0}.hic{width:64px;height:64px;margin:0}.hic .ms{font-size:28px}}
+
+/* почему */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:72px}
+.wcard{padding:var(--pad) 24px;border-radius:var(--r);background:var(--sand);transition:transform .3s}
+.wcard:hover{transform:translateY(-4px)}
+.wcard .ms{font-size:30px;color:var(--maroon)}
+.wcard h3{margin-top:16px;font-size:1.25rem}
+.wcard p{margin-top:8px;color:var(--muted);font-size:.94rem;line-height:1.6}
+@media (max-width:960px){.why{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.why{grid-template-columns:1fr;margin-top:48px}}
+
+/* галерея */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;grid-auto-flow:dense;gap:var(--gap)}
+.gallery figure{margin:0;border-radius:var(--r);overflow:hidden;position:relative;background:var(--sand)}
+.gallery figure.tall{grid-row:span 2}
+.gallery figure.wide{grid-column:span 2}
+.gallery picture{display:block;width:100%;height:100%}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.gallery figure:hover img{transform:scale(1.06)}
+@media (max-width:860px){
+  .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 var(--gut) 8px;margin:0 calc(var(--gut) * -1);scrollbar-width:none}
+  .gallery::-webkit-scrollbar{display:none}
+  .gallery figure,.gallery figure.tall,.gallery figure.wide{flex:0 0 76%;height:auto;aspect-ratio:4/5;scroll-snap-align:center}
+  .gallery figure.wide{aspect-ratio:4/5}
+}
+.gallery.drag{cursor:grabbing}
+
+/* отзывы */
+.rv-rows{display:grid;gap:var(--gap);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rv-row{display:flex;gap:var(--gap);width:max-content;animation:mq 70s linear infinite}
+.rv-row.rev{animation-direction:reverse;animation-duration:80s}
+.rv-rows:hover .rv-row{animation-play-state:paused}
+.rv{width:380px;flex:none;display:flex;flex-direction:column;padding:28px;border-radius:var(--r);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.rv .stars{display:flex;gap:2px;color:var(--gold)}.rv .stars .ms{font-size:20px}
+.rv p{margin-top:14px;line-height:1.62;font-size:.97rem}
+.rv footer{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:20px;font-size:.88rem;color:var(--muted)}
+.rv footer i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:var(--maroon);font:700 .95rem/1 var(--head);font-style:normal}
+.rv-all{display:flex;justify-content:center;margin-top:40px}
+@media (max-width:600px){.rv{width:300px;padding:24px}}
+
+/* запись */
+.book{background:var(--maroon);color:#fbeedd;overflow:hidden}
+.book::before{content:"";position:absolute;width:760px;height:760px;right:-260px;top:-300px;border-radius:50%;background:radial-gradient(circle,rgba(224,161,42,.22),rgba(224,161,42,0) 62%)}
+.book .kicker{color:var(--gold-2)}
+.book h2{color:#fff6e6}
+.book .lead{color:#e6cfba}
+.book-grid{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.bsteps{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:16px}
+.bsteps li{display:flex;align-items:center;gap:16px;font-weight:500}
+.bsteps li b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(224,161,42,.18);color:var(--gold-2);font:700 1rem/1 var(--head)}
+.walk{display:flex;gap:12px;margin-top:32px;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#f1e1cf;line-height:1.55}
+.walk .ms{color:var(--gold)}
+.form{padding:var(--pad);border-radius:var(--r);background:var(--paper);color:var(--ink);box-shadow:0 40px 80px -40px rgba(0,0,0,.6);display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.form label{display:flex;flex-direction:column;gap:8px;font-size:.84rem;font-weight:600;color:var(--muted)}
+.form label.full{grid-column:1/-1}
+.form input,.form select,.form textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1px solid var(--line-2);background:#fff;font-size:1rem;font-weight:500;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}
+.form textarea{min-height:96px;resize:vertical}
+.form :is(input,select,textarea):focus{border-color:var(--clay);box-shadow:0 0 0 4px rgba(196,98,58,.15)}
+.form .bad{border-color:#c0392b;box-shadow:0 0 0 4px rgba(192,57,43,.12)}
+.form .btn{grid-column:1/-1;width:100%}
+.form .alt{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.form .alt a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--cobalt)}
+.form .alt a .brand-ic{width:20px;height:20px}
+@media (max-width:960px){.book-grid{grid-template-columns:1fr;gap:40px}}
+@media (max-width:520px){.form{grid-template-columns:1fr 1fr}.form label.span2m{grid-column:1/-1}}
+
+/* адрес */
+.visit-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--gap)}
+.info{padding:var(--pad);border-radius:var(--r);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:24px;align-content:start}
+.irow{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start}
+.irow>.ms{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--sand);color:var(--clay)}
+.irow small{display:block;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.irow p{margin-top:4px;font-weight:500;line-height:1.55}
+.info .btns{display:flex;flex-wrap:wrap;gap:12px}
+.map{border-radius:var(--r);overflow:hidden;min-height:460px;background:var(--sand);box-shadow:inset 0 0 0 1px var(--line)}
+.map iframe{width:100%;height:100%;min-height:460px;border:0;display:block}
+@media (max-width:860px){.visit-grid{grid-template-columns:1fr}.map,.map iframe{min-height:320px}}
+
+/* вопросы */
+.faq{display:grid;gap:12px;max-width:860px;margin:0 auto}
+.faq details{border-radius:18px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;cursor:pointer;list-style:none;font:600 1.12rem/1.4 var(--head);color:var(--maroon-2)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ms{transition:transform .3s;color:var(--clay)}
+.faq details[open] summary .ms{transform:rotate(180deg)}
+.faq details p{padding:0 24px 22px;color:var(--muted);line-height:1.7}
+
+/* подвал */
+footer.site{background:var(--maroon-2);color:#e9d6c2;padding:64px 0 120px}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
+.foot .wordmark small{color:var(--gold)}.foot .wordmark b{color:#fff6e6}
+.foot .mark{background:#5d151a}
+.foot-links{display:flex;flex-wrap:wrap;gap:12px}
+.foot-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font-size:.9rem;font-weight:500}
+.foot-links a:hover{background:rgba(255,255,255,.06)}
+.foot-links .brand-ic{width:20px;height:20px}
+.foot small.demo{display:block;width:100%;margin-top:24px;color:#b9998a;font-size:.82rem}
+@media (min-width:861px){footer.site{padding-bottom:64px}}
+
+/* плавающие кнопки */
+.fab{position:fixed;right:24px;bottom:24px;z-index:40;display:flex;flex-direction:column;gap:12px}
+.fab a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 16px 30px -12px rgba(0,0,0,.45);transition:transform .2s}
+.fab a:hover{transform:scale(1.08)}
+.fab .wa{background:#25d366}.fab .zl{background:#0068ff}
+.fab .brand-ic{width:28px;height:28px}
+.mbar{display:none}
+@media (max-width:860px){
+  .fab{display:none}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom));background:rgba(251,244,233,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--line)}
+  .mbar .btn{flex:1;min-height:52px}
+  .mbar .ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+  .mbar .wa{background:#25d366}.mbar .zl{background:#0068ff}
+}
+
+/* появление */
+.rv-in{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.rv-in.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv-in,.fade,.hero h1 .ln{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="b-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="b-zalo" viewBox="0 0 24 24"><path d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z"/></symbol>
+    <symbol id="b-google" viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></symbol>
+    <symbol id="jar" viewBox="0 0 100 120"><path d="M34 6Q34 3 37 3H63Q66 3 66 6V9Q66 12 62 13L61 19C80 24 93 38 93 58C93 80 82 100 70 112Q68 115 64 115H36Q32 115 30 112C18 100 7 80 7 58C7 38 20 24 39 19L38 13Q34 12 34 9Z" fill="#e0a12a"/><text x="50" y="76" text-anchor="middle" font-family="Dancing Script, cursive" font-weight="700" font-size="40" fill="#6e1a1f">ML</text></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Pottery Mỹ Linh">
+      <span class="mark"><svg viewBox="0 0 100 120"><use href="#jar"/></svg></span>
+      <span class="wordmark"><small>Pottery</small><b>Mỹ Linh</b></span>
+    </a>
+    <nav class="links" aria-label="Menu">
+      <a href="#experiences" data-t="n1">Experiences</a><a href="#how" data-t="n2">How it works</a><a href="#gallery-s" data-t="n3">Gallery</a><a href="#reviews" data-t="n4">Reviews</a><a href="#visit" data-t="n5">Visit</a>
+    </nav>
+    <div class="nav-end">
+      <div class="lang"><button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false"><span id="langCur">EN</span><span class="ms">expand_more</span></button><ul id="langList" hidden></ul></div>
+      <a class="btn btn-main btn-sm nav-cta" href="#book"><span data-t="book">Book</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker fade" data-t="kicker">Thanh Hà Pottery Village · Hội An</p>
+      <h1><span class="ln" data-t="h1a">Make your own</span><span class="ln"><em data-t="h1b">pottery</em></span><span class="ln ln3" data-t="h1c">and take it home</span></h1>
+      <p class="lead fade d2" data-t="lead">Sit at the potter's wheel, shape a cup or a bowl, paint it in your own colours and take it home the same day. A family workshop in Thanh Hà pottery village, 3 km from Hội An Old Town.</p>
+      <div class="hero-ctas fade d3">
+        <a class="btn btn-main" href="#book"><span class="ms">calendar_month</span><span data-t="cta1">Book a session</span></a>
+        <a class="btn btn-line" href="#experiences"><span data-t="cta2">See prices</span><span class="ms">arrow_forward</span></a>
+      </div>
+      <div class="badges fade d3">
+        <span class="badge"><span class="ms gold">star</span><span data-t="b1">4.9 · 1,100+ Google reviews</span></span>
+        <span class="badge"><span class="ms">palette</span><span data-t="b2">From 50,000₫</span></span>
+        <span class="badge"><span class="ms">family_restroom</span><span data-t="b3">Kids &amp; families welcome</span></span>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="c-main"><picture><source srcset="img/hero.webp" type="image/webp"><img src="img/hero.jpg" alt="" fetchpriority="high"></picture></div>
+      <div class="c-a"><picture><source srcset="img/paint.webp" type="image/webp"><img src="img/paint.jpg" alt=""></picture></div>
+      <div class="c-b"><picture><source srcset="img/figures.webp" type="image/webp"><img src="img/figures.jpg" alt=""></picture></div>
+      <div class="seal">
+        <svg class="ring" viewBox="0 0 116 116"><defs><path id="circ" d="M58,58 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">POTTERY MỸ LINH · THANH HÀ · HỘI AN ·</textPath></text></svg>
+        <b>4.9<span class="ms">star</span></b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="mq" id="mq"></div></div>
+
+<section class="sec" style="padding-bottom:0">
+  <div class="wrap stats">
+    <div class="stat rv-in"><b><span data-t="r49">4.9</span><span class="ms">star</span></b><span data-t="s1">Google rating</span></div>
+    <div class="stat rv-in" style="--d:.08s"><b data-t="r1100">1,100+</b><span data-t="s2">Google reviews</span></div>
+    <div class="stat rv-in" style="--d:.16s"><b data-t="pr80">80,000₫</b><span data-t="s3">wheel, painting and your piece to take home</span></div>
+    <div class="stat rv-in" style="--d:.24s"><b>3 km</b><span data-t="s4">from Hội An Old Town</span></div>
+  </div>
+</section>
+
+<section class="sec" id="experiences">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker rv-in" data-t="ek">Experiences &amp; prices</p><h2 class="rv-in" data-t="eh">Choose your experience</h2></div>
+      <p class="lead rv-in" data-t="el">Prices per person or per piece. The Thanh Hà village entrance ticket, 35,000₫, is paid separately.</p>
+    </div>
+    <div class="exp">
+      <article class="xcard rv-in" style="--c:var(--gold)">
+        <div class="xmedia"><picture><source srcset="img/paint.webp" type="image/webp"><img src="img/paint.jpg" alt="A hand-painted pottery piece" loading="lazy"></picture><span class="xnum">1</span><span class="xfav"><span class="ms">star</span><span data-t="fav">Guests' favourite</span></span></div>
+        <div class="xbody">
+          <h3 data-t="x1">Wheel, paint &amp; take home</h3>
+          <ul class="steps">
+            <li><span class="ms">check_circle</span><span data-t="x1s1">Shape your own piece on the potter's wheel</span></li>
+            <li><span class="ms">check_circle</span><span data-t="x1s2">It dries for 10 minutes</span></li>
+            <li><span class="ms">check_circle</span><span data-t="x1s3">Paint and decorate it</span></li>
+            <li><span class="ms">check_circle</span><span data-t="x1s4">Dries again for 5 minutes</span></li>
+            <li><span class="ms">check_circle</span><span data-t="x1s5">Packed for you to take home</span></li>
+          </ul>
+          <p class="xnote"><span class="ms">shopping_bag</span><span data-t="x1n">Decorative souvenir: air-dried, not kiln-fired.</span></p>
+          <div class="xfoot"><div class="price"><b data-t="pr80">80,000₫</b><small data-t="per">per person</small></div><a class="btn btn-main" href="#book" data-pick="o1"><span data-t="bookthis">Book this</span><span class="ms">arrow_forward</span></a></div>
+        </div>
+      </article>
+      <article class="xcard rv-in" style="--c:var(--clay);--d:.1s">
+        <div class="xmedia"><picture><source srcset="img/wheels.webp" type="image/webp"><img src="img/wheels.jpg" alt="Pottery wheels in the workshop" loading="lazy" style="object-position:50% 70%"></picture><span class="xnum">2</span></div>
+        <div class="xbody">
+          <h3 data-t="x2">Pottery wheel only</h3>
+          <p data-t="x2p">Just you, the clay and the wheel. No painting, nothing to take away.</p>
+          <ul class="steps">
+            <li><span class="ms">check_circle</span><span data-t="x2s1">Sit at the potter's wheel</span></li>
+            <li><span class="ms">check_circle</span><span data-t="x2s2">Shape the clay with our help</span></li>
+            <li><span class="ms">check_circle</span><span data-t="x2s3">Choose 20 or 30 minutes</span></li>
+          </ul>
+          <div class="xfoot"><div class="pricepair"><div class="pp"><small data-t="m20">20 minutes</small><b data-t="pr50">50,000₫</b></div><div class="pp"><small data-t="m30">30 minutes</small><b data-t="pr80">80,000₫</b></div></div><a class="btn btn-main" href="#book" data-pick="o2a"><span data-t="bookthis">Book this</span><span class="ms">arrow_forward</span></a></div>
+        </div>
+      </article>
+      <article class="xcard rv-in" style="--c:var(--maroon)">
+        <div class="xmedia"><picture><source srcset="img/glaze.webp" type="image/webp"><img src="img/glaze.jpg" alt="Glazed and kiln-fired pottery" loading="lazy"></picture><span class="xnum">3</span></div>
+        <div class="xbody">
+          <h3 data-t="x3">Glaze painting &amp; kiln firing</h3>
+          <ul class="steps">
+            <li><span class="ms">check_circle</span><span data-t="x3s1">Shape your piece on the wheel</span></li>
+            <li><span class="ms">check_circle</span><span data-t="x3s2">Paint it with ceramic glaze</span></li>
+            <li><span class="ms">check_circle</span><span data-t="x3s3">We glaze and fire it in the kiln</span></li>
+          </ul>
+          <p class="xnote"><span class="ms">schedule</span><span data-t="x3n">Ready for collection in 10–14 days</span></p>
+          <div class="xfoot"><div class="price"><b data-t="pr350500">350,000–500,000₫</b><small data-t="bysize">per piece, depending on size</small></div><a class="btn btn-main" href="#book" data-pick="o3"><span data-t="bookthis">Book this</span><span class="ms">arrow_forward</span></a></div>
+        </div>
+      </article>
+      <article class="xcard rv-in" style="--c:var(--cobalt);--d:.1s">
+        <div class="xmedia"><picture><source srcset="img/bisque.webp" type="image/webp"><img src="img/bisque.jpg" alt="Ready-made pottery pieces to glaze" loading="lazy"></picture><span class="xnum">4</span></div>
+        <div class="xbody">
+          <h3 data-t="x4">Glaze a ready-made piece</h3>
+          <ul class="steps">
+            <li><span class="ms">check_circle</span><span data-t="x4s1">Choose a piece from our shop</span></li>
+            <li><span class="ms">check_circle</span><span data-t="x4s2">Paint it with ceramic glaze</span></li>
+            <li><span class="ms">check_circle</span><span data-t="x4s3">We glaze and fire it for you</span></li>
+          </ul>
+          <div class="xfoot"><div class="price"><b data-t="pr350">350,000₫</b><small data-t="piece">per piece</small></div><a class="btn btn-main" href="#book" data-pick="o4"><span data-t="bookthis">Book this</span><span class="ms">arrow_forward</span></a></div>
+        </div>
+      </article>
+    </div>
+    <p class="ticket rv-in"><span class="ms">confirmation_number</span><span data-t="tk">Thanh Hà village entrance ticket: 35,000₫ per person, not included in the prices.</span></p>
+  </div>
+</section>
+
+<section class="sec tight-top">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker rv-in" data-t="ck">Good to know</p><h2 class="rv-in" data-t="ch">Take it home today, or in two weeks?</h2></div>
+    <div class="vs">
+      <div class="vcard a rv-in"><div class="vic"><span class="ms">shopping_bag</span></div><h3 data-t="c1h">Take it home today</h3><p data-t="c1p">Your piece is air-dried and hand-painted: a light, colourful souvenir for your shelf. Not for food or drinks.</p><span class="vtag"><span class="ms">timer</span><span data-t="c1t">Ready the same day</span></span></div>
+      <div class="vcard b rv-in" style="--d:.1s"><div class="vic"><span class="ms">local_fire_department</span></div><h3 data-t="c2h">Glazed &amp; kiln-fired</h3><p data-t="c2p">Real ceramic glaze, fired in the kiln: a cup or a bowl you can use every day.</p><span class="vtag"><span class="ms">schedule</span><span data-t="c2t">Ready in 10–14 days</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight-top" id="how">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker rv-in" data-t="hk">How it works</p><h2 class="rv-in" data-t="hh">From clay to souvenir</h2></div>
+    <div class="how">
+      <div class="hstep rv-in"><div class="hic"><span class="ms">cyclone</span><i>1</i></div><div><h3 data-t="h1t">Shape</h3><p data-t="h1p">Sit at the wheel. We guide your hands until the clay becomes a cup, a bowl or a little vase.</p></div></div>
+      <div class="hstep rv-in" style="--d:.08s"><div class="hic"><span class="ms">timer</span><i>2</i></div><div><h3 data-t="h2t">Dry</h3><p data-t="h2p">Your piece dries for 10 minutes. Play with more clay while you wait.</p></div></div>
+      <div class="hstep rv-in" style="--d:.16s"><div class="hic"><span class="ms">palette</span><i>3</i></div><div><h3 data-t="h3t">Paint</h3><p data-t="h3p">Pick your colours and paint any design you like. No rush.</p></div></div>
+      <div class="hstep rv-in" style="--d:.24s"><div class="hic"><span class="ms">shopping_bag</span><i>4</i></div><div><h3 data-t="h4t">Take it home</h3><p data-t="h4p">After 5 more minutes of drying, we pack it for you.</p></div></div>
+    </div>
+    <div class="why">
+      <div class="wcard rv-in"><span class="ms">dark_mode</span><h3 data-t="w1t">Open into the evening</h3><p data-t="w1p">Guests come at 6 pm and paint until 9.</p></div>
+      <div class="wcard rv-in" style="--d:.08s"><span class="ms">rainy</span><h3 data-t="w2t">Perfect on a rainy day</h3><p data-t="w2p">A cosy workshop under one roof: the best plan when the Hội An rain starts.</p></div>
+      <div class="wcard rv-in" style="--d:.16s"><span class="ms">family_restroom</span><h3 data-t="w3t">For all ages</h3><p data-t="w3p">Kids love the wheel, and so do parents. Many families come together.</p></div>
+      <div class="wcard rv-in" style="--d:.24s"><span class="ms">waving_hand</span><h3 data-t="w4t">Friendly owners</h3><p data-t="w4p">A family workshop run by a couple, with enough English to guide you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight-top" id="gallery-s">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker rv-in" data-t="gk">Inside the workshop</p><h2 class="rv-in" data-t="gh">Shelves full of clay</h2></div>
+      <p class="lead rv-in" data-t="gl">Thousands of pieces made in Thanh Hà: terracotta, glazed bowls, little animals and clay lanterns.</p>
+    </div>
+    <div class="gallery" id="gallery">
+      <figure class="wide rv-in" style="--d:0.00s"><picture><source srcset="img/shelves.webp" type="image/webp"><img src="img/shelves.jpg" alt="Shelves of glazed pottery" loading="lazy"></picture></figure>
+      <figure class="tall rv-in" style="--d:0.05s"><picture><source srcset="img/terracotta.webp" type="image/webp"><img src="img/terracotta.jpg" alt="Terracotta vases and lanterns" loading="lazy"></picture></figure>
+      <figure class="tall rv-in" style="--d:0.10s"><picture><source srcset="img/front.webp" type="image/webp"><img src="img/front.jpg" alt="The workshop entrance" loading="lazy"></picture></figure>
+      <figure class=" rv-in" style="--d:0.15s"><picture><source srcset="img/jars.webp" type="image/webp"><img src="img/jars.jpg" alt="Terracotta jars" loading="lazy"></picture></figure>
+      <figure class=" rv-in" style="--d:0.20s"><picture><source srcset="img/figures.webp" type="image/webp"><img src="img/figures.jpg" alt="Terracotta figures" loading="lazy"></picture></figure>
+      <figure class="wide rv-in" style="--d:0.25s"><picture><source srcset="img/lanterns.webp" type="image/webp"><img src="img/lanterns.jpg" alt="Terracotta lanterns" loading="lazy"></picture></figure>
+      <figure class=" rv-in" style="--d:0.30s"><picture><source srcset="img/blue.webp" type="image/webp"><img src="img/blue.jpg" alt="Blue and white pottery" loading="lazy"></picture></figure>
+      <figure class=" rv-in" style="--d:0.35s"><picture><source srcset="img/shelves2.webp" type="image/webp"><img src="img/shelves2.jpg" alt="Pottery shelves" loading="lazy"></picture></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight-top" id="reviews">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker rv-in" data-t="rk">Reviews</p><h2 class="rv-in" data-t="rh">Loved by travellers</h2></div>
+  </div>
+  <div class="rv-rows rv-in"><div class="rv-row" id="rv1"></div><div class="rv-row rev" id="rv2"></div></div>
+  <div class="wrap rv-all"><a class="btn btn-line" href="https://www.google.com/maps/place/?q=place_id:ChIJBXhu8X8PQjER3VwoZLIpnTo" target="_blank" rel="noopener"><svg class="brand-ic" style="width:20px;height:20px"><use href="#b-google"/></svg><span data-t="rall">All 1,100+ reviews on Google</span></a></div>
+</section>
+
+<section class="sec book" id="book">
+  <div class="wrap book-grid">
+    <div>
+      <p class="kicker rv-in" data-t="bk">Booking</p>
+      <h2 class="rv-in" data-t="bh">Book your session</h2>
+      <p class="lead rv-in" data-t="bl">Pick an experience, a day and a time. Your request opens in WhatsApp with all the details, and we'll confirm.</p>
+      <ol class="bsteps rv-in">
+        <li><b>1</b><span data-t="bs1">Choose an experience and a time</span></li>
+        <li><b>2</b><span data-t="bs2">Send the request on WhatsApp</span></li>
+        <li><b>3</b><span data-t="bs3">Come to Thanh Hà and get your hands in the clay</span></li>
+      </ol>
+      <p class="walk rv-in"><span class="ms">waving_hand</span><span data-t="walk">Walk-ins are welcome. Booking keeps wheels ready for you and your group.</span></p>
+    </div>
+    <form class="form rv-in" id="form" novalidate>
+      <label class="full"><span data-t="fn">Your name</span><input id="fName" autocomplete="name"></label>
+      <label class="full"><span data-t="fx">Experience</span><select id="fExp"></select></label>
+      <label><span data-t="fd">Day</span><select id="fDay"></select></label>
+      <label><span data-t="ft">Time</span><select id="fTime"></select></label>
+      <label class="span2m"><span data-t="fp">People</span><select id="fPeople"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>10+</option></select></label>
+      <label class="full"><span data-t="fno">Note (optional)</span><textarea id="fNote"></textarea></label>
+      <button class="btn btn-wa" type="submit"><svg class="brand-ic"><use href="#b-wa"/></svg><span data-t="send">Send on WhatsApp</span></button>
+      <p class="alt"><span data-t="or">or message us on</span><a href="https://zalo.me/0763295655" target="_blank" rel="noopener"><svg class="brand-ic"><use href="#b-zalo"/></svg>Zalo</a></p>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="visit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker rv-in" data-t="vk">Visit</p><h2 class="rv-in" data-t="vh">Find us in Thanh Hà</h2></div>
+    </div>
+    <div class="visit-grid">
+      <div class="info rv-in">
+        <div class="irow"><span class="ms">location_on</span><div><small data-t="va">Address</small><p>Tổ 24, Khối Nam Diêu, Thanh Hà, Hội An</p></div></div>
+        <div class="irow"><span class="ms">directions</span><div><small data-t="vg">Getting here</small><p data-t="vgv">3 km west of the Old Town: about 10 minutes by Grab or bicycle.</p></div></div>
+        <div class="irow"><span class="ms">confirmation_number</span><div><small data-t="vt">Village ticket</small><p data-t="vtv">35,000₫ per person at the Thanh Hà village entrance</p></div></div>
+        <div class="irow"><span class="ms">schedule</span><div><small data-t="vo">Hours</small><p data-t="vov">Open into the evening. Message us to check today's hours.</p></div></div>
+        <div class="btns">
+          <a class="btn btn-main btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=15.8775697,108.2990568&amp;destination_place_id=ChIJBXhu8X8PQjER3VwoZLIpnTo" target="_blank" rel="noopener"><span class="ms">directions</span><span data-t="dir">Directions</span></a>
+          <a class="btn btn-wa btn-sm" href="https://wa.me/84763295655" target="_blank" rel="noopener"><svg class="brand-ic" style="width:20px;height:20px"><use href="#b-wa"/></svg>WhatsApp</a>
+          <a class="btn btn-line btn-sm" href="https://zalo.me/0763295655" target="_blank" rel="noopener"><svg class="brand-ic" style="width:20px;height:20px;color:#0068ff"><use href="#b-zalo"/></svg>Zalo</a>
+        </div>
+      </div>
+      <div class="map rv-in" style="--d:.12s"><iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=15.8775697,108.2990568&amp;z=16&amp;output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight-top">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker rv-in" data-t="qk">Questions</p><h2 class="rv-in" data-t="qh">Before you come</h2></div>
+    <div class="faq">
+      <details class="rv-in"><summary><span data-t="a1q">Do I need to book?</span><span class="ms">expand_more</span></summary><p data-t="a1">Walk-ins are welcome. For a group or a set time, book ahead and we'll have wheels ready.</p></details>
+      <details class="rv-in"><summary><span data-t="a2q">How long does it take?</span><span class="ms">expand_more</span></summary><p data-t="a2">The wheel takes 20–30 minutes. There's no rush with painting: take as long as you like.</p></details>
+      <details class="rv-in"><summary><span data-t="a3q">Can I drink from my cup?</span><span class="ms">expand_more</span></summary><p data-t="a3">Pieces you take home the same day are air-dried souvenirs, not for food or drinks. For a cup you can use, choose glaze painting &amp; kiln firing.</p></details>
+      <details class="rv-in"><summary><span data-t="a4q">Is it good for kids?</span><span class="ms">expand_more</span></summary><p data-t="a4">Yes. Children love the wheel, and families often come together.</p></details>
+      <details class="rv-in"><summary><span data-t="a5q">Is the village ticket included?</span><span class="ms">expand_more</span></summary><p data-t="a5">No. Thanh Hà village charges 35,000₫ per person at the entrance.</p></details>
+      <details class="rv-in"><summary><span data-t="a6q">Do you speak English?</span><span class="ms">expand_more</span></summary><p data-t="a6">Yes, enough to guide you step by step. You can also write to us on WhatsApp.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 100 120"><use href="#jar"/></svg></span><span class="wordmark"><small>Pottery</small><b>Mỹ Linh</b></span></a>
+    <div class="foot-links">
+      <a href="https://wa.me/84763295655" target="_blank" rel="noopener"><svg class="brand-ic"><use href="#b-wa"/></svg>WhatsApp</a>
+      <a href="https://zalo.me/0763295655" target="_blank" rel="noopener"><svg class="brand-ic"><use href="#b-zalo"/></svg>Zalo</a>
+      <a href="https://www.google.com/maps/place/?q=place_id:ChIJBXhu8X8PQjER3VwoZLIpnTo" target="_blank" rel="noopener"><svg class="brand-ic"><use href="#b-google"/></svg>Google Maps</a>
+    </div>
+    <small class="demo"><span data-t="ft1">Pottery Mỹ Linh · Thanh Hà Pottery Village, Hội An</span> · <span data-t="demo">Demo website · made by Roman, webchoban.com</span></small>
+  </div>
+</footer>
+
+<div class="fab"><a class="zl" href="https://zalo.me/0763295655" target="_blank" rel="noopener" aria-label="Zalo"><svg class="brand-ic"><use href="#b-zalo"/></svg></a><a class="wa" href="https://wa.me/84763295655" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="brand-ic"><use href="#b-wa"/></svg></a></div>
+<div class="mbar"><a class="btn btn-main" href="#book"><span class="ms">calendar_month</span><span data-t="book">Book</span></a><a class="ico zl" href="https://zalo.me/0763295655" target="_blank" rel="noopener" aria-label="Zalo"><svg class="brand-ic"><use href="#b-zalo"/></svg></a><a class="ico wa" href="https://wa.me/84763295655" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="brand-ic"><use href="#b-wa"/></svg></a></div>
+
+<script>
+(function () {
+  "use strict";
+  var WA = "84763295655";
+  var OPTS = ["o1", "o2a", "o2b", "o3", "o4"];
+  var REVIEWS = [
+    ["Alicia W", "en", "So worth it!!!! The people are so friendly and lovely, and my friend and I had so much fun! Open late as well so we were able to come at 6pm and paint until 9pm!"],
+    ["Leo Chang", "en", "My Linh is an absolute legend! This place opens till late, it was raining so we spent the evening doing a pottery class and it was so much fun. Highly recommended 😄😄"],
+    ["Liliah", "en", "Really enjoyable experience! The staff are lovely and we could take our time on each step. Really amazing value for money and it was perfect for a rainy day."],
+    ["Miranda Piotrovska", "en", "My family and I had a great time. All three boys - 5, 11 and 14 and also the hubby loved it! He even left his wedding ring there and they found it for us. Great activity when it was raining. Thank you"],
+    ["Louis", "fr", "Super experience! On fait notre poterie puis on la peint et on repart avec, le tout en etant accompagné par le couple de propriétaire trop sympa."],
+    ["Jessica Randell", "en", "Am amazing time using a potters wheel and painting my creation all for 80000vnd. I could have spent all day here as it was so relaxing, in fact I may come back if I have time. Brilliant activity."],
+    ["Amanpreet Kaur", "en", "A truly exceptional experience - very therapeutic and a great way to attain a souvenir. The staff are friendly and kind. With the use of a pottery fly wheel a true highlight. An easy recommendation to spend an afternoon in Hoi An. Thank you My Linh for affording us the opportunity!"],
+    ["Tanya", "en", "i did a class here and the instructors were very helpful! They gave us heaps of time to make our pottery and paint whatever design we liked. definitely recommend the pottery class to anyone!"],
+    ["Ambre Vacavant", "fr", "Super expérience, personnel super sympa! Pour 80.000Dong vous faites votre poterie avec la peinture ! Vous vous trouvez au sein du village de poterie, je recommande vivement de venir faire sa poterie chez Pottery My Linh (:"],
+    ["Dianne Alexis Premacio", "en", "Had a great time here! It was so fun. This is a kind of activity that can be enjoyed by all ages. Everyone was very accommodating, friendly and helpful. Will definitely recommend this to my friends if they happen to visit Hoi An."]
+  ];
+  var EN = {name: "English",
+    o1: "Wheel, paint & take home · 80,000₫", o2a: "Pottery wheel · 20 min · 50,000₫", o2b: "Pottery wheel · 30 min · 80,000₫",
+    o3: "Glaze painting & kiln firing · 350,000–500,000₫", o4: "Glaze a ready-made piece · 350,000₫", today: "Today", tomorrow: "Tomorrow",
+    mq: ["Pottery wheel", "Painting", "Glaze & kiln firing", "Take it home", "Rainy-day favourite", "Thanh Hà village"]};
+  var L = {
+    vi: {name: "Tiếng Việt", n1: "Trải nghiệm", n2: "Cách làm", n3: "Hình ảnh", n4: "Đánh giá", n5: "Địa chỉ", book: "Đặt lịch",
+      x2s1: "Ngồi vào bàn xoay gốm", x2s2: "Nặn đất sét cùng người hướng dẫn", x2s3: "Chọn 20 hoặc 30 phút", r49: "4,9", r1100: "1.100+",
+      kicker: "Làng gốm Thanh Hà · Hội An", h1a: "Tự tay làm", h1b: "đồ gốm", h1c: "và mang về nhà",
+      lead: "Ngồi vào bàn xoay, nặn một chiếc cốc hay cái bát, tô màu theo ý bạn và mang về ngay trong ngày. Xưởng gốm gia đình trong làng gốm Thanh Hà, cách phố cổ Hội An 3 km.",
+      cta1: "Đặt lịch", cta2: "Xem bảng giá", b1: "4,9 · hơn 1.100 đánh giá Google", b2: "Chỉ từ 50.000đ", b3: "Phù hợp trẻ em và gia đình",
+      mq: ["Bàn xoay gốm", "Tô màu", "Tráng men & nung lò", "Mang về làm kỷ niệm", "Ngày mưa vẫn vui", "Làng gốm Thanh Hà"],
+      s1: "điểm trên Google", s2: "đánh giá trên Google", s3: "xoay gốm, tô màu và mang sản phẩm về", s4: "từ phố cổ Hội An",
+      ek: "Trải nghiệm & bảng giá", eh: "Chọn trải nghiệm của bạn", el: "Giá tính theo người hoặc theo sản phẩm. Vé vào làng gốm Thanh Hà 35.000đ trả riêng.",
+      fav: "Khách chọn nhiều nhất", x1: "Xoay gốm, tô màu & mang về", x1s1: "Tự nặn sản phẩm trên bàn xoay", x1s2: "Phơi khô 10 phút", x1s3: "Tô màu, trang trí theo ý thích",
+      x1s4: "Phơi khô thêm 5 phút", x1s5: "Đóng gói để bạn mang về", x1n: "Đồ lưu niệm trang trí: phơi khô, không nung lò.", per: "mỗi người",
+      x2: "Chỉ xoay gốm", x2p: "Chỉ có bạn, đất sét và bàn xoay. Không tô màu, không mang sản phẩm về.", m20: "20 phút", m30: "30 phút",
+      x3: "Tráng men & nung lò", x3s1: "Tự nặn sản phẩm trên bàn xoay", x3s2: "Vẽ bằng men gốm", x3s3: "Chúng tôi tráng men và nung trong lò", x3n: "Nhận sản phẩm sau 10–14 ngày",
+      bysize: "mỗi sản phẩm, tùy kích thước", x4: "Tô men sản phẩm có sẵn", x4s1: "Chọn một sản phẩm có sẵn trong tiệm", x4s2: "Vẽ bằng men gốm", x4s3: "Chúng tôi tráng men và nung cho bạn",
+      piece: "mỗi sản phẩm", bookthis: "Đặt trải nghiệm này", tk: "Vé vào làng gốm Thanh Hà: 35.000đ mỗi người, chưa gồm trong giá.",
+      pr80: "80.000đ", pr50: "50.000đ", pr350500: "350.000–500.000đ", pr350: "350.000đ",
+      ck: "Nên biết", ch: "Mang về hôm nay hay sau hai tuần?", c1h: "Mang về hôm nay", c1p: "Sản phẩm được phơi khô và tô màu bằng tay: món quà lưu niệm nhẹ, nhiều màu để trưng bày. Không dùng để đựng đồ ăn, thức uống.",
+      c1t: "Nhận ngay trong ngày", c2h: "Tráng men & nung lò", c2p: "Men gốm thật, nung trong lò: chiếc cốc hay cái bát bạn dùng được hằng ngày.", c2t: "Nhận sau 10–14 ngày",
+      hk: "Cách làm", hh: "Từ đất sét đến món quà", h1t: "Nặn", h1p: "Ngồi vào bàn xoay. Chúng tôi hướng dẫn đôi tay bạn tới khi đất sét thành chiếc cốc, cái bát hay bình hoa nhỏ.",
+      h2t: "Phơi", h2p: "Sản phẩm phơi khô 10 phút. Trong lúc chờ, bạn cứ nặn thêm đất sét.", h3t: "Tô màu", h3p: "Chọn màu và vẽ họa tiết bạn thích, không cần vội.",
+      h4t: "Mang về", h4p: "Phơi thêm 5 phút, rồi chúng tôi đóng gói cho bạn.",
+      w1t: "Mở cửa tới tối", w1p: "Có khách tới lúc 6 giờ chiều và tô màu tới 9 giờ tối.", w2t: "Ngày mưa vẫn vui", w2p: "Xưởng có mái che, ấm cúng: lựa chọn tuyệt vời khi Hội An đổ mưa.",
+      w3t: "Mọi lứa tuổi", w3p: "Trẻ em mê bàn xoay, bố mẹ cũng vậy. Nhiều gia đình đến cùng nhau.", w4t: "Chủ tiệm thân thiện", w4p: "Xưởng gốm gia đình của hai vợ chồng, nói tiếng Anh đủ để hướng dẫn bạn.",
+      gk: "Bên trong xưởng", gh: "Kệ đầy đồ gốm", gl: "Hàng nghìn sản phẩm làm tại Thanh Hà: gốm đất nung, bát tráng men, thú nhỏ và đèn gốm.",
+      rk: "Đánh giá", rh: "Du khách yêu thích", rall: "Xem hơn 1.100 đánh giá trên Google",
+      bk: "Đặt lịch", bh: "Đặt buổi trải nghiệm", bl: "Chọn trải nghiệm, ngày và giờ. Yêu cầu mở trong WhatsApp với đầy đủ thông tin, chúng tôi sẽ xác nhận.",
+      bs1: "Chọn trải nghiệm và giờ", bs2: "Gửi yêu cầu qua WhatsApp", bs3: "Tới Thanh Hà và bắt tay vào đất sét", walk: "Khách tới trực tiếp vẫn được. Đặt trước để giữ sẵn bàn xoay cho bạn và nhóm.",
+      fn: "Tên của bạn", fx: "Trải nghiệm", fd: "Ngày", ft: "Giờ", fp: "Số người", fno: "Ghi chú (không bắt buộc)", send: "Gửi qua WhatsApp", or: "hoặc nhắn qua", today: "Hôm nay", tomorrow: "Ngày mai",
+      o1: "Xoay gốm, tô màu & mang về · 80.000đ", o2a: "Xoay gốm · 20 phút · 50.000đ", o2b: "Xoay gốm · 30 phút · 80.000đ", o3: "Tráng men & nung lò · 350.000–500.000đ", o4: "Tô men sản phẩm có sẵn · 350.000đ",
+      vk: "Địa chỉ", vh: "Ghé xưởng ở Thanh Hà", va: "Địa chỉ", vg: "Đường đi", vgv: "Cách phố cổ 3 km về phía tây: khoảng 10 phút đi Grab hoặc xe đạp.", vt: "Vé vào làng",
+      vtv: "35.000đ mỗi người tại cổng làng gốm Thanh Hà", vo: "Giờ mở cửa", vov: "Mở cửa tới tối. Nhắn tin để hỏi giờ hôm nay.", dir: "Chỉ đường",
+      qk: "Câu hỏi", qh: "Trước khi đến", a1q: "Có cần đặt trước không?", a1: "Đến trực tiếp vẫn được. Đi nhóm hoặc muốn đúng giờ thì đặt trước, chúng tôi chuẩn bị sẵn bàn xoay.",
+      a2q: "Mất bao lâu?", a2: "Xoay gốm 20–30 phút. Tô màu không cần vội, bao lâu cũng được.", a3q: "Cốc của tôi có dùng để uống được không?",
+      a3: "Sản phẩm mang về trong ngày là đồ lưu niệm phơi khô, không dùng đựng đồ ăn, thức uống. Muốn dùng được, hãy chọn tráng men & nung lò.",
+      a4q: "Trẻ em có làm được không?", a4: "Được. Trẻ em rất thích bàn xoay, nhiều gia đình đến cùng nhau.", a5q: "Giá đã gồm vé vào làng chưa?", a5: "Chưa. Làng gốm Thanh Hà thu 35.000đ mỗi người tại cổng.",
+      a6q: "Có nói tiếng Anh không?", a6: "Có, đủ để hướng dẫn bạn từng bước. Bạn cũng có thể nhắn cho chúng tôi qua WhatsApp.",
+      ft1: "Pottery Mỹ Linh · Làng gốm Thanh Hà, Hội An", demo: "Bản web demo · làm bởi Roman, webchoban.com"},
+    ru: {name: "Русский", n1: "Занятия", n2: "Как это", n3: "Фото", n4: "Отзывы", n5: "Адрес", book: "Записаться",
+      x2s1: "Садитесь за гончарный круг", x2s2: "Лепите из глины вместе с мастером", x2s3: "Выбираете 20 или 30 минут", r49: "4,9", r1100: "1100+",
+      kicker: "Гончарная деревня Тханьха · Хойан", h1a: "Сделайте сами", h1b: "керамику", h1c: "и заберите домой",
+      lead: "Садитесь за гончарный круг, слепите чашку или миску, распишите её своими цветами и заберите в тот же день. Семейная мастерская в гончарной деревне Тханьха, в 3 км от старого города Хойана.",
+      cta1: "Записаться", cta2: "Смотреть цены", b1: "4,9 · более 1100 отзывов в Google", b2: "От 50 000 ₫", b3: "Можно с детьми",
+      mq: ["Гончарный круг", "Роспись", "Глазурь и обжиг", "Забираете с собой", "Лучшее занятие в дождь", "Деревня Тханьха"],
+      s1: "оценка в Google", s2: "отзывов в Google", s3: "круг, роспись и изделие с собой", s4: "от старого города Хойана",
+      ek: "Занятия и цены", eh: "Выберите занятие", el: "Цены за человека или за изделие. Вход в деревню Тханьха, 35 000 ₫, оплачивается отдельно.",
+      fav: "Выбирают чаще всего", x1: "Круг, роспись и изделие с собой", x1s1: "Лепите изделие на гончарном круге", x1s2: "Оно сохнет 10 минут", x1s3: "Расписываете и украшаете",
+      x1s4: "Сохнет ещё 5 минут", x1s5: "Упаковываем, и вы забираете его с собой", x1n: "Сувенир для полки: высушен, но не обожжён в печи.", per: "с человека",
+      x2: "Только гончарный круг", x2p: "Только вы, глина и круг. Без росписи, изделие не забираете.", m20: "20 минут", m30: "30 минут",
+      x3: "Роспись глазурью и обжиг", x3s1: "Лепите изделие на круге", x3s2: "Расписываете керамической глазурью", x3s3: "Мы покрываем глазурью и обжигаем в печи", x3n: "Изделие готово через 10–14 дней",
+      bysize: "за изделие, зависит от размера", x4: "Роспись готового изделия", x4s1: "Выбираете готовое изделие в мастерской", x4s2: "Расписываете керамической глазурью", x4s3: "Мы покрываем глазурью и обжигаем",
+      piece: "за изделие", bookthis: "Записаться", tk: "Вход в деревню Тханьха: 35 000 ₫ с человека, в цены не входит.",
+      pr80: "80 000 ₫", pr50: "50 000 ₫", pr350500: "350 000–500 000 ₫", pr350: "350 000 ₫",
+      ck: "Важно знать", ch: "Забрать сегодня или через две недели?", c1h: "Забрать сегодня", c1p: "Изделие высушено и расписано вручную: лёгкий яркий сувенир для полки. Не для еды и напитков.",
+      c1t: "Готово в тот же день", c2h: "Глазурь и обжиг", c2p: "Настоящая керамическая глазурь и обжиг в печи: чашка или миска, которой можно пользоваться каждый день.", c2t: "Готово через 10–14 дней",
+      hk: "Как это проходит", hh: "От глины до сувенира", h1t: "Лепите", h1p: "Садитесь за круг. Мы направляем ваши руки, пока глина не станет чашкой, миской или маленькой вазой.",
+      h2t: "Сушим", h2p: "Изделие сохнет 10 минут. Пока ждёте, можно лепить из глины ещё.", h3t: "Расписываете", h3p: "Выбираете краски и рисуете что угодно. Спешить некуда.",
+      h4t: "Забираете", h4p: "Ещё 5 минут сушки, и мы упаковываем изделие для вас.",
+      w1t: "Открыто до вечера", w1p: "Гости приходят в 6 вечера и расписывают до 9.", w2t: "Лучшее занятие в дождь", w2p: "Уютная мастерская под крышей: то, что нужно, когда в Хойане льёт.",
+      w3t: "Для любого возраста", w3p: "Детям нравится гончарный круг, родителям тоже. Многие приходят всей семьёй.", w4t: "Приветливые хозяева", w4p: "Семейная мастерская супружеской пары. Английского хватает, чтобы всё объяснить.",
+      gk: "Внутри мастерской", gh: "Полки, полные глины", gl: "Тысячи изделий из Тханьха: терракота, миски под глазурью, фигурки животных и глиняные фонарики.",
+      rk: "Отзывы", rh: "Путешественники в восторге", rall: "Все 1100+ отзывов в Google",
+      bk: "Запись", bh: "Запишитесь на занятие", bl: "Выберите занятие, день и время. Заявка откроется в WhatsApp со всеми деталями, и мы подтвердим.",
+      bs1: "Выберите занятие и время", bs2: "Отправьте заявку в WhatsApp", bs3: "Приезжайте в Тханьха и беритесь за глину", walk: "Можно прийти и без записи. Запись нужна, чтобы для вас и вашей компании держали круги.",
+      fn: "Ваше имя", fx: "Занятие", fd: "День", ft: "Время", fp: "Человек", fno: "Примечание (необязательно)", send: "Отправить в WhatsApp", or: "или напишите в", today: "Сегодня", tomorrow: "Завтра",
+      o1: "Круг, роспись и изделие с собой · 80 000 ₫", o2a: "Гончарный круг · 20 мин · 50 000 ₫", o2b: "Гончарный круг · 30 мин · 80 000 ₫", o3: "Роспись глазурью и обжиг · 350 000–500 000 ₫", o4: "Роспись готового изделия · 350 000 ₫",
+      vk: "Адрес", vh: "Ждём вас в Тханьха", va: "Адрес", vg: "Как добраться", vgv: "В 3 км к западу от старого города: около 10 минут на Grab или велосипеде.", vt: "Вход в деревню",
+      vtv: "35 000 ₫ с человека на входе в деревню Тханьха", vo: "Часы работы", vov: "Открыто до вечера. Напишите нам, чтобы уточнить часы на сегодня.", dir: "Маршрут",
+      qk: "Вопросы", qh: "Перед визитом", a1q: "Нужно ли записываться?", a1: "Можно прийти без записи. Если вас много или нужно точное время, запишитесь заранее, и круги будут готовы.",
+      a2q: "Сколько это длится?", a2: "Круг занимает 20–30 минут. С росписью не торопим: сколько угодно.", a3q: "Можно пить из моей чашки?",
+      a3: "Изделия, которые забираете в тот же день, только высушены: это сувенир, не для еды и напитков. Для посуды выбирайте роспись глазурью и обжиг.",
+      a4q: "Подходит ли детям?", a4: "Да. Детям очень нравится круг, многие приходят всей семьёй.", a5q: "Вход в деревню входит в цену?", a5: "Нет. Деревня Тханьха берёт 35 000 ₫ с человека на входе.",
+      a6q: "Вы говорите по-английски?", a6: "Да, достаточно, чтобы объяснить всё по шагам. Можно и написать нам в WhatsApp.",
+      ft1: "Pottery Mỹ Linh · Гончарная деревня Тханьха, Хойан", demo: "Демо-версия сайта · сделал Роман, webchoban.com"},
+    ko: {name: "한국어", n1: "체험", n2: "진행 방법", n3: "사진", n4: "후기", n5: "오시는 길", book: "예약",
+      x2s1: "물레 앞에 앉아요", x2s2: "강사와 함께 흙을 빚어요", x2s3: "20분 또는 30분 중 선택",
+      kicker: "탄하 도자기 마을 · 호이안", h1a: "직접 만드는", h1b: "도자기", h1c: "당일 바로 가져가세요",
+      lead: "물레 앞에 앉아 컵이나 그릇을 빚고, 원하는 색으로 칠해서 당일 바로 가져가세요. 호이안 구시가지에서 3km, 탄하 도자기 마을의 가족 공방입니다.",
+      cta1: "예약하기", cta2: "가격 보기", b1: "4.9 · 구글 후기 1,100개 이상", b2: "50,000₫부터", b3: "아이 · 가족 환영",
+      mq: ["물레 체험", "페인팅", "유약 · 가마 소성", "당일 가져가기", "비 오는 날 추천", "탄하 도자기 마을"],
+      s1: "구글 평점", s2: "구글 후기", s3: "물레 + 페인팅 + 작품 가져가기", s4: "호이안 구시가지에서",
+      ek: "체험 · 가격", eh: "체험을 골라보세요", el: "1인 또는 작품당 가격입니다. 탄하 마을 입장권 35,000₫은 별도입니다.",
+      fav: "가장 인기", x1: "물레 · 페인팅 · 당일 가져가기", x1s1: "물레로 직접 작품을 빚어요", x1s2: "10분 동안 말려요", x1s3: "원하는 대로 색칠하고 꾸며요",
+      x1s4: "5분 더 말려요", x1s5: "포장해 드려요, 그대로 가져가세요", x1n: "장식용 기념품: 건조만 하고 가마에 굽지 않아요.", per: "1인",
+      x2: "물레 체험만", x2p: "흙과 물레만 즐기는 시간. 페인팅과 가져가기는 없어요.", m20: "20분", m30: "30분",
+      x3: "유약 페인팅 · 가마 소성", x3s1: "물레로 작품을 빚어요", x3s2: "도자기 유약으로 칠해요", x3s3: "유약을 입혀 가마에 구워 드려요", x3n: "10–14일 후 수령",
+      bysize: "작품당, 크기에 따라", x4: "완성품에 유약 페인팅", x4s1: "공방의 완성품 중 하나를 골라요", x4s2: "도자기 유약으로 칠해요", x4s3: "유약을 입혀 구워 드려요",
+      piece: "작품당", bookthis: "이 체험 예약", tk: "탄하 마을 입장권: 1인 35,000₫, 가격에 포함되지 않아요.",
+      pr80: "80,000₫", pr50: "50,000₫", pr350500: "350,000–500,000₫", pr350: "350,000₫",
+      ck: "알아두세요", ch: "오늘 가져갈까, 2주 뒤에 받을까?", c1h: "오늘 가져가기", c1p: "건조 후 손으로 칠한 가벼운 장식용 기념품이에요. 음식이나 음료용은 아니에요.",
+      c1t: "당일 완성", c2h: "유약 · 가마 소성", c2p: "진짜 도자기 유약을 입혀 가마에 구워요. 매일 쓸 수 있는 컵이나 그릇이 됩니다.", c2t: "10–14일 후 완성",
+      hk: "진행 방법", hh: "흙에서 기념품까지", h1t: "빚기", h1p: "물레 앞에 앉으면 흙이 컵, 그릇, 작은 꽃병이 될 때까지 손을 잡고 도와드려요.",
+      h2t: "말리기", h2p: "10분 동안 말려요. 기다리는 동안 흙을 더 만져도 돼요.", h3t: "칠하기", h3p: "색을 고르고 원하는 무늬를 그려요. 서두르지 않아도 돼요.",
+      h4t: "가져가기", h4p: "5분 더 말린 뒤 포장해 드려요.",
+      w1t: "저녁까지 영업", w1p: "저녁 6시에 와서 9시까지 칠하는 손님도 있어요.", w2t: "비 오는 날 딱", w2p: "지붕이 있는 아늑한 공방, 호이안에 비가 올 때 최고의 선택이에요.",
+      w3t: "모든 연령", w3p: "아이들도 물레를 좋아하고 부모님도 좋아해요. 가족 단위 손님이 많아요.", w4t: "친절한 사장님", w4p: "부부가 운영하는 가족 공방이에요. 영어로도 차근차근 알려드려요.",
+      gk: "공방 안", gh: "도자기로 가득한 선반", gl: "탄하에서 만든 수천 점의 작품: 테라코타, 유약 그릇, 작은 동물, 도자기 등불.",
+      rk: "후기", rh: "여행자들의 후기", rall: "구글 후기 1,100개 이상 보기",
+      bk: "예약", bh: "체험 예약하기", bl: "체험, 날짜, 시간을 고르세요. 모든 정보가 담긴 WhatsApp 메시지가 열리고, 저희가 확인 연락을 드려요.",
+      bs1: "체험과 시간을 골라요", bs2: "WhatsApp으로 요청을 보내요", bs3: "탄하 마을에 와서 흙을 만져요", walk: "예약 없이 방문해도 돼요. 예약하면 일행을 위해 물레를 미리 준비해 둬요.",
+      fn: "이름", fx: "체험", fd: "날짜", ft: "시간", fp: "인원", fno: "메모 (선택)", send: "WhatsApp으로 보내기", or: "또는 메시지:", today: "오늘", tomorrow: "내일",
+      o1: "물레 · 페인팅 · 가져가기 · 80,000₫", o2a: "물레 · 20분 · 50,000₫", o2b: "물레 · 30분 · 80,000₫", o3: "유약 페인팅 · 가마 소성 · 350,000–500,000₫", o4: "완성품 유약 페인팅 · 350,000₫",
+      vk: "오시는 길", vh: "탄하 마을에서 만나요", va: "주소", vg: "가는 방법", vgv: "구시가지에서 서쪽으로 3km, Grab이나 자전거로 약 10분.", vt: "마을 입장권",
+      vtv: "탄하 도자기 마을 입구에서 1인 35,000₫", vo: "영업시간", vov: "저녁까지 영업해요. 오늘 영업시간은 메시지로 물어봐 주세요.", dir: "길찾기",
+      qk: "자주 묻는 질문", qh: "방문 전에", a1q: "예약이 필요한가요?", a1: "예약 없이 와도 돼요. 단체이거나 원하는 시간이 있으면 미리 예약해 주세요. 물레를 준비해 둘게요.",
+      a2q: "얼마나 걸리나요?", a2: "물레는 20–30분이에요. 페인팅은 원하는 만큼 천천히 하셔도 돼요.", a3q: "만든 컵으로 음료를 마셔도 되나요?",
+      a3: "당일 가져가는 작품은 건조만 한 기념품이라 음식이나 음료용이 아니에요. 사용할 컵을 원하시면 유약 페인팅 · 가마 소성을 선택하세요.",
+      a4q: "아이들도 할 수 있나요?", a4: "네. 아이들이 물레를 정말 좋아하고, 가족끼리 많이 와요.", a5q: "마을 입장권이 포함되나요?", a5: "아니요. 탄하 마을 입구에서 1인 35,000₫을 받아요.",
+      a6q: "영어가 통하나요?", a6: "네, 단계별로 안내할 만큼 통해요. WhatsApp으로 메시지를 보내셔도 돼요.",
+      ft1: "Pottery Mỹ Linh · 탄하 도자기 마을, 호이안", demo: "데모 웹사이트 · 제작 Roman, webchoban.com"},
+    zh: {name: "中文", n1: "体验项目", n2: "流程", n3: "图片", n4: "评价", n5: "交通", book: "预约",
+      x2s1: "坐上拉坯转盘", x2s2: "在老师指导下塑形", x2s3: "可选 20 或 30 分钟",
+      kicker: "清河陶瓷村 · 会安", h1a: "亲手做", h1b: "陶器", h1c: "当天带回家",
+      lead: "坐上拉坯转盘，做一个杯子或碗，涂上你喜欢的颜色，当天就能带走。家庭陶艺工坊，位于清河陶瓷村，距会安古镇 3 公里。",
+      cta1: "立即预约", cta2: "查看价格", b1: "4.9 · 谷歌评价 1100+ 条", b2: "50,000₫ 起", b3: "适合亲子与家庭",
+      mq: ["拉坯", "彩绘", "上釉与窑烧", "当天带走", "雨天首选", "清河陶瓷村"],
+      s1: "谷歌评分", s2: "谷歌评价", s3: "拉坯 + 彩绘 + 作品带走", s4: "距会安古镇",
+      ek: "体验与价格", eh: "选择你的体验", el: "按人或按件计价。清河陶瓷村门票 35,000₫ 需另付。",
+      fav: "最受欢迎", x1: "拉坯、彩绘、当天带走", x1s1: "在拉坯转盘上亲手塑形", x1s2: "晾干 10 分钟", x1s3: "自由彩绘装饰",
+      x1s4: "再晾干 5 分钟", x1s5: "打包好，直接带走", x1n: "装饰用纪念品：自然晾干，未经窑烧。", per: "每人",
+      x2: "只体验拉坯", x2p: "只有你、陶土和转盘。不彩绘，不带走。", m20: "20 分钟", m30: "30 分钟",
+      x3: "釉彩与窑烧", x3s1: "在转盘上塑形", x3s2: "用陶瓷釉料彩绘", x3s3: "我们上釉并入窑烧制", x3n: "10–14 天后取件",
+      bysize: "每件，视大小而定", x4: "为成品上釉彩绘", x4s1: "从店里挑一件成品", x4s2: "用陶瓷釉料彩绘", x4s3: "我们为你上釉并烧制",
+      piece: "每件", bookthis: "预约此项", tk: "清河陶瓷村门票：每人 35,000₫，不含在价格内。",
+      pr80: "80,000₫", pr50: "50,000₫", pr350500: "350,000–500,000₫", pr350: "350,000₫",
+      ck: "须知", ch: "今天带走，还是两周后取？", c1h: "今天带走", c1p: "自然晾干、手绘上色，轻巧多彩的装饰纪念品。不可盛装食物或饮料。",
+      c1t: "当天完成", c2h: "上釉与窑烧", c2p: "真正的陶瓷釉料，入窑烧制：可以每天使用的杯子或碗。", c2t: "10–14 天完成",
+      hk: "流程", hh: "从陶土到纪念品", h1t: "塑形", h1p: "坐上转盘，我们手把手带你，把陶土做成杯子、碗或小花瓶。",
+      h2t: "晾干", h2p: "作品晾干 10 分钟，等待时可以继续玩陶土。", h3t: "彩绘", h3p: "挑选颜色，画你喜欢的图案，慢慢来。",
+      h4t: "带走", h4p: "再晾 5 分钟，我们帮你打包。",
+      w1t: "营业到晚上", w1p: "有客人晚上 6 点来，一直画到 9 点。", w2t: "雨天好去处", w2p: "有屋顶的温馨工坊，会安下雨时的最佳选择。",
+      w3t: "老少皆宜", w3p: "孩子爱玩转盘，大人也一样。很多家庭一起来。", w4t: "店主亲切", w4p: "夫妻经营的家庭工坊，会说英语，能一步步指导你。",
+      gk: "工坊内部", gh: "满架的陶器", gl: "上千件清河出品：红陶、釉面碗、小动物和陶灯。",
+      rk: "评价", rh: "旅行者的好评", rall: "查看谷歌上的 1100+ 条评价",
+      bk: "预约", bh: "预约体验", bl: "选择体验、日期和时间。将打开包含完整信息的 WhatsApp 消息，我们会与你确认。",
+      bs1: "选择体验和时间", bs2: "通过 WhatsApp 发送预约", bs3: "来到清河村，亲手玩陶土", walk: "无需预约也可直接到店。提前预约可为你和同伴预留转盘。",
+      fn: "你的名字", fx: "体验项目", fd: "日期", ft: "时间", fp: "人数", fno: "备注（选填）", send: "通过 WhatsApp 发送", or: "或通过以下方式联系", today: "今天", tomorrow: "明天",
+      o1: "拉坯、彩绘、当天带走 · 80,000₫", o2a: "拉坯 · 20 分钟 · 50,000₫", o2b: "拉坯 · 30 分钟 · 80,000₫", o3: "釉彩与窑烧 · 350,000–500,000₫", o4: "成品上釉彩绘 · 350,000₫",
+      vk: "交通", vh: "清河村见", va: "地址", vg: "怎么去", vgv: "位于古镇以西 3 公里，打 Grab 或骑自行车约 10 分钟。", vt: "村庄门票",
+      vtv: "清河陶瓷村入口每人 35,000₫", vo: "营业时间", vov: "营业到晚上。当天营业时间请发消息询问。", dir: "导航",
+      qk: "常见问题", qh: "来之前", a1q: "需要预约吗？", a1: "可以直接到店。人多或想定好时间，请提前预约，我们会准备好转盘。",
+      a2q: "需要多长时间？", a2: "拉坯 20–30 分钟。彩绘不限时，慢慢画。", a3q: "做的杯子能喝水吗？",
+      a3: "当天带走的作品只经晾干，是纪念品，不可盛装食物或饮料。想要能用的杯子，请选择釉彩与窑烧。",
+      a4q: "适合孩子吗？", a4: "适合。孩子们很喜欢转盘，很多家庭一起来。", a5q: "价格含村庄门票吗？", a5: "不含。清河陶瓷村入口每人收 35,000₫。",
+      a6q: "会说英语吗？", a6: "会，足够一步步指导你。也可以通过 WhatsApp 给我们发消息。",
+      ft1: "Pottery Mỹ Linh · 清河陶瓷村，会安", demo: "演示网站 · 由 Roman 制作，webchoban.com"}
+  };
+  var ORDER = ["en", "vi", "ko", "zh", "ru"];
+  var $ = function (s) { return document.querySelector(s); };
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  document.querySelectorAll("[data-t]").forEach(function (el) { var k = el.getAttribute("data-t"); if (!(k in EN)) EN[k] = el.textContent; });
+  L.en = EN;
+  var cur = "en";
+  function t(k) { return (L[cur] && L[cur][k] !== undefined) ? L[cur][k] : EN[k]; }
+
+  function setLang(l) {
+    cur = L[l] ? l : "en"; document.documentElement.lang = cur;
+    document.querySelectorAll("[data-t]").forEach(function (el) { var v = t(el.getAttribute("data-t")); if (typeof v === "string") el.textContent = v; });
+    $("#langCur").textContent = cur.toUpperCase();
+    document.querySelectorAll("#langList button").forEach(function (b) { b.setAttribute("aria-current", String(b.dataset.l === cur)); });
+    fillMq(); fillForm(); store("pml-lang", cur);
+  }
+  var list = $("#langList"), lb = $("#langBtn");
+  ORDER.forEach(function (l) { var li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.dataset.l = l; b.textContent = L[l].name;
+    b.addEventListener("click", function () { setLang(l); list.hidden = true; lb.setAttribute("aria-expanded", "false"); }); li.appendChild(b); list.appendChild(li); });
+  lb.addEventListener("click", function (e) { e.stopPropagation(); list.hidden = !list.hidden; lb.setAttribute("aria-expanded", String(!list.hidden)); });
+  document.addEventListener("click", function () { list.hidden = true; lb.setAttribute("aria-expanded", "false"); });
+
+  // бегущая строка
+  function fillMq() { var h = "", items = t("mq"); for (var k = 0; k < 4; k++) items.forEach(function (x) { h += "<span>" + x + "<i></i></span>"; }); $("#mq").innerHTML = h; }
+
+  // отзывы двумя лентами
+  function rvCard(r) { return '<article class="rv"><span class="stars"><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span></span><p lang="' + r[1] + '"></p><footer><i>' + r[0].charAt(0) + "</i><span>" + r[0] + " · Google</span></footer></article>"; }
+  function fillRv(id, arr) { var el = document.getElementById(id); el.innerHTML = arr.concat(arr).map(rvCard).join("");
+    el.querySelectorAll("p").forEach(function (p, i) { p.textContent = arr[i % arr.length][2]; }); }
+  fillRv("rv1", REVIEWS.slice(0, 5)); fillRv("rv2", REVIEWS.slice(5));
+
+  // форма записи → WhatsApp
+  var fExp = $("#fExp"), fDay = $("#fDay"), fTime = $("#fTime");
+  function fillForm() {
+    var ev = fExp.value, dv = fDay.value;
+    fExp.innerHTML = OPTS.map(function (k) { return '<option value="' + k + '">' + t(k) + "</option>"; }).join("");
+    var days = [], d = new Date();
+    for (var i = 0; i < 14; i++) { var x = new Date(d); x.setDate(d.getDate() + i);
+      var lab = i === 0 ? t("today") : i === 1 ? t("tomorrow") : x.toLocaleDateString(cur === "zh" ? "zh-CN" : cur, {weekday: "short", day: "numeric", month: "numeric"});
+      days.push('<option value="' + x.toISOString().slice(0, 10) + '">' + lab + "</option>"); }
+    fDay.innerHTML = days.join("");
+    if (ev) fExp.value = ev; if (dv) fDay.value = dv;
+  }
+  var times = []; for (var h = 8; h <= 19; h++) { times.push(h + ":00"); times.push(h + ":30"); }
+  fTime.innerHTML = times.map(function (x) { return "<option>" + x + "</option>"; }).join(""); fTime.value = "15:00";
+  document.querySelectorAll("[data-pick]").forEach(function (a) { a.addEventListener("click", function () { fExp.value = a.dataset.pick; }); });
+  function openWA(txt) { var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt); if (!window.open(url, "_blank", "noopener")) location.href = url; }
+  $("#form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = $("#fName"); if (!n.value.trim()) { n.classList.add("bad"); n.focus(); return; } n.classList.remove("bad");
+    var note = $("#fNote").value.trim(), day = fDay.value.split("-").reverse().join("/");
+    var txt = "Xin chào Pottery Mỹ Linh! Tôi muốn đặt lịch:\n- Tên: " + n.value.trim() + "\n- Trải nghiệm: " + L.vi[fExp.value] + "\n- Ngày: " + day + ", giờ " + fTime.value +
+      "\n- Số người: " + $("#fPeople").value + (note ? "\n- Ghi chú: " + note : "") +
+      "\n\nHi! I'd like to book: " + EN[fExp.value] + ", " + day + " at " + fTime.value + ", " + $("#fPeople").value + " people.";
+    openWA(txt);
+  });
+
+  // появление, прогресс, шапка
+  var io = new IntersectionObserver(function (ents) { ents.forEach(function (en) { if (!en.isIntersecting) return; en.target.classList.add("in"); io.unobserve(en.target); }); }, {threshold: .12, rootMargin: "0px 0px -6% 0px"});
+  document.querySelectorAll(".rv-in").forEach(function (el) { io.observe(el); });
+  var nav = $("#nav"), prog = $("#progress"), ticking = false;
+  var pending = [].slice.call(document.querySelectorAll(".rv-in"));
+  function onScroll() { var y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle("solid", y > 30); prog.style.transform = "scaleX(" + (H > 0 ? y / H : 0) + ")";
+    // при быстрой прокрутке наблюдатель может пропустить блок: всё, что уже выше нижнего края экрана, показываем
+    pending = pending.filter(function (el) { if (el.classList.contains("in")) return false; if (el.getBoundingClientRect().top < innerHeight * 0.96) { el.classList.add("in"); return false; } return true; });
+    ticking = false; }
+  addEventListener("scroll", function () { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, {passive: true}); onScroll();
+  // галерея тянется мышью (на телефоне — лента)
+  var g = $("#gallery"), down = false, sx = 0, sl = 0;
+  g.addEventListener("mousedown", function (e) { if (g.scrollWidth <= g.clientWidth) return; down = true; sx = e.pageX; sl = g.scrollLeft; g.classList.add("drag"); });
+  addEventListener("mouseup", function () { down = false; g.classList.remove("drag"); });
+  g.addEventListener("mousemove", function (e) { if (!down) return; e.preventDefault(); g.scrollLeft = sl - (e.pageX - sx) * 1.3; });
+
+  var saved = store("pml-lang"), q = (location.search.match(/lang=(\w\w)/) || [])[1], navL = (navigator.language || "en").slice(0, 2);
+  setLang(q || saved || (L[navL] ? navL : "en"));
+})();
+
+</script>
+</body>
+</html>
