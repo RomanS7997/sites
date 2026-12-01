@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <!-- иконки: Material Symbols (Google, Apache 2.0), только нужные знаки -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=arrow_forward,auto_awesome,build,calendar_month,check_circle,diamond,directions,edit,expand_more,favorite,link,local_fire_department,location_on,mail,payments,percent,scale,schedule,star,storefront,waving_hand,workspace_premium&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=arrow_forward,auto_awesome,build,calendar_month,check_circle,content_copy,diamond,directions,download,edit,expand_more,favorite,link,local_fire_department,location_on,mail,payments,percent,scale,schedule,star,storefront,waving_hand,workspace_premium&display=block" rel="stylesheet">
 <style>
 /* Phúc Thịnh Silver, 01.12: отдельная страница (не шаблон site-kit) по прайсу мастерской.
    Цвета их вывески и фартуков: красный, золото знака, чёрный; серебро для заголовков. Знак — круглый иероглиф долголетия с визитки.
@@ -281,8 +281,18 @@ html:lang(ko) .mq span,html:lang(zh) .mq span{font-style:normal;font-size:1.3rem
 .dep-p{margin:8px 0 12px;color:var(--muted);font-size:.92rem;line-height:1.55}
 .deposit dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
 .deposit dt{color:var(--muted)}.deposit dd{margin:0;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
-.dep-qr{width:148px;height:148px;border-radius:12px;background:#fff}
-@media (max-width:420px){.deposit{grid-template-columns:1fr;justify-items:start}.dep-qr{width:180px;height:180px}}
+.deposit{grid-template-columns:1fr 176px}
+.dep-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 12px 12px;border-radius:16px;background:#fff;box-shadow:0 20px 44px -22px rgba(0,0,0,.9)}
+.dep-logo{height:28px;width:auto}
+.dep-qr{width:152px;height:152px;display:block}
+.dep-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dep-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;cursor:pointer;background:rgba(232,184,74,.12);box-shadow:inset 0 0 0 1px rgba(232,184,74,.4);color:var(--gold-2);font:600 .86rem/1 'Inter',sans-serif;text-decoration:none;transition:background .2s}
+.dep-btn:hover{background:rgba(232,184,74,.2)}
+.dep-btn .ms{font-size:19px}
+.dep-btn.ok{background:rgba(70,190,120,.16);box-shadow:inset 0 0 0 1px rgba(70,190,120,.5);color:#9be3b6}
+.dep-tip{margin:10px 0 0;color:var(--muted);font-size:.82rem;line-height:1.5}
+.dep-no{font:700 .8rem/1 'Inter',sans-serif;letter-spacing:.05em;color:#0e6b63;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.deposit{grid-template-columns:1fr}.dep-card{order:-1;justify-self:center;width:min(240px,100%)}.dep-btn{flex:1 1 100%;justify-content:center}.dep-qr{width:200px;height:200px}.dep-logo{height:32px}}
 .form{padding:var(--pad);border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line-2),0 40px 80px -40px rgba(0,0,0,.8);display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .form label{display:flex;flex-direction:column;gap:8px;font-size:.84rem;font-weight:600;color:var(--muted)}
 .form label.full{grid-column:1/-1}
@@ -559,8 +569,10 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
           <p class="dep-h"><span class="ms">payments</span><span data-t="dh">Deposit: 10 USD per guest</span></p>
           <p class="dep-p" data-t="dp">Scan the QR in your banking app to hold your bench. The deposit is taken off your workshop fee.</p>
           <dl><dt data-t="dbank">Bank</dt><dd>BIDV</dd><dt data-t="dacc">Account</dt><dd>56610000049557</dd><dt data-t="dname">Name</dt><dd>Hồ Thị Mỹ Hiền</dd></dl>
+          <div class="dep-btns"><a class="dep-btn" href="img/qr-bidv.png" download="BIDV-Phuc-Thinh-Silver-QR.png"><span class="ms">download</span><span data-t="dsave">Save QR</span></a><button class="dep-btn" type="button" id="copyAcc"><span class="ms">content_copy</span><span data-t="dcopy">Copy account number</span></button></div>
+          <p class="dep-tip" data-t="dtip">On your phone? Save the QR, then open it in your banking app with "scan from gallery".</p>
         </div>
-        <img class="dep-qr" src="img/qr-bidv.png" width="430" height="430" alt="BIDV bank transfer QR" loading="lazy">
+        <div class="dep-card"><img class="dep-logo" src="img/bidv-logo.png" width="284" height="96" alt="BIDV"><img class="dep-qr" src="img/qr-bidv.png" width="430" height="430" alt="BIDV bank transfer QR" loading="lazy"><span class="dep-no">56610000049557</span></div>
       </div>
     </div>
     <form class="form rv-in" id="form" novalidate>
@@ -836,13 +848,13 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
   Object.keys(ADD).forEach(function (k) { Object.assign(L[k], ADD[k]); });
   // 01.12 вечер: слова хозяйки «Đến với Phúc Thịnh silver» — vi дословно, остальные языки переводом
   var ADD2 = {
-    vi: {dh: "Đặt cọc: 10 USD mỗi khách", dp: "Quét mã QR bằng app ngân hàng để giữ chỗ. Tiền cọc được trừ vào tiền workshop.", dbank: "Ngân hàng", dacc: "Số tài khoản", dname: "Chủ tài khoản", hp4: "Đánh bóng sản phẩm cũ của bạn miễn phí", hp5: "Mua thêm 1 sản phẩm tại xưởng được giảm 10%", ex2: "Mua thêm 1 sản phẩm tại xưởng được giảm 10%", w4p: "Đánh bóng miễn phí đồ bạc cũ của bạn, sửa khi cần.", a6: "Có: đánh bóng đồ bạc cũ miễn phí; muốn sửa thì bạn mang tới và hỏi chúng tôi.", hlead: "Đến với Phúc Thịnh Silver, bạn được:", cm1t: "Trải nghiệm nấu, đúc bạc nguyên chất", cm1p: "Lửa, nồi nấu và bạc hạt ngay trên bàn làm việc của bạn.",
+    vi: {dsave: "Lưu mã QR", dcopy: "Sao chép số tài khoản", dcopied: "Đã sao chép số tài khoản", dtip: "Đang xem trên điện thoại? Lưu mã QR rồi mở app ngân hàng, chọn quét ảnh QR từ thư viện.", dh: "Đặt cọc: 10 USD mỗi khách", dp: "Quét mã QR bằng app ngân hàng để giữ chỗ. Tiền cọc được trừ vào tiền workshop.", dbank: "Ngân hàng", dacc: "Số tài khoản", dname: "Chủ tài khoản", hp4: "Đánh bóng sản phẩm cũ của bạn miễn phí", hp5: "Mua thêm 1 sản phẩm tại xưởng được giảm 10%", ex2: "Mua thêm 1 sản phẩm tại xưởng được giảm 10%", w4p: "Đánh bóng miễn phí đồ bạc cũ của bạn, sửa khi cần.", a6: "Có: đánh bóng đồ bạc cũ miễn phí; muốn sửa thì bạn mang tới và hỏi chúng tôi.", hlead: "Đến với Phúc Thịnh Silver, bạn được:", cm1t: "Trải nghiệm nấu, đúc bạc nguyên chất", cm1p: "Lửa, nồi nấu và bạc hạt ngay trên bàn làm việc của bạn.",
       cm2t: "Khắc tên và hình ảnh mình yêu thích", cm2p: "Chữ cái, ngày kỷ niệm, hình nhỏ: tự tay đóng lên bạc.", cm3t: "Thoả sức đam mê sáng tạo với sản phẩm tự làm", cm3p: "Mẫu của riêng bạn, tự tay làm từ đầu đến cuối."},
-    ru: {dh: "Задаток: 10 USD с человека", dp: "Отсканируйте QR в приложении банка, чтобы закрепить место. Задаток вычитается из стоимости занятия.", dbank: "Банк", dacc: "Счёт", dname: "Получатель", hp4: "Бесплатно отполируем ваши старые украшения", hp5: "Скидка 10% на ещё одно изделие из мастерской", ex2: "Скидка 10% на ещё одно изделие из мастерской", w4p: "Бесплатно отполируют серебро, которое вы носите, и починят, если нужно.", a6: "Да: полировка старого серебра бесплатно, а с ремонтом приносите и спросите нас.", hlead: "В Phúc Thịnh Silver вы:", cm1t: "Плавите и отливаете чистое серебро", cm1p: "Огонь, тигель и серебряные гранулы прямо на вашем столе.",
+    ru: {dsave: "Сохранить QR", dcopy: "Скопировать номер счёта", dcopied: "Номер счёта скопирован", dtip: "Смотрите с телефона? Сохраните QR и откройте его в приложении банка через «сканировать из галереи».", dh: "Задаток: 10 USD с человека", dp: "Отсканируйте QR в приложении банка, чтобы закрепить место. Задаток вычитается из стоимости занятия.", dbank: "Банк", dacc: "Счёт", dname: "Получатель", hp4: "Бесплатно отполируем ваши старые украшения", hp5: "Скидка 10% на ещё одно изделие из мастерской", ex2: "Скидка 10% на ещё одно изделие из мастерской", w4p: "Бесплатно отполируют серебро, которое вы носите, и починят, если нужно.", a6: "Да: полировка старого серебра бесплатно, а с ремонтом приносите и спросите нас.", hlead: "В Phúc Thịnh Silver вы:", cm1t: "Плавите и отливаете чистое серебро", cm1p: "Огонь, тигель и серебряные гранулы прямо на вашем столе.",
       cm2t: "Гравируете имя и любимый рисунок", cm2p: "Инициалы, дату, маленький символ: выбиваете на серебре своей рукой.", cm3t: "Творите сколько хочется и делаете вещь сами", cm3p: "Свой дизайн, от начала до конца вашими руками."},
-    ko: {dh: "예약금: 1인 10 USD", dp: "은행 앱으로 QR을 스캔하면 자리가 확보돼요. 예약금은 클래스 비용에서 차감돼요.", dbank: "은행", dacc: "계좌번호", dname: "예금주", hp4: "가지고 계신 은 액세서리 무료 광택", hp5: "공방에서 하나 더 구매하면 10% 할인", ex2: "공방에서 하나 더 구매하면 10% 할인", w4p: "가지고 계신 은 액세서리 무료 광택, 수리도 해드려요.", a6: "네: 오래된 은 액세서리 광택은 무료이고, 수리는 가져와서 문의하세요.", hlead: "Phúc Thịnh Silver에서는:", cm1t: "순은을 직접 녹이고 주조해요", cm1p: "불꽃과 도가니, 은 알갱이가 바로 내 작업대 위에.",
+    ko: {dsave: "QR 저장", dcopy: "계좌번호 복사", dcopied: "계좌번호가 복사됐어요", dtip: "휴대폰으로 보고 계신가요? QR을 저장한 뒤 은행 앱에서 사진으로 스캔하세요.", dh: "예약금: 1인 10 USD", dp: "은행 앱으로 QR을 스캔하면 자리가 확보돼요. 예약금은 클래스 비용에서 차감돼요.", dbank: "은행", dacc: "계좌번호", dname: "예금주", hp4: "가지고 계신 은 액세서리 무료 광택", hp5: "공방에서 하나 더 구매하면 10% 할인", ex2: "공방에서 하나 더 구매하면 10% 할인", w4p: "가지고 계신 은 액세서리 무료 광택, 수리도 해드려요.", a6: "네: 오래된 은 액세서리 광택은 무료이고, 수리는 가져와서 문의하세요.", hlead: "Phúc Thịnh Silver에서는:", cm1t: "순은을 직접 녹이고 주조해요", cm1p: "불꽃과 도가니, 은 알갱이가 바로 내 작업대 위에.",
       cm2t: "이름과 좋아하는 그림을 새겨요", cm2p: "이니셜, 기념일, 작은 심볼을 손으로 직접 새겨요.", cm3t: "마음껏 창작하고 직접 만들어요", cm3p: "처음부터 끝까지 내 손으로 만드는 나만의 디자인."},
-    zh: {dh: "定金：每人 10 美元", dp: "用银行 App 扫码付定金即可保留座位，定金从课程费用中扣除。", dbank: "银行", dacc: "账号", dname: "户名", hp4: "旧银饰免费抛光", hp5: "在工坊再买一件享九折", ex2: "在工坊再买一件享九折", w4p: "免费为你的旧银饰抛光，也可以维修。", a6: "可以：旧银饰免费抛光，维修请带来问我们。", hlead: "来到 Phúc Thịnh Silver，你可以：", cm1t: "亲手熔炼、浇铸纯银", cm1p: "火焰、坩埚和银粒，就在你的工作台上。",
+    zh: {dsave: "保存二维码", dcopy: "复制账号", dcopied: "账号已复制", dtip: "在手机上浏览？先保存二维码，再在银行 App 中从相册识别。", dh: "定金：每人 10 美元", dp: "用银行 App 扫码付定金即可保留座位，定金从课程费用中扣除。", dbank: "银行", dacc: "账号", dname: "户名", hp4: "旧银饰免费抛光", hp5: "在工坊再买一件享九折", ex2: "在工坊再买一件享九折", w4p: "免费为你的旧银饰抛光，也可以维修。", a6: "可以：旧银饰免费抛光，维修请带来问我们。", hlead: "来到 Phúc Thịnh Silver，你可以：", cm1t: "亲手熔炼、浇铸纯银", cm1p: "火焰、坩埚和银粒，就在你的工作台上。",
       cm2t: "刻上名字和喜欢的图案", cm2p: "字母、纪念日、小图案，亲手敲印在银上。", cm3t: "尽情发挥创意，亲手做出作品", cm3p: "自己的设计，从头到尾亲手完成。"}
   };
   Object.keys(ADD2).forEach(function (k) { Object.assign(L[k], ADD2[k]); });
@@ -851,7 +863,17 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   document.querySelectorAll("[data-t]").forEach(function (el) { var k = el.getAttribute("data-t"); if (!(k in EN)) EN[k] = el.textContent; });
   L.en = EN;
+  EN.dcopied = "Account number copied";
   var cur = "en";
+  (function () {
+    var b = document.getElementById("copyAcc"); if (!b) return;
+    b.addEventListener("click", function () {
+      var acc = "56610000049557", lab = b.querySelector("[data-t]");
+      function done() { b.classList.add("ok"); lab.textContent = t("dcopied"); setTimeout(function () { b.classList.remove("ok"); lab.textContent = t("dcopy"); }, 2200); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(acc).then(done, function () { prompt("BIDV", acc); });
+      else prompt("BIDV", acc);
+    });
+  })();
   function t(k) { return (L[cur] && L[cur][k] !== undefined) ? L[cur][k] : EN[k]; }
 
   function setLang(l) {
