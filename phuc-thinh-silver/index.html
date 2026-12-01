@@ -121,7 +121,7 @@ html:lang(ko) .hero h1 .ln3,html:lang(zh) .hero h1 .ln3{font-style:normal}
 /* коллаж */
 .collage{position:relative;aspect-ratio:1/1.1;max-width:560px;justify-self:end;width:100%}
 .c-main{position:absolute;inset:0 4% 8% 14%;border-radius:999px 999px 26px 26px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(232,184,74,.25);animation:rise 1s .1s cubic-bezier(.2,.8,.2,1) both}
-.c-main img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.05);animation:kb 18s ease-in-out infinite alternate}
+.c-main video{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
 @keyframes kb{to{transform:scale(1.13) translate(-1%,1%)}}
 .c-a{position:absolute;left:0;bottom:0;width:40%;aspect-ratio:3/4;border-radius:20px;overflow:hidden;border:5px solid var(--card-2);box-shadow:0 30px 60px -30px rgba(0,0,0,.9);transform:rotate(-5deg);animation:float 7s ease-in-out infinite}
 .c-b{position:absolute;right:-2%;bottom:6%;width:38%;aspect-ratio:1/1;border-radius:20px;overflow:hidden;border:5px solid var(--card-2);box-shadow:0 30px 60px -30px rgba(0,0,0,.9);transform:rotate(4deg);animation:float 8s 1s ease-in-out infinite}
@@ -223,6 +223,14 @@ html:lang(ko) .mq span,html:lang(zh) .mq span{font-style:normal;font-size:1.3rem
 .wcard p{margin-top:8px;color:var(--muted);font-size:.94rem;line-height:1.6}
 @media (max-width:960px){.why{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.why{grid-template-columns:1fr;margin-top:48px}}
+
+/* видео занятия */
+.watch{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;align-items:center}
+.watch-photo{margin-top:32px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;box-shadow:0 30px 60px -36px rgba(0,0,0,.9)}
+.watch-photo img{width:100%;height:100%;object-fit:cover}
+.phone{justify-self:center;width:min(360px,100%);aspect-ratio:9/16;border-radius:34px;overflow:hidden;background:#000;box-shadow:0 0 0 8px #241f1e,0 0 0 9px rgba(232,184,74,.35),0 40px 80px -30px rgba(0,0,0,.9)}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:860px){.watch{grid-template-columns:1fr;gap:40px}.phone{width:min(300px,86%)}}
 
 /* галерея */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;grid-auto-flow:dense;gap:var(--gap)}
@@ -374,9 +382,9 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       </div>
     </div>
     <div class="collage" aria-hidden="true">
-      <div class="c-main"><picture><source srcset="img/hero.webp" type="image/webp"><img src="img/hero.jpg" alt="" fetchpriority="high"></picture></div>
-      <div class="c-a"><picture><source srcset="img/tools.webp" type="image/webp"><img src="img/tools.jpg" alt=""></picture></div>
-      <div class="c-b"><picture><source srcset="img/rings-card.webp" type="image/webp"><img src="img/rings-card.jpg" alt=""></picture></div>
+      <div class="c-main"><video id="heroVid" autoplay muted loop playsinline preload="auto" poster="img/melt-poster.jpg"><source src="img/melt.mp4" type="video/mp4"></video></div>
+      <div class="c-a"><picture><source srcset="img/c1.webp" type="image/webp"><img src="img/c1.jpg" alt=""></picture></div>
+      <div class="c-b"><picture><source srcset="img/c0.webp" type="image/webp"><img src="img/c0.jpg" alt=""></picture></div>
       <div class="seal">
         <svg class="ring" viewBox="0 0 112 112"><defs><path id="circ" d="M56,56 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#circ">PHÚC THỊNH · SILVER 92.5 · HỘI AN ·</textPath></text></svg>
         <img src="img/emblem-256.png" alt="">
@@ -473,6 +481,18 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
   </div>
 </section>
 
+<section class="sec tight-top" id="watch">
+  <div class="wrap watch">
+    <div class="watch-text">
+      <p class="kicker rv-in" data-t="mk">Watch a class</p>
+      <h2 class="rv-in silver" data-t="mh">From fire to a finished ring</h2>
+      <p class="lead rv-in" data-t="ml">A short film from the workshop: melting the silver, rolling, stamping and polishing, with guests from all over the world.</p>
+      <div class="watch-photo rv-in"><picture><source srcset="img/c3.webp" type="image/webp"><img src="img/c3.jpg" alt="Guests at the workbenches" loading="lazy"></picture></div>
+    </div>
+    <div class="phone rv-in" style="--d:.1s"><video controls playsinline preload="none" poster="img/class-poster.jpg"><source src="img/class.mp4" type="video/mp4"></video></div>
+  </div>
+</section>
+
 <section class="sec tight-top" id="gallery-s">
   <div class="wrap">
     <div class="sec-head">
@@ -480,14 +500,16 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       <p class="lead rv-in" data-t="gl">Real photos from the workshop near Hội An Old Town.</p>
     </div>
     <div class="gallery" id="gallery">
-      <figure class="tall rv-in" style="--d:0.00s"><picture><source srcset="img/ingot.webp" type="image/webp"><img src="img/ingot.jpg" alt="Silver ingot on the anvil" loading="lazy"></picture></figure>
+      <figure class="tall rv-in" style="--d:0.00s"><picture><source srcset="img/c4.webp" type="image/webp"><img src="img/c4.jpg" alt="Guests making rings at the workshop" loading="lazy"></picture></figure>
       <figure class="wide rv-in" style="--d:0.05s"><picture><source srcset="img/shaping.webp" type="image/webp"><img src="img/shaping.jpg" alt="Shaping the silver" loading="lazy"></picture></figure>
-      <figure class=" rv-in" style="--d:0.10s"><picture><source srcset="img/earrings.webp" type="image/webp"><img src="img/earrings.jpg" alt="Handmade silver earrings" loading="lazy"></picture></figure>
-      <figure class=" rv-in" style="--d:0.15s"><picture><source srcset="img/pendant.webp" type="image/webp"><img src="img/pendant.jpg" alt="Handmade silver pendant" loading="lazy"></picture></figure>
-      <figure class=" rv-in" style="--d:0.20s"><picture><source srcset="img/torch.webp" type="image/webp"><img src="img/torch.jpg" alt="Working the silver with fire" loading="lazy"></picture></figure>
-      <figure class="wide rv-in" style="--d:0.25s"><picture><source srcset="img/rings-hands.webp" type="image/webp"><img src="img/rings-hands.jpg" alt="Rings made in the workshop" loading="lazy"></picture></figure>
-      <figure class="tall rv-in" style="--d:0.30s"><picture><source srcset="img/sign2.webp" type="image/webp"><img src="img/sign2.jpg" alt="Phúc Thịnh sign" loading="lazy"></picture></figure>
-      <figure class=" rv-in" style="--d:0.35s"><picture><source srcset="img/bench.webp" type="image/webp"><img src="img/bench.jpg" alt="The workbench" loading="lazy"></picture></figure>
+      <figure class="tall rv-in" style="--d:0.10s"><picture><source srcset="img/c2.webp" type="image/webp"><img src="img/c2.jpg" alt="Working the silver with fire" loading="lazy"></picture></figure>
+      <figure class=" rv-in" style="--d:0.15s"><picture><source srcset="img/earrings.webp" type="image/webp"><img src="img/earrings.jpg" alt="Handmade silver earrings" loading="lazy"></picture></figure>
+      <figure class=" rv-in" style="--d:0.20s"><picture><source srcset="img/ingot.webp" type="image/webp"><img src="img/ingot.jpg" alt="Silver ingot on the anvil" loading="lazy"></picture></figure>
+      <figure class=" rv-in" style="--d:0.25s"><picture><source srcset="img/pendant.webp" type="image/webp"><img src="img/pendant.jpg" alt="Handmade silver pendant" loading="lazy"></picture></figure>
+      <figure class="tall rv-in" style="--d:0.30s"><picture><source srcset="img/c5.webp" type="image/webp"><img src="img/c5.jpg" alt="Melting silver in the crucible" loading="lazy"></picture></figure>
+      <figure class="wide rv-in" style="--d:0.35s"><picture><source srcset="img/rings-hands.webp" type="image/webp"><img src="img/rings-hands.jpg" alt="Rings made in the workshop" loading="lazy"></picture></figure>
+      <figure class="wide rv-in" style="--d:0.40s"><picture><source srcset="img/torch.webp" type="image/webp"><img src="img/torch.jpg" alt="At the bench" loading="lazy"></picture></figure>
+      <figure class=" rv-in" style="--d:0.45s"><picture><source srcset="img/tools.webp" type="image/webp"><img src="img/tools.jpg" alt="Tools on the workbench" loading="lazy"></picture></figure>
     </div>
   </div>
 </section>
@@ -746,7 +768,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       ft1: "Phúc Thịnh Silver · 银饰手作课，会安", demo: "演示网站 · 由 Roman 制作，webchoban.com"}
   };
   var ADD = {
-    vi: {vm: "Email", c1: "Nhẫn bạc", r1n: "Nhẫn trơn", r2n: "Nhẫn kiểu khó", r3n: "Nhẫn đính đá (đã gồm đá)", c2: "Kiềng tay bạc", b1n: "Kiềng trơn", b2n: "Kiềng có hạt",
+    vi: {mk: "Xem một buổi workshop", mh: "Từ ngọn lửa đến chiếc nhẫn", ml: "Video ngắn từ xưởng: nấu bạc, cán, dập chữ, đánh bóng, cùng du khách từ khắp nơi.", vm: "Email", c1: "Nhẫn bạc", r1n: "Nhẫn trơn", r2n: "Nhẫn kiểu khó", r3n: "Nhẫn đính đá (đã gồm đá)", c2: "Kiềng tay bạc", b1n: "Kiềng trơn", b2n: "Kiềng có hạt",
       c3: "Mặt dây chuyền bạc", p1n: "Mặt bạc trơn", p2n: "Mặt bạc có hạt", c4: "Bông tai bạc", e1n: "Đôi trơn", e2n: "Đôi đính đá",
       hr1: "1 giờ", hr2: "2 giờ", hr3: "3 giờ", hr0: "", pr1800: "1.800.000đ", pr1200: "1.200.000đ",
       ex1: "Mạ vàng 24K: 200.000đ cho nhẫn, mặt dây; 300.000đ cho kiềng, bông tai", ex2: "Giảm 10% cho món thứ hai", ex3: "Dây chuyền bạc bán sẵn (làm mới mất 3–4 ngày)",
@@ -755,7 +777,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       a7q: "Có mạ vàng được không?", a7: "Có, mạ vàng 24K: 200.000đ cho nhẫn hoặc mặt dây, 300.000đ cho kiềng hoặc bông tai.",
       o1: "Nhẫn trơn · 1 giờ · 700.000đ", o2: "Nhẫn kiểu khó · 3 giờ · 1.500.000đ", o3: "Nhẫn đính đá · 3 giờ · 1.500.000đ", o4: "Kiềng trơn · 2 giờ · 1.200.000–1.400.000đ",
       o5: "Kiềng có hạt · 3 giờ · 1.800.000đ", o6: "Mặt bạc trơn · 1 giờ · 700.000đ", o7: "Mặt bạc có hạt · 3 giờ · 1.500.000đ", o8: "Bông tai trơn (đôi) · 2 giờ · 1.200.000đ", o9: "Bông tai đính đá (đôi) · 3 giờ · 1.800.000đ"},
-    ru: {vm: "Почта", c1: "Серебряное кольцо", r1n: "Гладкое", r2n: "Сложной формы", r3n: "С камнем (камень включён)", c2: "Браслет-обруч", b1n: "Гладкий", b2n: "С бусинами",
+    ru: {mk: "Как проходит занятие", mh: "От огня до готового кольца", ml: "Короткое видео из мастерской: плавка серебра, прокатка, гравировка и полировка, гости со всего мира.", vm: "Почта", c1: "Серебряное кольцо", r1n: "Гладкое", r2n: "Сложной формы", r3n: "С камнем (камень включён)", c2: "Браслет-обруч", b1n: "Гладкий", b2n: "С бусинами",
       c3: "Кулон", p1n: "Гладкий", p2n: "С камнями", c4: "Серьги", e1n: "Пара гладких", e2n: "Пара с камнями",
       hr1: "1 ч", hr2: "2 ч", hr3: "3 ч", hr0: "", pr1800: "1 800 000 ₫", pr1200: "1 200 000 ₫",
       ex1: "Позолота 24K: 200 000 ₫ за кольцо или кулон, 300 000 ₫ за браслет или серьги", ex2: "Скидка 10% на второе изделие", ex3: "Серебряные цепочки продаём готовыми (изготовление занимает 3–4 дня)",
@@ -764,7 +786,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       a7q: "Можно покрыть золотом?", a7: "Да, позолота 24K: 200 000 ₫ за кольцо или кулон, 300 000 ₫ за браслет или серьги.",
       o1: "Гладкое кольцо · 1 ч · 700 000 ₫", o2: "Кольцо сложной формы · 3 ч · 1 500 000 ₫", o3: "Кольцо с камнем · 3 ч · 1 500 000 ₫", o4: "Гладкий браслет · 2 ч · 1 200 000–1 400 000 ₫",
       o5: "Браслет с бусинами · 3 ч · 1 800 000 ₫", o6: "Гладкий кулон · 1 ч · 700 000 ₫", o7: "Кулон с камнями · 3 ч · 1 500 000 ₫", o8: "Серьги гладкие (пара) · 2 ч · 1 200 000 ₫", o9: "Серьги с камнями (пара) · 3 ч · 1 800 000 ₫"},
-    ko: {vm: "이메일", c1: "은반지", r1n: "기본", r2n: "디자인", r3n: "스톤 (스톤 포함)", c2: "은 뱅글", b1n: "기본", b2n: "비즈 장식",
+    ko: {mk: "클래스 미리 보기", mh: "불에서 완성된 반지까지", ml: "공방의 짧은 영상: 은 녹이기, 압연, 각인, 광내기, 세계 각국에서 온 손님들.", vm: "이메일", c1: "은반지", r1n: "기본", r2n: "디자인", r3n: "스톤 (스톤 포함)", c2: "은 뱅글", b1n: "기본", b2n: "비즈 장식",
       c3: "은 펜던트", p1n: "기본", p2n: "스톤 장식", c4: "은 귀걸이", e1n: "기본 한 쌍", e2n: "스톤 한 쌍",
       hr1: "1시간", hr2: "2시간", hr3: "3시간", hr0: "",
       ex1: "24K 금도금: 반지 · 펜던트 200,000₫, 뱅글 · 귀걸이 300,000₫", ex2: "두 번째 작품 10% 할인", ex3: "은 체인은 완제품으로 판매해요 (제작은 3–4일 소요)",
@@ -773,7 +795,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       a7q: "금도금도 되나요?", a7: "네, 24K 금도금: 반지 · 펜던트 200,000₫, 뱅글 · 귀걸이 300,000₫.",
       o1: "기본 반지 · 1시간 · 700,000₫", o2: "디자인 반지 · 3시간 · 1,500,000₫", o3: "스톤 반지 · 3시간 · 1,500,000₫", o4: "기본 뱅글 · 2시간 · 1,200,000–1,400,000₫",
       o5: "비즈 뱅글 · 3시간 · 1,800,000₫", o6: "기본 펜던트 · 1시간 · 700,000₫", o7: "스톤 펜던트 · 3시간 · 1,500,000₫", o8: "기본 귀걸이 (한 쌍) · 2시간 · 1,200,000₫", o9: "스톤 귀걸이 (한 쌍) · 3시간 · 1,800,000₫"},
-    zh: {vm: "邮箱", c1: "银戒指", r1n: "素圈", r2n: "复杂款", r3n: "镶石款（含宝石）", c2: "银手镯", b1n: "素款", b2n: "串珠款",
+    zh: {mk: "看看课程现场", mh: "从火焰到成品戒指", ml: "工坊短片：熔银、压延、刻字、抛光，来自世界各地的客人。", vm: "邮箱", c1: "银戒指", r1n: "素圈", r2n: "复杂款", r3n: "镶石款（含宝石）", c2: "银手镯", b1n: "素款", b2n: "串珠款",
       c3: "银吊坠", p1n: "素款", p2n: "镶石款", c4: "银耳环", e1n: "素款一对", e2n: "镶石一对",
       hr1: "1 小时", hr2: "2 小时", hr3: "3 小时", hr0: "",
       ex1: "24K 镀金：戒指或吊坠 200,000₫，手镯或耳环 300,000₫", ex2: "第二件作品九折", ex3: "银项链链条为现成出售（定制需 3–4 天）",
@@ -851,6 +873,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
   addEventListener("mouseup", function () { down = false; });
   g.addEventListener("mousemove", function (e) { if (!down) return; e.preventDefault(); g.scrollLeft = sl - (e.pageX - sx) * 1.3; });
 
+  var hv = document.getElementById("heroVid"); if (hv && matchMedia("(prefers-reduced-motion: reduce)").matches) { hv.removeAttribute("autoplay"); hv.pause(); }
   var saved = store("pts-lang"), q = (location.search.match(/lang=(\w\w)/) || [])[1], navL = (navigator.language || "en").slice(0, 2);
   setLang(q || saved || (L[navL] ? navL : "en"));
 })();
