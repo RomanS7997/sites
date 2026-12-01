@@ -152,6 +152,21 @@ html:lang(ko) .mq span,html:lang(zh) .mq span{font-style:normal;font-size:1.3rem
 .stat>span{display:block;margin-top:10px;color:var(--muted);font-size:.92rem;line-height:1.45}
 @media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:22px 16px;min-width:0}.stat b{font-size:clamp(1.5rem,6.6vw,2.4rem);flex-wrap:wrap}}
 
+/* Đến với Phúc Thịnh — слова хозяйки */
+.come{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.ccard{position:relative;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column}
+.cmedia{position:relative;aspect-ratio:4/3;overflow:hidden}
+.cmedia img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.ccard:hover .cmedia img{transform:scale(1.05)}
+.cmedia::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(0deg,rgba(31,27,26,1),rgba(31,27,26,0))}
+.cnum{position:absolute;left:16px;top:14px;z-index:1;padding:6px 12px 8px;border-radius:14px;background:rgba(18,16,16,.62);font:600 1.6rem/1 var(--head);color:var(--gold-2)}
+.cbody{padding:0 28px 28px;margin-top:-18px;position:relative;z-index:1}
+.cbody h3{font-size:1.6rem;line-height:1.15}
+.cbody p{margin-top:10px;color:var(--muted);font-size:.95rem;line-height:1.6}
+html:lang(ko) .cbody h3,html:lang(zh) .cbody h3{font-size:1.35rem;line-height:1.35;word-break:keep-all}
+@media (max-width:960px){.come{grid-template-columns:1fr 1fr}.ccard:last-child{grid-column:1/-1}.ccard:last-child .cmedia{aspect-ratio:16/7}}
+@media (max-width:600px){.come{grid-template-columns:1fr}.ccard:last-child .cmedia,.cmedia{aspect-ratio:16/10}.cbody{padding:0 20px 24px}}
+
 /* мастер-классы */
 .exp{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
 .xcard{position:relative;display:flex;flex-direction:column;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform .3s,box-shadow .3s}
@@ -404,7 +419,18 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
   </div>
 </section>
 
-<section class="sec" id="workshops">
+<section class="sec come-sec" id="come">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker rv-in" data-t="ck">Phúc Thịnh Silver</p><h2 class="rv-in silver" data-t="chh">Come to Phúc Thịnh Silver and you get to</h2></div>
+    <div class="come">
+      <article class="ccard rv-in"><div class="cmedia"><picture><source srcset="img/melt2.webp" type="image/webp"><img src="img/melt2.jpg" alt="Melting pure silver in a crucible" loading="lazy"></picture><span class="cnum">01</span></div><div class="cbody"><h3 data-t="cm1t">Melt and cast pure silver</h3><p data-t="cm1p">Fire, a crucible and silver grain, right at your bench.</p></div></article>
+      <article class="ccard rv-in" style="--d:.08s"><div class="cmedia"><picture><source srcset="img/stamp.webp" type="image/webp"><img src="img/stamp.jpg" alt="Stamping letters into silver" loading="lazy"></picture><span class="cnum">02</span></div><div class="cbody"><h3 data-t="cm2t">Engrave a name or a picture you love</h3><p data-t="cm2p">Initials, a date, a small symbol: stamped into the silver by hand.</p></div></article>
+      <article class="ccard rv-in" style="--d:.16s"><div class="cmedia"><picture><source srcset="img/group.webp" type="image/webp"><img src="img/group.jpg" alt="Guests making their own jewellery" loading="lazy" style="object-position:30% 50%"></picture><span class="cnum">03</span></div><div class="cbody"><h3 data-t="cm3t">Create freely with a piece you make yourself</h3><p data-t="cm3p">Your own design, made by your hands from start to finish.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight-top" id="workshops">
   <div class="wrap">
     <div class="sec-head">
       <div><p class="kicker rv-in" data-t="wk">Workshops &amp; prices</p><h2 class="rv-in silver" data-t="wh">Choose your piece</h2></div>
@@ -412,7 +438,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
     </div>
     <div class="exp">
       <article class="xcard rv-in" style="--d:0s">
-        <div class="xmedia"><picture><source srcset="img/plain.webp" type="image/webp"><img src="img/plain.jpg" alt="Handmade silver rings" loading="lazy"></picture><span class="xfav"><span class="ms">favorite</span><span data-t="tagc">Popular with couples</span></span></div>
+        <div class="xmedia"><picture><source srcset="img/rings-card.webp" type="image/webp"><img src="img/rings-card.jpg" alt="Handmade silver rings" loading="lazy"></picture><span class="xfav"><span class="ms">favorite</span><span data-t="tagc">Popular with couples</span></span></div>
         <div class="xbody">
           <h3 data-t="c1">Silver ring</h3>
           <ul class="plist"><li><span data-t="r1n">Plain</span><em data-t="hr1">1 h</em><b data-t="pr700">700,000₫</b></li><li><span data-t="r2n">Complex design</span><em data-t="hr3">3 h</em><b data-t="pr1500">1,500,000₫</b></li><li><span data-t="r3n">With a stone (stone included)</span><em data-t="hr3">3 h</em><b data-t="pr1500">1,500,000₫</b></li></ul>
@@ -500,12 +526,12 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       <p class="lead rv-in" data-t="gl">Real photos from the workshop near Hội An Old Town.</p>
     </div>
     <div class="gallery" id="gallery">
-      <figure class="tall rv-in" style="--d:0.00s"><picture><source srcset="img/c4.webp" type="image/webp"><img src="img/c4.jpg" alt="Guests making rings at the workshop" loading="lazy"></picture></figure>
+      <figure class="tall rv-in" style="--d:0.00s"><picture><source srcset="img/guide.webp" type="image/webp"><img src="img/guide.jpg" alt="Learning from the silversmith" loading="lazy"></picture></figure>
       <figure class="wide rv-in" style="--d:0.05s"><picture><source srcset="img/shaping.webp" type="image/webp"><img src="img/shaping.jpg" alt="Shaping the silver" loading="lazy"></picture></figure>
-      <figure class="tall rv-in" style="--d:0.10s"><picture><source srcset="img/c2.webp" type="image/webp"><img src="img/c2.jpg" alt="Working the silver with fire" loading="lazy"></picture></figure>
+      <figure class="tall rv-in" style="--d:0.10s"><picture><source srcset="img/solder.webp" type="image/webp"><img src="img/solder.jpg" alt="Working the silver with fire" loading="lazy"></picture></figure>
       <figure class=" rv-in" style="--d:0.15s"><picture><source srcset="img/earrings.webp" type="image/webp"><img src="img/earrings.jpg" alt="Handmade silver earrings" loading="lazy"></picture></figure>
       <figure class=" rv-in" style="--d:0.20s"><picture><source srcset="img/ingot.webp" type="image/webp"><img src="img/ingot.jpg" alt="Silver ingot on the anvil" loading="lazy"></picture></figure>
-      <figure class=" rv-in" style="--d:0.25s"><picture><source srcset="img/pendant.webp" type="image/webp"><img src="img/pendant.jpg" alt="Handmade silver pendant" loading="lazy"></picture></figure>
+      <figure class=" rv-in" style="--d:0.25s"><picture><source srcset="img/hammer.webp" type="image/webp"><img src="img/hammer.jpg" alt="Stamping the silver strip" loading="lazy"></picture></figure>
       <figure class="tall rv-in" style="--d:0.30s"><picture><source srcset="img/c5.webp" type="image/webp"><img src="img/c5.jpg" alt="Melting silver in the crucible" loading="lazy"></picture></figure>
       <figure class="wide rv-in" style="--d:0.35s"><picture><source srcset="img/rings-hands.webp" type="image/webp"><img src="img/rings-hands.jpg" alt="Rings made in the workshop" loading="lazy"></picture></figure>
       <figure class="wide rv-in" style="--d:0.40s"><picture><source srcset="img/torch.webp" type="image/webp"><img src="img/torch.jpg" alt="At the bench" loading="lazy"></picture></figure>
@@ -806,6 +832,18 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       o5: "串珠手镯 · 3 小时 · 1,800,000₫", o6: "素款吊坠 · 1 小时 · 700,000₫", o7: "镶石吊坠 · 3 小时 · 1,500,000₫", o8: "素款耳环（一对）· 2 小时 · 1,200,000₫", o9: "镶石耳环（一对）· 3 小时 · 1,800,000₫"}
   };
   Object.keys(ADD).forEach(function (k) { Object.assign(L[k], ADD[k]); });
+  // 01.12 вечер: слова хозяйки «Đến với Phúc Thịnh silver» — vi дословно, остальные языки переводом
+  var ADD2 = {
+    vi: {ck: "Phúc Thịnh Silver", chh: "Đến với Phúc Thịnh Silver, bạn được", cm1t: "Trải nghiệm nấu, đúc bạc nguyên chất", cm1p: "Lửa, nồi nấu và bạc hạt ngay trên bàn làm việc của bạn.",
+      cm2t: "Khắc tên và hình ảnh mình yêu thích", cm2p: "Chữ cái, ngày kỷ niệm, hình nhỏ: tự tay đóng lên bạc.", cm3t: "Thoả sức đam mê sáng tạo với sản phẩm tự làm", cm3p: "Mẫu của riêng bạn, tự tay làm từ đầu đến cuối."},
+    ru: {ck: "Phúc Thịnh Silver", chh: "В Phúc Thịnh Silver вы", cm1t: "Плавите и отливаете чистое серебро", cm1p: "Огонь, тигель и серебряные гранулы прямо на вашем столе.",
+      cm2t: "Гравируете имя и любимый рисунок", cm2p: "Инициалы, дату, маленький символ: выбиваете на серебре своей рукой.", cm3t: "Творите сколько хочется и делаете вещь сами", cm3p: "Свой дизайн, от начала до конца вашими руками."},
+    ko: {ck: "Phúc Thịnh Silver", chh: "Phúc Thịnh Silver에서는", cm1t: "순은을 직접 녹이고 주조해요", cm1p: "불꽃과 도가니, 은 알갱이가 바로 내 작업대 위에.",
+      cm2t: "이름과 좋아하는 그림을 새겨요", cm2p: "이니셜, 기념일, 작은 심볼을 손으로 직접 새겨요.", cm3t: "마음껏 창작하고 직접 만들어요", cm3p: "처음부터 끝까지 내 손으로 만드는 나만의 디자인."},
+    zh: {ck: "Phúc Thịnh Silver", chh: "来到 Phúc Thịnh Silver，你可以", cm1t: "亲手熔炼、浇铸纯银", cm1p: "火焰、坩埚和银粒，就在你的工作台上。",
+      cm2t: "刻上名字和喜欢的图案", cm2p: "字母、纪念日、小图案，亲手敲印在银上。", cm3t: "尽情发挥创意，亲手做出作品", cm3p: "自己的设计，从头到尾亲手完成。"}
+  };
+  Object.keys(ADD2).forEach(function (k) { Object.assign(L[k], ADD2[k]); });
   var ORDER = ["en", "vi", "ko", "zh", "ru"];
   var $ = function (s) { return document.querySelector(s); };
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
