@@ -329,6 +329,8 @@ footer.site{background:var(--maroon-2);color:#e9d6c2;padding:64px 0 120px}
   .mbar .btn{flex:1;min-height:52px}
   .mbar .ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
   .mbar .wa{background:#25d366}.mbar .zl{background:#0068ff}
+  .mbar{transform:translateY(115%);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+  body.mbar-on .mbar{transform:none;opacity:1;pointer-events:auto}
 }
 
 /* появление */
@@ -847,6 +849,10 @@ footer.site{background:var(--maroon-2);color:#e9d6c2;padding:64px 0 120px}
   setLang(q || saved || (L[navL] ? navL : "en"));
 })();
 
+</script>
+<script>
+/* нижняя панель на телефоне: прячем, пока видны кнопки обложки или форма записи (не дублируем кнопки) */
+(function(){var T=[document.querySelector(".hero-ctas"),document.getElementById("form")].filter(Boolean);if(!("IntersectionObserver" in window)||!T.length){document.body.classList.add("mbar-on");return}var V=new Map();var io=new IntersectionObserver(function(es){es.forEach(function(e){V.set(e.target,e.isIntersecting)});var a=false;V.forEach(function(v){if(v)a=true});document.body.classList.toggle("mbar-on",!a&&scrollY>200)},{threshold:0});T.forEach(function(t){V.set(t,true);io.observe(t)})})();
 </script>
 </body>
 </html>
