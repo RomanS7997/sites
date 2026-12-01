@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <!-- иконки: Material Symbols (Google, Apache 2.0), только нужные знаки -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=arrow_forward,auto_awesome,build,calendar_month,check_circle,diamond,directions,edit,expand_more,favorite,link,local_fire_department,location_on,mail,percent,scale,schedule,star,storefront,waving_hand,workspace_premium&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=arrow_forward,auto_awesome,build,calendar_month,check_circle,diamond,directions,edit,expand_more,favorite,link,local_fire_department,location_on,mail,payments,percent,scale,schedule,star,storefront,waving_hand,workspace_premium&display=block" rel="stylesheet">
 <style>
 /* Phúc Thịnh Silver, 01.12: отдельная страница (не шаблон site-kit) по прайсу мастерской.
    Цвета их вывески и фартуков: красный, золото знака, чёрный; серебро для заголовков. Знак — круглый иероглиф долголетия с визитки.
@@ -275,6 +275,14 @@ html:lang(ko) .mq span,html:lang(zh) .mq span{font-style:normal;font-size:1.3rem
 .bsteps li b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(232,184,74,.14);color:var(--gold-2);font:700 1.1rem/1 var(--head)}
 .walk{display:flex;gap:12px;margin-top:32px;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line-2);color:#e6ddd4;line-height:1.55}
 .walk .ms{color:var(--gold)}
+.deposit{margin-top:32px;display:grid;grid-template-columns:1fr 148px;gap:20px;align-items:center;padding:24px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px rgba(232,184,74,.35)}
+.dep-h{display:flex;align-items:center;gap:10px;margin:0;font-weight:700;color:var(--text);font-size:1.05rem}
+.dep-h .ms{color:var(--gold);font-size:22px}
+.dep-p{margin:8px 0 12px;color:var(--muted);font-size:.92rem;line-height:1.55}
+.deposit dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.deposit dt{color:var(--muted)}.deposit dd{margin:0;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.dep-qr{width:148px;height:148px;border-radius:12px;background:#fff}
+@media (max-width:420px){.deposit{grid-template-columns:1fr;justify-items:start}.dep-qr{width:180px;height:180px}}
 .form{padding:var(--pad);border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line-2),0 40px 80px -40px rgba(0,0,0,.8);display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .form label{display:flex;flex-direction:column;gap:8px;font-size:.84rem;font-weight:600;color:var(--muted)}
 .form label.full{grid-column:1/-1}
@@ -379,7 +387,9 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       <div class="lead fade d2 hero-pts"><p data-t="hlead">At Phúc Thịnh Silver you get to:</p><ul>
         <li><span class="ms">local_fire_department</span><span data-t="cm1t">Melt and cast pure silver</span></li>
         <li><span class="ms">edit</span><span data-t="cm2t">Engrave a name or a picture you love</span></li>
-        <li><span class="ms">auto_awesome</span><span data-t="cm3t">Create freely with a piece you make yourself</span></li>
+        <li><span class="ms">diamond</span><span data-t="cm3t">Create freely with a piece you make yourself</span></li>
+        <li><span class="ms">auto_awesome</span><span data-t="hp4">Free polishing for your old silver pieces</span></li>
+        <li><span class="ms">percent</span><span data-t="hp5">10% off when you buy one more piece at the workshop</span></li>
       </ul></div>
       <div class="hero-ctas fade d3">
         <a class="btn btn-main" href="#book"><span class="ms">calendar_month</span><span data-t="cta1">Book a workshop</span></a>
@@ -456,7 +466,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
     </div>
     <div class="extras rv-in">
       <p><span class="ms">workspace_premium</span><span data-t="ex1">24K gold plating: 200,000₫ for a ring or pendant, 300,000₫ for a bangle or earrings</span></p>
-      <p><span class="ms">percent</span><span data-t="ex2">10% off your second piece</span></p>
+      <p><span class="ms">percent</span><span data-t="ex2">10% off when you buy one more piece at the workshop</span></p>
       <p><span class="ms">link</span><span data-t="ex3">Silver chains are sold ready-made (making one takes 3–4 days)</span></p>
     </div>
   </div>
@@ -486,7 +496,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       <div class="wcard rv-in"><span class="ms">waving_hand</span><h3 data-t="w1t">A family workshop</h3><p data-t="w1p">Run by a husband-and-wife team who guide you at every step.</p></div>
       <div class="wcard rv-in" style="--d:.08s"><span class="ms">storefront</span><h3 data-t="w2t">Walk in or book</h3><p data-t="w2p">Walk-ins are welcome; book ahead to keep a bench for two.</p></div>
       <div class="wcard rv-in" style="--d:.16s"><span class="ms">favorite</span><h3 data-t="w3t">Couple rings</h3><p data-t="w3p">Matching rings with your initials: a favourite with couples.</p></div>
-      <div class="wcard rv-in" style="--d:.24s"><span class="ms">build</span><h3 data-t="w4t">Repairs &amp; polishing</h3><p data-t="w4p">They also polish and repair the silver you already wear.</p></div>
+      <div class="wcard rv-in" style="--d:.24s"><span class="ms">build</span><h3 data-t="w4t">Repairs &amp; polishing</h3><p data-t="w4p">Free polishing for the silver you already own; repairs too.</p></div>
     </div>
   </div>
 </section>
@@ -544,6 +554,14 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
         <li><b>3</b><span data-t="bs3">Come to 10E Bà Triệu and start with the fire</span></li>
       </ol>
       <p class="walk rv-in"><span class="ms">waving_hand</span><span data-t="walk">Walk-ins are welcome. Booking keeps a bench ready for you.</span></p>
+      <div class="deposit rv-in">
+        <div class="dep-txt">
+          <p class="dep-h"><span class="ms">payments</span><span data-t="dh">Deposit: 10 USD per guest</span></p>
+          <p class="dep-p" data-t="dp">Scan the QR in your banking app to hold your bench. The deposit is taken off your workshop fee.</p>
+          <dl><dt data-t="dbank">Bank</dt><dd>BIDV</dd><dt data-t="dacc">Account</dt><dd>56610000049557</dd><dt data-t="dname">Name</dt><dd>Hồ Thị Mỹ Hiền</dd></dl>
+        </div>
+        <img class="dep-qr" src="img/qr-bidv.png" width="430" height="430" alt="BIDV bank transfer QR" loading="lazy">
+      </div>
     </div>
     <form class="form rv-in" id="form" novalidate>
       <label class="full"><span data-t="fn">Your name</span><input id="fName" autocomplete="name"></label>
@@ -588,7 +606,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       <details class="rv-in"><summary><span data-t="a4q">Can I take it home the same day?</span><span class="ms">expand_more</span></summary><p data-t="a4">Yes. You leave with your finished piece.</p></details>
       <details class="rv-in"><summary><span data-t="a5q">Can I engrave it?</span><span class="ms">expand_more</span></summary><p data-t="a5">Yes: initials, a date or a little heart.</p></details>
       <details class="rv-in"><summary><span data-t="a7q">Can I have it gold-plated?</span><span class="ms">expand_more</span></summary><p data-t="a7">Yes, 24K gold plating: 200,000₫ for a ring or pendant, 300,000₫ for a bangle or earrings.</p></details>
-      <details class="rv-in"><summary><span data-t="a6q">Do you repair or polish old jewellery?</span><span class="ms">expand_more</span></summary><p data-t="a6">Yes, bring it in and ask us.</p></details>
+      <details class="rv-in"><summary><span data-t="a6q">Do you repair or polish old jewellery?</span><span class="ms">expand_more</span></summary><p data-t="a6">Yes: polishing your old silver is free, and for repairs just bring it in and ask us.</p></details>
     </div>
   </div>
 </section>
@@ -818,13 +836,13 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
   Object.keys(ADD).forEach(function (k) { Object.assign(L[k], ADD[k]); });
   // 01.12 вечер: слова хозяйки «Đến với Phúc Thịnh silver» — vi дословно, остальные языки переводом
   var ADD2 = {
-    vi: {hlead: "Đến với Phúc Thịnh Silver, bạn được:", cm1t: "Trải nghiệm nấu, đúc bạc nguyên chất", cm1p: "Lửa, nồi nấu và bạc hạt ngay trên bàn làm việc của bạn.",
+    vi: {dh: "Đặt cọc: 10 USD mỗi khách", dp: "Quét mã QR bằng app ngân hàng để giữ chỗ. Tiền cọc được trừ vào tiền workshop.", dbank: "Ngân hàng", dacc: "Số tài khoản", dname: "Chủ tài khoản", hp4: "Đánh bóng sản phẩm cũ của bạn miễn phí", hp5: "Mua thêm 1 sản phẩm tại xưởng được giảm 10%", ex2: "Mua thêm 1 sản phẩm tại xưởng được giảm 10%", w4p: "Đánh bóng miễn phí đồ bạc cũ của bạn, sửa khi cần.", a6: "Có: đánh bóng đồ bạc cũ miễn phí; muốn sửa thì bạn mang tới và hỏi chúng tôi.", hlead: "Đến với Phúc Thịnh Silver, bạn được:", cm1t: "Trải nghiệm nấu, đúc bạc nguyên chất", cm1p: "Lửa, nồi nấu và bạc hạt ngay trên bàn làm việc của bạn.",
       cm2t: "Khắc tên và hình ảnh mình yêu thích", cm2p: "Chữ cái, ngày kỷ niệm, hình nhỏ: tự tay đóng lên bạc.", cm3t: "Thoả sức đam mê sáng tạo với sản phẩm tự làm", cm3p: "Mẫu của riêng bạn, tự tay làm từ đầu đến cuối."},
-    ru: {hlead: "В Phúc Thịnh Silver вы:", cm1t: "Плавите и отливаете чистое серебро", cm1p: "Огонь, тигель и серебряные гранулы прямо на вашем столе.",
+    ru: {dh: "Задаток: 10 USD с человека", dp: "Отсканируйте QR в приложении банка, чтобы закрепить место. Задаток вычитается из стоимости занятия.", dbank: "Банк", dacc: "Счёт", dname: "Получатель", hp4: "Бесплатно отполируем ваши старые украшения", hp5: "Скидка 10% на ещё одно изделие из мастерской", ex2: "Скидка 10% на ещё одно изделие из мастерской", w4p: "Бесплатно отполируют серебро, которое вы носите, и починят, если нужно.", a6: "Да: полировка старого серебра бесплатно, а с ремонтом приносите и спросите нас.", hlead: "В Phúc Thịnh Silver вы:", cm1t: "Плавите и отливаете чистое серебро", cm1p: "Огонь, тигель и серебряные гранулы прямо на вашем столе.",
       cm2t: "Гравируете имя и любимый рисунок", cm2p: "Инициалы, дату, маленький символ: выбиваете на серебре своей рукой.", cm3t: "Творите сколько хочется и делаете вещь сами", cm3p: "Свой дизайн, от начала до конца вашими руками."},
-    ko: {hlead: "Phúc Thịnh Silver에서는:", cm1t: "순은을 직접 녹이고 주조해요", cm1p: "불꽃과 도가니, 은 알갱이가 바로 내 작업대 위에.",
+    ko: {dh: "예약금: 1인 10 USD", dp: "은행 앱으로 QR을 스캔하면 자리가 확보돼요. 예약금은 클래스 비용에서 차감돼요.", dbank: "은행", dacc: "계좌번호", dname: "예금주", hp4: "가지고 계신 은 액세서리 무료 광택", hp5: "공방에서 하나 더 구매하면 10% 할인", ex2: "공방에서 하나 더 구매하면 10% 할인", w4p: "가지고 계신 은 액세서리 무료 광택, 수리도 해드려요.", a6: "네: 오래된 은 액세서리 광택은 무료이고, 수리는 가져와서 문의하세요.", hlead: "Phúc Thịnh Silver에서는:", cm1t: "순은을 직접 녹이고 주조해요", cm1p: "불꽃과 도가니, 은 알갱이가 바로 내 작업대 위에.",
       cm2t: "이름과 좋아하는 그림을 새겨요", cm2p: "이니셜, 기념일, 작은 심볼을 손으로 직접 새겨요.", cm3t: "마음껏 창작하고 직접 만들어요", cm3p: "처음부터 끝까지 내 손으로 만드는 나만의 디자인."},
-    zh: {hlead: "来到 Phúc Thịnh Silver，你可以：", cm1t: "亲手熔炼、浇铸纯银", cm1p: "火焰、坩埚和银粒，就在你的工作台上。",
+    zh: {dh: "定金：每人 10 美元", dp: "用银行 App 扫码付定金即可保留座位，定金从课程费用中扣除。", dbank: "银行", dacc: "账号", dname: "户名", hp4: "旧银饰免费抛光", hp5: "在工坊再买一件享九折", ex2: "在工坊再买一件享九折", w4p: "免费为你的旧银饰抛光，也可以维修。", a6: "可以：旧银饰免费抛光，维修请带来问我们。", hlead: "来到 Phúc Thịnh Silver，你可以：", cm1t: "亲手熔炼、浇铸纯银", cm1p: "火焰、坩埚和银粒，就在你的工作台上。",
       cm2t: "刻上名字和喜欢的图案", cm2p: "字母、纪念日、小图案，亲手敲印在银上。", cm3t: "尽情发挥创意，亲手做出作品", cm3p: "自己的设计，从头到尾亲手完成。"}
   };
   Object.keys(ADD2).forEach(function (k) { Object.assign(L[k], ADD2[k]); });
