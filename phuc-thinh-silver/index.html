@@ -353,7 +353,10 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
   .mbar .btn{flex:1;min-height:52px}
   .mbar .ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
   .mbar .wa{background:#25d366}.mbar .zl{background:#0068ff}
+  .mbar{transform:translateY(115%);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+  body.mbar-on .mbar{transform:none;opacity:1;pointer-events:auto}
 }
+@media (max-width:600px){.hero .kicker{letter-spacing:.14em;font-size:.7rem;gap:10px}.hero .kicker::before{width:18px}}
 
 /* появление */
 .rv-in{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
@@ -865,6 +868,18 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
   L.en = EN;
   EN.dcopied = "Account number copied";
   var cur = "en";
+  // нижняя панель на телефоне: не дублируем кнопки — прячем, пока видны кнопки обложки или форма записи
+  (function () {
+    var targets = [document.querySelector(".hero-ctas"), document.getElementById("form")].filter(Boolean);
+    if (!("IntersectionObserver" in window) || !targets.length) { document.body.classList.add("mbar-on"); return; }
+    var vis = new Map();
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { vis.set(e.target, e.isIntersecting); });
+      var any = false; vis.forEach(function (v) { if (v) any = true; });
+      document.body.classList.toggle("mbar-on", !any && scrollY > 200);
+    }, { threshold: 0 });
+    targets.forEach(function (t) { vis.set(t, true); io.observe(t); });
+  })();
   (function () {
     var b = document.getElementById("copyAcc"); if (!b) return;
     b.addEventListener("click", function () {
