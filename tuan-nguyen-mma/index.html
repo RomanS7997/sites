@@ -338,6 +338,8 @@ footer.site{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);f
   .mbar .ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none}
   .mbar .ico .brand-ic{width:26px;height:26px;fill:#fff}
   .mbar .ico.wa{background:#25d366}.mbar .ico.zl{background:#0068ff}
+  .mbar{transform:translateY(115%);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+  body.mbar-on .mbar{transform:none;opacity:1;pointer-events:auto}
 }
 
 /* появление при прокрутке */
@@ -953,6 +955,10 @@ footer.site{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);f
   var saved = store("tnmma-lang"), q = (location.search.match(/lang=(\w\w)/) || [])[1], navL = (navigator.language || "en").slice(0, 2);
   setLang(q || saved || (L[navL] ? navL : "en"));
 })();
+</script>
+<script>
+/* нижняя панель на телефоне: прячем, пока видны кнопки обложки или форма записи (не дублируем кнопки) */
+(function(){var T=[document.querySelector(".hero-ctas"),document.getElementById("form")].filter(Boolean);if(!("IntersectionObserver" in window)||!T.length){document.body.classList.add("mbar-on");return}var V=new Map();var io=new IntersectionObserver(function(es){es.forEach(function(e){V.set(e.target,e.isIntersecting)});var a=false;V.forEach(function(v){if(v)a=true});document.body.classList.toggle("mbar-on",!a&&scrollY>200)},{threshold:0});T.forEach(function(t){V.set(t,true);io.observe(t)})})();
 </script>
 </body>
 </html>
