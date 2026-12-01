@@ -102,12 +102,12 @@ section{position:relative}
 .hero::after{content:"";position:absolute;width:70vw;height:70vw;left:-25vw;bottom:-30vw;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(224,38,43,.32),rgba(224,38,43,0) 65%)}
 .ghost-word{position:absolute;right:-2vw;top:16vh;z-index:-1;font:700 clamp(9rem,26vw,24rem)/.8 var(--head);color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.06);pointer-events:none;white-space:nowrap}
 .hero-in{max-width:760px}
-.hero h1{font-size:clamp(3.2rem,8.4vw,7.6rem);line-height:.92;max-width:640px}
-html:lang(vi) .hero h1{line-height:1.06}
+.hero h1{font-size:clamp(3rem,7.2vw,6.6rem);line-height:.98;max-width:none}
+html:lang(vi) .hero h1{line-height:1.12}
 html:lang(ko) .hero h1,html:lang(zh) .hero h1{font-size:clamp(2.6rem,7vw,5.8rem);line-height:1.12}
-.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.1em 0 .06em;margin:-.1em 0 -.06em}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.22em .05em .18em;margin:-.22em -.05em -.18em}
 .hero h1 .w>span{display:inline-block;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
-.hero h1 .grad-text{background:none;color:inherit}
+.hero h1 .grad-text{background:none;color:inherit;white-space:nowrap}
 .hero h1 .grad-text .w>span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes up{to{transform:none}}
 .hero .lead{color:#d8d2cb;margin-top:24px;max-width:580px}
