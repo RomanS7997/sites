@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://romans7997.github.io/sites/phuc-thinh-silver/img/hero.jpg">
 <link rel="icon" type="image/png" href="img/logo-64.png"><link rel="apple-touch-icon" href="img/logo-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
 <!-- иконки: Material Symbols (Google, Apache 2.0), только нужные знаки -->
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0&icon_names=arrow_forward,auto_awesome,build,calendar_month,check_circle,content_copy,diamond,directions,download,edit,expand_more,favorite,link,local_fire_department,location_on,mail,payments,percent,scale,schedule,star,storefront,waving_hand,workspace_premium&display=block" rel="stylesheet">
 <style>
@@ -25,8 +25,8 @@
   --silver:linear-gradient(100deg,#ffffff 0%,#c4c9cf 38%,#f7f7f7 55%,#9ea4ab 100%);
   --head:'Cormorant Garamond',Georgia,serif;--r:22px;--gut:24px;--sec:120px;--gap:24px;--pad:32px}
 @media (max-width:760px){:root{--gut:16px;--sec:80px;--gap:16px;--pad:24px;--r:18px}}
-html:lang(ko){--head:'Noto Serif KR','Cormorant Garamond',serif}
-html:lang(zh){--head:'Noto Serif SC','Cormorant Garamond',serif}
+html:lang(he){--head:'Frank Ruhl Libre','Cormorant Garamond',serif}
+html:lang(he) body{font-family:'Assistant','Inter',sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 'Inter','Noto Sans KR','Noto Sans SC',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
@@ -40,8 +40,8 @@ p{margin:0}
 .brand-ic{width:24px;height:24px;flex:none;fill:currentColor}
 h1,h2,h3{font-family:var(--head);font-weight:600;margin:0;line-height:1.08;letter-spacing:.005em}
 html:lang(vi) :is(h1,h2,h3){line-height:1.2}
-html:lang(ko) :is(h1,h2,h3),html:lang(zh) :is(h1,h2,h3){line-height:1.3;font-weight:700}
-html:lang(ko) body{word-break:keep-all}
+html:lang(he) :is(h1,h2,h3){line-height:1.2;font-weight:700}
+html:lang(de) :is(h1,h2,h3,p,summary,li){-webkit-hyphens:auto;hyphens:auto}
 h2{font-size:clamp(2.3rem,4.6vw,3.6rem)}
 .silver{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kicker{display:flex;align-items:center;gap:12px;margin:0 0 16px;font:600 .76rem/1.3 'Inter',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
@@ -103,7 +103,8 @@ section{position:relative}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
 .hero h1{font-size:clamp(3rem,5.6vw,5.4rem);line-height:1.02}
 html:lang(vi) .hero h1{line-height:1.14}
-html:lang(ko) .hero h1,html:lang(zh) .hero h1{font-size:clamp(2.6rem,5vw,4.4rem);line-height:1.22}
+html:lang(de) .hero h1{line-height:1.14}
+html:lang(he) .hero h1{line-height:1.18}
 .hero h1 .ln{display:block;opacity:0;transform:translateY(28px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;padding-bottom:.04em}
 .hero h1 .ln:nth-child(2){animation-delay:.12s}.hero h1 .ln:nth-child(3){animation-delay:.24s}
 .hero h1 em{font-style:italic;font-weight:600;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.12em}
@@ -139,7 +140,7 @@ html:lang(ko) .hero h1 .ln3,html:lang(zh) .hero h1 .ln3{font-style:normal}
 .band{background:linear-gradient(90deg,#8c1218,#b81d24 50%,#8c1218);color:var(--gold-2);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:0 -2%}
 .mq{display:flex;width:max-content;animation:mq 40s linear infinite}
 .mq span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font:600 italic 1.55rem/1 var(--head);white-space:nowrap}
-html:lang(ko) .mq span,html:lang(zh) .mq span{font-style:normal;font-size:1.3rem}
+html:lang(he) .mq span{font-style:normal}
 .mq span i{width:8px;height:8px;transform:rotate(45deg);background:var(--gold);flex:none}
 @keyframes mq{to{transform:translateX(-50%)}}
 
@@ -370,6 +371,20 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
 .rv-in{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
 .rv-in.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv-in,.fade,.hero h1 .ln{opacity:1;transform:none}}
+/* иврит: справа налево */
+html[dir=rtl] .links{margin-left:0;margin-right:auto}
+@media (max-width:1060px){html[dir=rtl] .nav-end{margin-left:0;margin-right:auto}}
+html[dir=rtl] .lang ul{right:auto;left:0}
+html[dir=rtl] .lang ul button{text-align:right}
+html[dir=rtl] .mq,html[dir=rtl] .rv-rows{direction:ltr}
+html[dir=rtl] .mq span{padding-right:0;padding-left:28px}
+html[dir=rtl] .arw{transform:scaleX(-1)}
+html[dir=rtl] .progress{transform-origin:100% 50%}
+html[dir=rtl] .kicker{letter-spacing:.06em}
+@media (max-width:460px){html[dir=rtl] .hstep{text-align:right}}
+html[dir=rtl] [data-t^="pr"],html[dir=rtl] .big{direction:ltr;unicode-bidi:isolate}
+html:lang(he) .hero h1 em,html:lang(he) .hero h1 .ln3{font-style:normal}
+html[dir=rtl] .hic i{right:auto;left:-4px}
 </style>
 </head>
 <body>
@@ -414,7 +429,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       </ul></div>
       <div class="hero-ctas fade d3">
         <a class="btn btn-main" href="#book"><span class="ms">calendar_month</span><span data-t="cta1">Book a workshop</span></a>
-        <a class="btn btn-line" href="#workshops"><span data-t="cta2">See prices</span><span class="ms">arrow_forward</span></a>
+        <a class="btn btn-line" href="#workshops"><span data-t="cta2">See prices</span><span class="ms arw">arrow_forward</span></a>
       </div>
       <div class="badges fade d3">
         <span class="badge"><span class="ms">star</span><span data-t="b1">5.0 · 110 Google reviews</span></span>
@@ -457,7 +472,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
         <div class="xbody">
           <h3 data-t="c1">Silver ring</h3>
           <ul class="plist"><li><span data-t="r1n">Plain</span><em data-t="hr1">1 h</em><b data-t="pr700">700,000₫</b></li><li><span data-t="r2n">Complex design</span><em data-t="hr3">3 h</em><b data-t="pr1500">1,500,000₫</b></li><li><span data-t="r3n">With a stone (stone included)</span><em data-t="hr3">3 h</em><b data-t="pr1500">1,500,000₫</b></li></ul>
-          <div class="xfoot"><small class="plus" data-t="plus">+ silver by weight</small><a class="btn btn-main" href="#book" data-pick="o1"><span data-t="bookthis">Book this</span><span class="ms">arrow_forward</span></a></div>
+          <div class="xfoot"><small class="plus" data-t="plus">+ silver by weight</small><a class="btn btn-main" href="#book" data-pick="o1"><span data-t="bookthis">Book this</span><span class="ms arw">arrow_forward</span></a></div>
         </div>
       </article>
       <article class="xcard rv-in" style="--d:0.08s">
@@ -465,7 +480,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
         <div class="xbody">
           <h3 data-t="c2">Silver bangle</h3>
           <ul class="plist"><li><span data-t="b1n">Plain</span><em data-t="hr2">2 h</em><b data-t="prk">1,200,000–1,400,000₫</b></li><li><span data-t="b2n">With beads</span><em data-t="hr3">3 h</em><b data-t="pr1800">1,800,000₫</b></li></ul>
-          <div class="xfoot"><small class="plus" data-t="plus">+ silver by weight</small><a class="btn btn-main" href="#book" data-pick="o4"><span data-t="bookthis">Book this</span><span class="ms">arrow_forward</span></a></div>
+          <div class="xfoot"><small class="plus" data-t="plus">+ silver by weight</small><a class="btn btn-main" href="#book" data-pick="o4"><span data-t="bookthis">Book this</span><span class="ms arw">arrow_forward</span></a></div>
         </div>
       </article>
       <article class="xcard rv-in" style="--d:0.16s">
@@ -473,7 +488,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
         <div class="xbody">
           <h3 data-t="c3">Silver pendant</h3>
           <ul class="plist"><li><span data-t="p1n">Plain</span><em data-t="hr1">1 h</em><b data-t="pr700">700,000₫</b></li><li><span data-t="p2n">With stones</span><em data-t="hr3">3 h</em><b data-t="pr1500">1,500,000₫</b></li></ul>
-          <div class="xfoot"><small class="plus" data-t="plus">+ silver by weight</small><a class="btn btn-main" href="#book" data-pick="o6"><span data-t="bookthis">Book this</span><span class="ms">arrow_forward</span></a></div>
+          <div class="xfoot"><small class="plus" data-t="plus">+ silver by weight</small><a class="btn btn-main" href="#book" data-pick="o6"><span data-t="bookthis">Book this</span><span class="ms arw">arrow_forward</span></a></div>
         </div>
       </article>
       <article class="xcard rv-in" style="--d:0.24s">
@@ -481,7 +496,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
         <div class="xbody">
           <h3 data-t="c4">Silver earrings</h3>
           <ul class="plist"><li><span data-t="e1n">Plain pair</span><em data-t="hr2">2 h</em><b data-t="pr1200">1,200,000₫</b></li><li><span data-t="e2n">Pair with stones</span><em data-t="hr3">3 h</em><b data-t="pr1800">1,800,000₫</b></li></ul>
-          <div class="xfoot"><small class="plus" data-t="plus">+ silver by weight</small><a class="btn btn-main" href="#book" data-pick="o8"><span data-t="bookthis">Book this</span><span class="ms">arrow_forward</span></a></div>
+          <div class="xfoot"><small class="plus" data-t="plus">+ silver by weight</small><a class="btn btn-main" href="#book" data-pick="o8"><span data-t="bookthis">Book this</span><span class="ms arw">arrow_forward</span></a></div>
         </div>
       </article>
     </div>
@@ -749,76 +764,8 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       a5q: "Можно сделать гравировку?", a5: "Да: инициалы, дату или сердечко.",
       a6q: "Чините и полируете старые украшения?", a6: "Да, приносите и спросите нас.",
       ft1: "Phúc Thịnh Silver · Мастер-класс по серебру, Хойан", demo: "Демо-версия сайта · сделал Роман, webchoban.com"},
-    ko: {name: "한국어", n1: "공방 클래스", n2: "진행 방법", n3: "사진", n4: "후기", n5: "오시는 길", book: "예약",
-      kicker: "실버 공방 클래스 · 호이안 구시가지", h1a: "직접 만드는", h1b: "은반지", h1c: "은세공 가족 공방에서",
-      lead: "은을 녹이고, 반지 모양을 잡고, 이니셜을 새기고, 반짝일 때까지 광을 내요. 호이안 구시가지 근처 부부가 운영하는 공방: 들러서 디자인을 고르고, 완성한 반지를 끼고 나가세요.",
-      cta1: "클래스 예약", cta2: "가격 보기", b1: "5.0 · 구글 후기 110개", b2: "1시간부터", b3: "92.5 실버",
-      mq: ["녹이기", "모양 잡기", "각인", "광내기", "당일 가져가기", "92.5 실버"],
-      s1: "구글 평점", s2: "구글 후기", s3: "기본 반지 클래스, 1시간", s4: "92.5 실버 1g당",
-      wk: "클래스 · 가격", wh: "만들 작품을 골라보세요", wl: "클래스 비용 + 은값: 92.5 실버 1g당 150,000₫, 완성 후 무게를 재요.",
-      x1: "기본 은반지", x1d: "1시간", tagc: "커플 인기", x1s1: "반지 스타일 고르기", x1s2: "은을 녹이고 모양 잡기", x1s3: "이니셜이나 무늬 각인", x1s4: "광내고 바로 착용",
-      x2: "스톤 반지", x2d: "3시간", x2p: "스톤이 들어간 반지: 장인이 세팅 만드는 법을 하나하나 알려줘요.",
-      x3: "디자인 반지", x3d: "3시간", x3p: "직접 그린 디자인이나 참고 사진을 가져오세요: 넓은 밴드, 무늬, 디테일.",
-      x4: "은 뱅글", x4p: "직접 두드리고 광낸 통은 뱅글.",
-      plus: "+ 은 무게값", bookthis: "이 클래스 예약", also: "펜던트나 귀걸이도 만들고 싶다면 문의하세요.",
-      pk: "가격 계산 방법", ph: "클래스 비용 + 은 무게값", p1h: "클래스 비용",
-      p1p: "작업 시간과 장인의 단계별 지도: 기본 반지 700,000₫, 스톤 · 디자인 반지 1,500,000₫, 뱅글 1,200,000–1,400,000₫.",
-      p2h: "은 무게값", p2p: "92.5 실버 1g당 150,000₫. 완성된 작품의 무게를 재서 들어간 은만큼만 내요.",
-      hk: "진행 방법", hh: "은 알갱이에서 반지까지", h1t: "디자인 선택", h1p: "기본 스타일을 고르거나 원하는 사진을 보여주세요.",
-      h2t: "녹이고 모양 잡기", h2p: "은을 녹여 막대로 만든 뒤 늘리고 구부려 반지를 만들어요.", h3t: "각인", h3p: "이니셜, 기념일, 하트를 새겨요.",
-      h4t: "광내기", h4p: "반짝일 때까지 광을 내고 무게를 재면 완성이에요.",
-      w1t: "가족 공방", w1p: "부부 사장님이 단계마다 도와드려요.", w2t: "예약 없이도 OK", w2p: "그냥 방문해도 되지만, 두 사람 자리를 잡으려면 예약하세요.",
-      w3t: "커플링", w3p: "이니셜을 새긴 커플링, 커플들이 가장 좋아해요.", w4t: "수리 · 광택", w4p: "끼고 있는 은 액세서리 광택과 수리도 해드려요.",
-      gk: "공방 안", gh: "불, 망치, 그리고 은", gl: "호이안 구시가지 근처 공방의 실제 사진.",
-      rk: "후기", rh: "여행자들의 후기", rall: "구글 후기 110개 보기",
-      bk: "예약", bh: "클래스 예약하기", bl: "작품, 날짜, 시간을 고르세요. 모든 정보가 담긴 WhatsApp 메시지가 열리고, 확인 연락을 드려요.",
-      bs1: "작품과 시간 고르기", bs2: "WhatsApp으로 요청 보내기", bs3: "10E Bà Triệu에서 불로 시작하기", walk: "예약 없이 방문해도 돼요. 예약하면 자리를 미리 준비해 둬요.",
-      fn: "이름", fx: "만들 작품", fd: "날짜", ft: "시간", fp: "인원", fno: "메모 (선택)", send: "WhatsApp으로 보내기", or: "또는 메시지:", today: "오늘", tomorrow: "내일",
-      o1: "기본 반지 · 1시간 · 700,000₫ + 은값", o2: "스톤 반지 · 3시간 · 1,500,000₫ + 은값", o3: "디자인 반지 · 3시간 · 1,500,000₫ + 은값",
-      o4: "뱅글 · 1,200,000–1,400,000₫ + 은값", o5: "펜던트 · 귀걸이 · 가격 문의",
-      vk: "오시는 길", vh: "호이안에서 만나요", va: "주소", vg: "가는 방법", vgv: "구시가지에서 걸어서 약 5분.", vo: "영업시간", vov: "매일 9:00–19:00", dir: "길찾기",
-      qk: "자주 묻는 질문", qh: "방문 전에", a1q: "예약이 필요한가요?", a1: "그냥 와도 돼요. 커플이나 단체라면 자리를 준비할 수 있게 예약을 추천해요.",
-      a2q: "가격은 어떻게 계산하나요?", a2: "클래스 비용 + 은값: 92.5 실버 1g당 150,000₫, 완성 후 무게를 재요.",
-      a3q: "얼마나 걸리나요?", a3: "기본 반지 약 1시간, 스톤 · 디자인 반지 약 3시간이에요.",
-      a4q: "당일 가져갈 수 있나요?", a4: "네. 완성한 작품을 바로 가져가요.",
-      a5q: "각인할 수 있나요?", a5: "네: 이니셜, 날짜, 하트 모두 가능해요.",
-      a6q: "오래된 은 액세서리 수리 · 광택도 되나요?", a6: "네, 가져와서 문의하세요.",
-      ft1: "Phúc Thịnh Silver · 실버 공방 클래스, 호이안", demo: "데모 웹사이트 · 제작 Roman, webchoban.com"},
-    zh: {name: "中文", n1: "手作课程", n2: "流程", n3: "图片", n4: "评价", n5: "交通", book: "预约",
-      kicker: "银饰手作课 · 会安古镇", h1a: "亲手打造", h1b: "一枚银戒", h1c: "在银匠之家",
-      lead: "熔化银料、弯出戒圈、敲上名字缩写，再抛光到闪闪发亮。会安古镇附近的夫妻银饰工坊：走进来，选好款式，戴着自己做的戒指离开。",
-      cta1: "预约课程", cta2: "查看价格", b1: "5.0 · 谷歌评价 110 条", b2: "最快 1 小时", b3: "92.5 纯银",
-      mq: ["熔银", "塑形", "刻字", "抛光", "当天带走", "92.5 纯银"],
-      s1: "谷歌评分", s2: "谷歌评价", s3: "素圈戒指课，1 小时", s4: "每克 92.5 银",
-      wk: "课程与价格", wh: "选择你想做的饰品", wl: "课程费 + 银料费：92.5 银每克 150,000₫，完成后称重计价。",
-      x1: "素圈银戒", x1d: "1 小时", tagc: "情侣热门", x1s1: "选择戒指款式", x1s2: "熔银并塑形", x1s3: "敲上字母或花纹", x1s4: "抛光后直接戴上",
-      x2: "镶石戒指", x2d: "3 小时", x2p: "带宝石的戒指：银匠一步步教你做镶座、固定宝石。",
-      x3: "复杂款戒指", x3d: "3 小时", x3p: "带上自己的设计或参考图：宽版、花纹、细节都可以。",
-      x4: "银手镯", x4p: "亲手锻打、抛光的实心银手镯。",
-      plus: "+ 按克计银料", bookthis: "预约此项", also: "想做吊坠或耳环？欢迎询问。",
-      pk: "价格怎么算", ph: "课程费 + 按重量计银料", p1h: "课程费",
-      p1p: "制作时间和银匠的全程指导：素圈戒指 700,000₫，镶石或复杂款 1,500,000₫，手镯 1,200,000–1,400,000₫。",
-      p2h: "银料按重量", p2p: "92.5 银每克 150,000₫。作品完成后称重，只付作品里用到的银。",
-      hk: "流程", hh: "从银粒到戒指", h1t: "选款", h1p: "选择现有款式，或给我们看你喜欢的图片。",
-      h2t: "熔银塑形", h2p: "把银熔成银条，再压延、弯成戒圈。", h3t: "刻字", h3p: "敲上名字缩写、纪念日或爱心。",
-      h4t: "抛光", h4p: "抛光到发亮，称重后就是你的了。",
-      w1t: "家庭工坊", w1p: "夫妻店主一步步带你完成。", w2t: "可直接到店", w2p: "无需预约也可以来；提前预约可为两人留好位置。",
-      w3t: "情侣对戒", w3p: "刻上名字缩写的对戒，情侣们最爱。", w4t: "维修与抛光", w4p: "也可以帮你抛光、修理正在戴的银饰。",
-      gk: "工坊内部", gh: "火焰、锤子和银", gl: "会安古镇附近工坊的真实照片。",
-      rk: "评价", rh: "旅行者的好评", rall: "查看谷歌上的 110 条评价",
-      bk: "预约", bh: "预约手作课", bl: "选择饰品、日期和时间。将打开包含完整信息的 WhatsApp 消息，我们会与你确认。",
-      bs1: "选择饰品和时间", bs2: "通过 WhatsApp 发送预约", bs3: "来到 10E Bà Triệu，从火焰开始", walk: "无需预约也可直接到店。提前预约可为你留好位置。",
-      fn: "你的名字", fx: "想做的饰品", fd: "日期", ft: "时间", fp: "人数", fno: "备注（选填）", send: "通过 WhatsApp 发送", or: "或通过以下方式联系", today: "今天", tomorrow: "明天",
-      o1: "素圈戒指 · 1 小时 · 700,000₫ + 银料", o2: "镶石戒指 · 3 小时 · 1,500,000₫ + 银料", o3: "复杂款戒指 · 3 小时 · 1,500,000₫ + 银料",
-      o4: "银手镯 · 1,200,000–1,400,000₫ + 银料", o5: "吊坠、耳环 · 询价",
-      vk: "交通", vh: "会安见", va: "地址", vg: "怎么去", vgv: "从古镇步行约 5 分钟。", vo: "营业时间", vov: "每天 9:00–19:00", dir: "导航",
-      qk: "常见问题", qh: "来之前", a1q: "需要预约吗？", a1: "可以直接到店。情侣或多人前来，建议提前预约，以便为你们准备好位置。",
-      a2q: "价格怎么算？", a2: "课程费加银料费：92.5 银每克 150,000₫，完成后称重。",
-      a3q: "需要多长时间？", a3: "素圈戒指约 1 小时，镶石或复杂款约 3 小时。",
-      a4q: "当天能带走吗？", a4: "可以。做好就能直接戴走。",
-      a5q: "可以刻字吗？", a5: "可以：名字缩写、日期或爱心。",
-      a6q: "能修理、抛光旧银饰吗？", a6: "可以，带来问我们就好。",
-      ft1: "Phúc Thịnh Silver · 银饰手作课，会安", demo: "演示网站 · 由 Roman 制作，webchoban.com"}
+    de: {"name": "Deutsch", "n1": "Workshops", "n2": "Ablauf", "n3": "Galerie", "n4": "Bewertungen", "n5": "Anfahrt", "book": "Buchen", "kicker": "Silberschmiede-Kurs · Altstadt Hội An", "h1a": "Ihr eigener", "h1b": "Silberring", "h1c": "bei einer Silberschmied-Familie", "hlead": "Bei Phúc Thịnh Silver können Sie:", "cm1t": "Reines Silber schmelzen und gießen", "cm2t": "Einen Namen oder ein Lieblingsmotiv eingravieren", "cm3t": "Frei gestalten: ein Schmuckstück, das Sie selbst machen", "hp4": "Kostenlose Politur für Ihren alten Silberschmuck", "hp5": "10 % Rabatt, wenn Sie ein weiteres Stück in der Werkstatt kaufen", "cta1": "Workshop buchen", "cta2": "Preise ansehen", "b1": "5,0 · 110 Google-Bewertungen", "b2": "Ab 1 Stunde", "b3": "Sterlingsilber 92.5", "mq": ["Schmelzen", "Formen", "Gravieren", "Polieren", "Mitnehmen", "Sterlingsilber 92.5"], "r50": "5,0", "s1": "Google-Bewertung", "s2": "Google-Bewertungen", "s3": "glatter Ring oder Anhänger, 1 Stunde", "s4": "pro Gramm Silber 92.5", "pr700": "700.000 ₫", "pr150": "150.000 ₫", "pr1500": "1.500.000 ₫", "prk": "1.200.000–1.400.000 ₫", "pr1800": "1.800.000 ₫", "pr1200": "1.200.000 ₫", "wk": "Workshops & Preise", "wh": "Wählen Sie Ihr Schmuckstück", "wl": "Workshopgebühr plus das verwendete Silber: Sterlingsilber 92.5 zu 150.000 ₫ pro Gramm, gewogen, wenn Ihr Stück fertig ist.", "tagc": "Beliebt bei Paaren", "c1": "Silberring", "r1n": "Glatt", "r2n": "Aufwendiges Design", "r3n": "Mit Stein (Stein inklusive)", "hr1": "1 Std.", "hr2": "2 Std.", "hr3": "3 Std.", "plus": "+ Silber nach Gewicht", "bookthis": "Dieses buchen", "c2": "Silberarmreif", "b1n": "Glatt", "b2n": "Mit Perlen", "c3": "Silberanhänger", "p1n": "Glatt", "p2n": "Mit Steinen", "c4": "Silberohrringe", "e1n": "Glattes Paar", "e2n": "Paar mit Steinen", "ex1": "Vergoldung 24 K: 200.000 ₫ für Ring oder Anhänger, 300.000 ₫ für Armreif oder Ohrringe", "ex2": "10 % Rabatt, wenn Sie ein weiteres Stück in der Werkstatt kaufen", "ex3": "Silberketten gibt es fertig zu kaufen (eine Anfertigung dauert 3–4 Tage)", "pk": "So entsteht der Preis", "ph": "Workshopgebühr + Silber nach Gewicht", "p1h": "Workshopgebühr", "p1p": "Ihre Zeit an der Werkbank und die Anleitung des Silberschmieds bei jedem Schritt: Ringe und Anhänger ab 700.000 ₫, Armreifen ab 1.200.000 ₫, Ohrringe ab 1.200.000 ₫ pro Paar.", "p2h": "Silber nach Gewicht", "p2p": "Sterlingsilber 92.5 zu 150.000 ₫ pro Gramm. Ihr Stück wird am Ende gewogen, Sie zahlen also nur das Silber, das darin steckt.", "hk": "Ablauf", "hh": "Vom Silberkorn zu Ihrem Ring", "h1t": "Auswählen", "h1p": "Wählen Sie einen Ringstil oder zeigen Sie ein Foto, das Ihnen gefällt.", "h2t": "Schmelzen & formen", "h2p": "Das Silber wird zu einem Barren geschmolzen, dann gewalzt und zum Ring gebogen.", "h3t": "Gravieren", "h3p": "Prägen Sie Ihre Initialen, ein Datum oder ein kleines Herz ein.", "h4t": "Polieren & tragen", "h4p": "Polieren, bis es glänzt, wiegen, und es gehört Ihnen.", "w1t": "Eine Familienwerkstatt", "w1p": "Geführt von einem Ehepaar, das Sie bei jedem Schritt begleitet.", "w2t": "Spontan oder mit Buchung", "w2p": "Spontane Besuche sind willkommen; buchen Sie vorab, um einen Platz für zwei zu sichern.", "w3t": "Partnerringe", "w3p": "Passende Ringe mit Ihren Initialen: ein Favorit bei Paaren.", "w4t": "Reparatur & Politur", "w4p": "Kostenlose Politur für Ihren eigenen Silberschmuck, auch Reparaturen.", "mk": "Ein Kurs im Video", "mh": "Vom Feuer zum fertigen Ring", "ml": "Ein kurzer Film aus der Werkstatt: Silber schmelzen, walzen, prägen und polieren, mit Gästen aus aller Welt.", "gk": "In der Werkstatt", "gh": "Feuer, Hämmer und Silber", "gl": "Echte Fotos aus der Werkstatt nahe der Altstadt von Hội An.", "rk": "Bewertungen", "rh": "Von Reisenden geliebt", "rall": "Alle 110 Bewertungen auf Google", "bk": "Buchung", "bh": "Buchen Sie Ihren Workshop", "bl": "Wählen Sie Schmuckstück, Tag und Uhrzeit. Ihre Anfrage öffnet sich in WhatsApp mit allen Details, und wir bestätigen.", "bs1": "Schmuckstück und Uhrzeit wählen", "bs2": "Anfrage per WhatsApp senden", "bs3": "Zur 10E Bà Triệu kommen und mit dem Feuer beginnen", "walk": "Spontane Besuche sind willkommen. Mit Buchung steht ein Platz für Sie bereit.", "dh": "Anzahlung: 10 USD pro Person", "dp": "Scannen Sie den QR-Code in Ihrer Banking-App, um Ihren Platz zu sichern. Die Anzahlung wird von der Workshopgebühr abgezogen.", "dbank": "Bank", "dacc": "Konto", "dname": "Name", "dsave": "QR speichern", "dcopy": "Kontonummer kopieren", "dcopied": "Kontonummer kopiert", "dtip": "Am Handy? Speichern Sie den QR-Code und öffnen Sie ihn in Ihrer Banking-App über „Aus Galerie scannen“.", "fn": "Ihr Name", "fc": "WhatsApp, Zalo oder E-Mail", "fx": "Schmuckstück", "fd": "Tag", "ft": "Uhrzeit", "fp": "Personen", "fno": "Notiz (optional)", "send": "Per WhatsApp senden", "sendlive": "Buchungsanfrage senden", "sending": "Wird gesendet…", "okh": "Anfrage gesendet!", "okp": "Wir bestätigen bald per WhatsApp oder Zalo. Um Ihren Platz zu sichern, überweisen Sie die Anzahlung von 10 USD pro Person mit dem BIDV-QR-Code auf dieser Seite.", "or": "oder schreiben Sie uns auf", "today": "Heute", "tomorrow": "Morgen", "o1": "Glatter Ring · 1 Std. · 700.000 ₫", "o2": "Ring mit aufwendigem Design · 3 Std. · 1.500.000 ₫", "o3": "Ring mit Stein · 3 Std. · 1.500.000 ₫", "o4": "Glatter Armreif · 2 Std. · 1.200.000–1.400.000 ₫", "o5": "Armreif mit Perlen · 3 Std. · 1.800.000 ₫", "o6": "Glatter Anhänger · 1 Std. · 700.000 ₫", "o7": "Anhänger mit Steinen · 3 Std. · 1.500.000 ₫", "o8": "Glatte Ohrringe (Paar) · 2 Std. · 1.200.000 ₫", "o9": "Ohrringe mit Steinen (Paar) · 3 Std. · 1.800.000 ₫", "vk": "Anfahrt", "vh": "Besuchen Sie uns in Hội An", "va": "Adresse", "vg": "So kommen Sie hin", "vgv": "Etwa 5 Minuten zu Fuß von der Altstadt.", "vo": "Öffnungszeiten", "vov": "Täglich 9:00–19:00", "vm": "E-Mail", "dir": "Route", "qk": "Fragen", "qh": "Bevor Sie kommen", "a1q": "Muss ich buchen?", "a1": "Spontane Besuche sind willkommen. Wenn Sie zu zweit oder als Gruppe kommen, buchen Sie vorab, damit ein Platz bereitsteht.", "a8q": "Können Kinder mitmachen?", "a8": "Ja, Kinder ab 8 Jahren können ihr eigenes Schmuckstück machen.", "a2q": "Wie wird der Preis berechnet?", "a2": "Workshopgebühr plus Silber: Sterlingsilber 92.5 zu 150.000 ₫ pro Gramm, gewogen, wenn Ihr Stück fertig ist.", "a3q": "Wie lange dauert es?", "a3": "Ringe, Anhänger und Ohrringe 1–3 Stunden, Armreifen 2–3 Stunden, je nach Design.", "a4q": "Kann ich es am selben Tag mitnehmen?", "a4": "Ja. Sie gehen mit Ihrem fertigen Schmuckstück nach Hause.", "a5q": "Kann ich eine Gravur machen?", "a5": "Ja: Initialen, ein Datum oder ein kleines Herz.", "a7q": "Kann ich es vergolden lassen?", "a7": "Ja, Vergoldung 24 K: 200.000 ₫ für Ring oder Anhänger, 300.000 ₫ für Armreif oder Ohrringe.", "a6q": "Reparieren oder polieren Sie alten Schmuck?", "a6": "Ja: Die Politur Ihres alten Silbers ist kostenlos, und für Reparaturen bringen Sie es einfach vorbei und fragen uns.", "ft1": "Phúc Thịnh Silver · Silberschmiede-Kurs, Hội An", "demo": "Demo-Website · erstellt von Roman, webchoban.com"},
+    he: {"name": "עברית", "n1": "סדנאות", "n2": "איך זה עובד", "n3": "גלריה", "n4": "ביקורות", "n5": "הגעה", "book": "הזמנה", "kicker": "סדנת צורפות כסף · העיר העתיקה של הוי אן", "h1a": "הכינו בעצמכם", "h1b": "טבעת כסף", "h1c": "אצל משפחת צורפים", "hlead": "ב-Phúc Thịnh Silver תוכלו:", "cm1t": "להתיך ולצקת כסף טהור", "cm2t": "לחרוט שם או ציור שאתם אוהבים", "cm3t": "ליצור בחופשיות תכשיט שתכינו בעצמכם", "hp4": "ליטוש חינם לתכשיטי הכסף הישנים שלכם", "hp5": "10% הנחה בקניית תכשיט נוסף בסדנה", "cta1": "להזמנת סדנה", "cta2": "למחירים", "b1": "5.0 · 110 ביקורות בגוגל", "b2": "החל משעה", "b3": "כסף סטרלינג 92.5", "mq": ["התכה", "עיצוב", "חריטה", "ליטוש", "לוקחים הביתה", "כסף סטרלינג 92.5"], "s1": "דירוג בגוגל", "s2": "ביקורות בגוגל", "s3": "טבעת חלקה או תליון, שעה אחת", "s4": "לגרם כסף 92.5", "wk": "סדנאות ומחירים", "wh": "בחרו את התכשיט שלכם", "wl": "מחיר הסדנה ועוד הכסף שבשימוש: כסף סטרלינג 92.5 ב-150,000 ₫ לגרם, נשקל כשהתכשיט מוכן.", "tagc": "אהוב על זוגות", "c1": "טבעת כסף", "r1n": "חלקה", "r2n": "עיצוב מורכב", "r3n": "עם אבן (האבן כלולה)", "hr1": "שעה", "hr2": "שעתיים", "hr3": "3 שעות", "plus": "+ כסף לפי משקל", "bookthis": "להזמנה", "c2": "צמיד כסף", "b1n": "חלק", "b2n": "עם חרוזים", "c3": "תליון כסף", "p1n": "חלק", "p2n": "עם אבנים", "c4": "עגילי כסף", "e1n": "זוג חלק", "e2n": "זוג עם אבנים", "ex1": "ציפוי זהב 24K: ‏200,000 ₫ לטבעת או לתליון, 300,000 ₫ לצמיד או לעגילים", "ex2": "10% הנחה בקניית תכשיט נוסף בסדנה", "ex3": "שרשראות כסף נמכרות מוכנות (הכנת שרשרת לוקחת ⁦3–4⁩ ימים)", "pk": "איך נקבע המחיר", "ph": "מחיר הסדנה + כסף לפי משקל", "p1h": "מחיר הסדנה", "p1p": "הזמן שלכם ליד שולחן העבודה והדרכה של הצורף בכל שלב: טבעות ותליונים מ-700,000 ₫, צמידים מ-1,200,000 ₫, עגילים מ-1,200,000 ₫ לזוג.", "p2h": "כסף לפי משקל", "p2p": "כסף סטרלינג 92.5 ב-150,000 ₫ לגרם. התכשיט נשקל כשהוא מוכן, כך שמשלמים רק על הכסף שבו.", "hk": "איך זה עובד", "hh": "מגרגר כסף לטבעת שלכם", "h1t": "בוחרים", "h1p": "בוחרים סגנון טבעת, או מראים תמונה של מה שאוהבים.", "h2t": "מתיכים ומעצבים", "h2p": "מתיכים את הכסף למטיל, ואז מרדדים ומכופפים אותו לטבעת.", "h3t": "חורטים", "h3p": "מטביעים ראשי תיבות, תאריך או לב קטן.", "h4t": "מלטשים ועונדים", "h4p": "מלטשים עד שהתכשיט נוצץ, שוקלים, והוא שלכם.", "w1t": "סדנה משפחתית", "w1p": "זוג נשוי מנהל את הסדנה ומלווה אתכם בכל שלב.", "w2t": "בלי הזמנה או עם הזמנה", "w2p": "אפשר להגיע בלי הזמנה; הזמינו מראש כדי לשמור מקום לשניים.", "w3t": "טבעות זוגיות", "w3p": "טבעות תואמות עם ראשי התיבות שלכם: האהובות על זוגות.", "w4t": "תיקון וליטוש", "w4p": "ליטוש חינם לתכשיטי הכסף שלכם, וגם תיקונים.", "mk": "צפו בסדנה", "mh": "מהאש לטבעת מוכנה", "ml": "סרטון קצר מהסדנה: התכת הכסף, רידוד, הטבעה וליטוש, עם אורחים מכל העולם.", "gk": "בתוך הסדנה", "gh": "אש, פטישים וכסף", "gl": "תמונות אמיתיות מהסדנה ליד העיר העתיקה של הוי אן.", "rk": "ביקורות", "rh": "מטיילים אוהבים אותנו", "rall": "כל 110 הביקורות בגוגל", "bk": "הזמנה", "bh": "הזמינו סדנה", "bl": "בחרו תכשיט, יום ושעה. הבקשה תיפתח בוואטסאפ עם כל הפרטים, ואנחנו נאשר.", "bs1": "בוחרים תכשיט ושעה", "bs2": "שולחים את הבקשה בוואטסאפ", "bs3": "מגיעים ל-10E Bà Triệu ומתחילים באש", "walk": "אפשר להגיע בלי הזמנה. עם הזמנה, מקום כבר מחכה לכם.", "dh": "מקדמה: 10 דולר לאדם", "dp": "סרקו את קוד ה-QR באפליקציית הבנק כדי לשמור מקום. המקדמה מקוזזת ממחיר הסדנה.", "dbank": "בנק", "dacc": "חשבון", "dname": "שם", "dsave": "שמירת QR", "dcopy": "העתקת מספר החשבון", "dcopied": "מספר החשבון הועתק", "dtip": "גולשים בטלפון? שמרו את ה-QR ופתחו אותו באפליקציית הבנק דרך \"סריקה מהגלריה\".", "fn": "השם שלכם", "fc": "וואטסאפ, Zalo או מייל", "fx": "תכשיט", "fd": "יום", "ft": "שעה", "fp": "מספר אנשים", "fno": "הערה (לא חובה)", "send": "שליחה בוואטסאפ", "sendlive": "שליחת בקשת הזמנה", "sending": "שולחים…", "okh": "הבקשה נשלחה!", "okp": "נאשר בקרוב בוואטסאפ או ב-Zalo. כדי לשמור מקום, העבירו מקדמה של 10 דולר לאדם דרך קוד ה-QR של BIDV בעמוד הזה.", "or": "או כתבו לנו ב", "today": "היום", "tomorrow": "מחר", "o1": "טבעת חלקה · שעה · 700,000 ₫", "o2": "טבעת בעיצוב מורכב · 3 שעות · 1,500,000 ₫", "o3": "טבעת עם אבן · 3 שעות · 1,500,000 ₫", "o4": "צמיד חלק · שעתיים · ⁦1,200,000–1,400,000⁩ ₫", "o5": "צמיד עם חרוזים · 3 שעות · 1,800,000 ₫", "o6": "תליון חלק · שעה · 700,000 ₫", "o7": "תליון עם אבנים · 3 שעות · 1,500,000 ₫", "o8": "עגילים חלקים (זוג) · שעתיים · 1,200,000 ₫", "o9": "עגילים עם אבנים (זוג) · 3 שעות · 1,800,000 ₫", "vk": "הגעה", "vh": "מחכים לכם בהוי אן", "va": "כתובת", "vg": "איך מגיעים", "vgv": "כ-5 דקות הליכה מהעיר העתיקה.", "vo": "שעות פתיחה", "vov": "פתוח כל יום ⁦9:00–19:00⁩", "vm": "מייל", "dir": "ניווט", "qk": "שאלות", "qh": "לפני שמגיעים", "a1q": "צריך להזמין מראש?", "a1": "אפשר להגיע בלי הזמנה. אם אתם מגיעים כזוג או כקבוצה, הזמינו מראש כדי שמקום יחכה לכם.", "a8q": "ילדים יכולים להשתתף?", "a8": "כן, ילדים מגיל 8 יכולים להכין תכשיט משלהם.", "a2q": "איך מחושב המחיר?", "a2": "מחיר הסדנה ועוד הכסף: כסף סטרלינג 92.5 ב-150,000 ₫ לגרם, נשקל כשהתכשיט מוכן.", "a3q": "כמה זמן זה לוקח?", "a3": "טבעות, תליונים ועגילים ⁦1–3⁩ שעות, צמידים ⁦2–3⁩ שעות, תלוי בעיצוב.", "a4q": "אפשר לקחת הביתה באותו יום?", "a4": "כן. יוצאים מהסדנה עם התכשיט המוכן.", "a5q": "אפשר לחרוט?", "a5": "כן: ראשי תיבות, תאריך או לב קטן.", "a7q": "אפשר לצפות בזהב?", "a7": "כן, ציפוי זהב 24K: ‏200,000 ₫ לטבעת או לתליון, 300,000 ₫ לצמיד או לעגילים.", "a6q": "מתקנים או מלטשים תכשיטים ישנים?", "a6": "כן: ליטוש כסף ישן בחינם, ולתיקונים פשוט הביאו את התכשיט ושאלו אותנו.", "ft1": "Phúc Thịnh Silver · סדנת צורפות כסף, הוי אן", "demo": "אתר הדגמה · נבנה על ידי Roman, webchoban.com"}
   };
   var ADD = {
     vi: {mk: "Xem một buổi workshop", mh: "Từ ngọn lửa đến chiếc nhẫn", ml: "Video ngắn từ xưởng: nấu bạc, cán, dập chữ, đánh bóng, cùng du khách từ khắp nơi.", vm: "Email", c1: "Nhẫn bạc", r1n: "Nhẫn trơn", r2n: "Nhẫn kiểu khó", r3n: "Nhẫn đính đá (đã gồm đá)", c2: "Kiềng tay bạc", b1n: "Kiềng trơn", b2n: "Kiềng có hạt",
@@ -840,27 +787,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       a8q: "Можно прийти с детьми?", a8: "Да, дети с 8 лет могут сами сделать украшение.",
       a7q: "Можно покрыть золотом?", a7: "Да, позолота 24K: 200 000 ₫ за кольцо или кулон, 300 000 ₫ за браслет или серьги.",
       o1: "Гладкое кольцо · 1 ч · 700 000 ₫", o2: "Кольцо сложной формы · 3 ч · 1 500 000 ₫", o3: "Кольцо с камнем · 3 ч · 1 500 000 ₫", o4: "Гладкий браслет · 2 ч · 1 200 000–1 400 000 ₫",
-      o5: "Браслет с бусинами · 3 ч · 1 800 000 ₫", o6: "Гладкий кулон · 1 ч · 700 000 ₫", o7: "Кулон с камнями · 3 ч · 1 500 000 ₫", o8: "Серьги гладкие (пара) · 2 ч · 1 200 000 ₫", o9: "Серьги с камнями (пара) · 3 ч · 1 800 000 ₫"},
-    ko: {mk: "클래스 미리 보기", mh: "불에서 완성된 반지까지", ml: "공방의 짧은 영상: 은 녹이기, 압연, 각인, 광내기, 세계 각국에서 온 손님들.", vm: "이메일", c1: "은반지", r1n: "기본", r2n: "디자인", r3n: "스톤 (스톤 포함)", c2: "은 뱅글", b1n: "기본", b2n: "비즈 장식",
-      c3: "은 펜던트", p1n: "기본", p2n: "스톤 장식", c4: "은 귀걸이", e1n: "기본 한 쌍", e2n: "스톤 한 쌍",
-      hr1: "1시간", hr2: "2시간", hr3: "3시간", hr0: "",
-      ex1: "24K 금도금: 반지 · 펜던트 200,000₫, 뱅글 · 귀걸이 300,000₫", ex2: "두 번째 작품 10% 할인", ex3: "은 체인은 완제품으로 판매해요 (제작은 3–4일 소요)",
-      p1p: "작업 시간과 장인의 단계별 지도: 반지 · 펜던트 700,000₫부터, 뱅글 1,200,000₫부터, 귀걸이 한 쌍 1,200,000₫부터.",
-      s3: "기본 반지 · 펜던트, 1시간", a3: "반지 · 펜던트 · 귀걸이는 1–3시간, 뱅글은 2–3시간 걸려요 (디자인에 따라).",
-      a8q: "아이도 참여할 수 있나요?", a8: "네, 8세 이상 어린이는 직접 만들 수 있어요.",
-      a7q: "금도금도 되나요?", a7: "네, 24K 금도금: 반지 · 펜던트 200,000₫, 뱅글 · 귀걸이 300,000₫.",
-      o1: "기본 반지 · 1시간 · 700,000₫", o2: "디자인 반지 · 3시간 · 1,500,000₫", o3: "스톤 반지 · 3시간 · 1,500,000₫", o4: "기본 뱅글 · 2시간 · 1,200,000–1,400,000₫",
-      o5: "비즈 뱅글 · 3시간 · 1,800,000₫", o6: "기본 펜던트 · 1시간 · 700,000₫", o7: "스톤 펜던트 · 3시간 · 1,500,000₫", o8: "기본 귀걸이 (한 쌍) · 2시간 · 1,200,000₫", o9: "스톤 귀걸이 (한 쌍) · 3시간 · 1,800,000₫"},
-    zh: {mk: "看看课程现场", mh: "从火焰到成品戒指", ml: "工坊短片：熔银、压延、刻字、抛光，来自世界各地的客人。", vm: "邮箱", c1: "银戒指", r1n: "素圈", r2n: "复杂款", r3n: "镶石款（含宝石）", c2: "银手镯", b1n: "素款", b2n: "串珠款",
-      c3: "银吊坠", p1n: "素款", p2n: "镶石款", c4: "银耳环", e1n: "素款一对", e2n: "镶石一对",
-      hr1: "1 小时", hr2: "2 小时", hr3: "3 小时", hr0: "",
-      ex1: "24K 镀金：戒指或吊坠 200,000₫，手镯或耳环 300,000₫", ex2: "第二件作品九折", ex3: "银项链链条为现成出售（定制需 3–4 天）",
-      p1p: "制作时间和银匠的全程指导：戒指和吊坠 700,000₫ 起，手镯 1,200,000₫ 起，耳环每对 1,200,000₫ 起。",
-      s3: "素圈戒指或吊坠，1 小时", a3: "戒指、吊坠和耳环 1–3 小时，手镯 2–3 小时，视款式而定。",
-      a8q: "孩子可以参加吗？", a8: "可以，8 岁以上的孩子可以亲手制作。",
-      a7q: "可以镀金吗？", a7: "可以，24K 镀金：戒指或吊坠 200,000₫，手镯或耳环 300,000₫。",
-      o1: "素圈戒指 · 1 小时 · 700,000₫", o2: "复杂款戒指 · 3 小时 · 1,500,000₫", o3: "镶石戒指 · 3 小时 · 1,500,000₫", o4: "素款手镯 · 2 小时 · 1,200,000–1,400,000₫",
-      o5: "串珠手镯 · 3 小时 · 1,800,000₫", o6: "素款吊坠 · 1 小时 · 700,000₫", o7: "镶石吊坠 · 3 小时 · 1,500,000₫", o8: "素款耳环（一对）· 2 小时 · 1,200,000₫", o9: "镶石耳环（一对）· 3 小时 · 1,800,000₫"}
+      o5: "Браслет с бусинами · 3 ч · 1 800 000 ₫", o6: "Гладкий кулон · 1 ч · 700 000 ₫", o7: "Кулон с камнями · 3 ч · 1 500 000 ₫", o8: "Серьги гладкие (пара) · 2 ч · 1 200 000 ₫", o9: "Серьги с камнями (пара) · 3 ч · 1 800 000 ₫"}
   };
   Object.keys(ADD).forEach(function (k) { Object.assign(L[k], ADD[k]); });
   // 01.12 вечер: слова хозяйки «Đến với Phúc Thịnh silver» — vi дословно, остальные языки переводом
@@ -868,14 +795,10 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
     vi: {dsave: "Lưu mã QR", dcopy: "Sao chép số tài khoản", dcopied: "Đã sao chép số tài khoản", dtip: "Đang xem trên điện thoại? Lưu mã QR rồi mở app ngân hàng, chọn quét ảnh QR từ thư viện.", dh: "Đặt cọc: 10 USD mỗi khách", dp: "Quét mã QR bằng app ngân hàng để giữ chỗ. Tiền cọc được trừ vào tiền workshop.", dbank: "Ngân hàng", dacc: "Số tài khoản", dname: "Chủ tài khoản", hp4: "Đánh bóng sản phẩm cũ của bạn miễn phí", hp5: "Mua thêm 1 sản phẩm tại xưởng được giảm 10%", ex2: "Mua thêm 1 sản phẩm tại xưởng được giảm 10%", w4p: "Đánh bóng miễn phí đồ bạc cũ của bạn, sửa khi cần.", a6: "Có: đánh bóng đồ bạc cũ miễn phí; muốn sửa thì bạn mang tới và hỏi chúng tôi.", hlead: "Đến với Phúc Thịnh Silver, bạn được:", cm1t: "Trải nghiệm nấu, đúc bạc nguyên chất", cm1p: "Lửa, nồi nấu và bạc hạt ngay trên bàn làm việc của bạn.",
       cm2t: "Khắc tên và hình ảnh mình yêu thích", cm2p: "Chữ cái, ngày kỷ niệm, hình nhỏ: tự tay đóng lên bạc.", cm3t: "Thoả sức đam mê sáng tạo với sản phẩm tự làm", cm3p: "Mẫu của riêng bạn, tự tay làm từ đầu đến cuối."},
     ru: {dsave: "Сохранить QR", dcopy: "Скопировать номер счёта", dcopied: "Номер счёта скопирован", dtip: "Смотрите с телефона? Сохраните QR и откройте его в приложении банка через «сканировать из галереи».", dh: "Задаток: 10 USD с человека", dp: "Отсканируйте QR в приложении банка, чтобы закрепить место. Задаток вычитается из стоимости занятия.", dbank: "Банк", dacc: "Счёт", dname: "Получатель", hp4: "Бесплатно отполируем ваши старые украшения", hp5: "Скидка 10% на ещё одно изделие из мастерской", ex2: "Скидка 10% на ещё одно изделие из мастерской", w4p: "Бесплатно отполируют серебро, которое вы носите, и починят, если нужно.", a6: "Да: полировка старого серебра бесплатно, а с ремонтом приносите и спросите нас.", hlead: "В Phúc Thịnh Silver вы:", cm1t: "Плавите и отливаете чистое серебро", cm1p: "Огонь, тигель и серебряные гранулы прямо на вашем столе.",
-      cm2t: "Гравируете имя и любимый рисунок", cm2p: "Инициалы, дату, маленький символ: выбиваете на серебре своей рукой.", cm3t: "Творите сколько хочется и делаете вещь сами", cm3p: "Свой дизайн, от начала до конца вашими руками."},
-    ko: {dsave: "QR 저장", dcopy: "계좌번호 복사", dcopied: "계좌번호가 복사됐어요", dtip: "휴대폰으로 보고 계신가요? QR을 저장한 뒤 은행 앱에서 사진으로 스캔하세요.", dh: "예약금: 1인 10 USD", dp: "은행 앱으로 QR을 스캔하면 자리가 확보돼요. 예약금은 클래스 비용에서 차감돼요.", dbank: "은행", dacc: "계좌번호", dname: "예금주", hp4: "가지고 계신 은 액세서리 무료 광택", hp5: "공방에서 하나 더 구매하면 10% 할인", ex2: "공방에서 하나 더 구매하면 10% 할인", w4p: "가지고 계신 은 액세서리 무료 광택, 수리도 해드려요.", a6: "네: 오래된 은 액세서리 광택은 무료이고, 수리는 가져와서 문의하세요.", hlead: "Phúc Thịnh Silver에서는:", cm1t: "순은을 직접 녹이고 주조해요", cm1p: "불꽃과 도가니, 은 알갱이가 바로 내 작업대 위에.",
-      cm2t: "이름과 좋아하는 그림을 새겨요", cm2p: "이니셜, 기념일, 작은 심볼을 손으로 직접 새겨요.", cm3t: "마음껏 창작하고 직접 만들어요", cm3p: "처음부터 끝까지 내 손으로 만드는 나만의 디자인."},
-    zh: {dsave: "保存二维码", dcopy: "复制账号", dcopied: "账号已复制", dtip: "在手机上浏览？先保存二维码，再在银行 App 中从相册识别。", dh: "定金：每人 10 美元", dp: "用银行 App 扫码付定金即可保留座位，定金从课程费用中扣除。", dbank: "银行", dacc: "账号", dname: "户名", hp4: "旧银饰免费抛光", hp5: "在工坊再买一件享九折", ex2: "在工坊再买一件享九折", w4p: "免费为你的旧银饰抛光，也可以维修。", a6: "可以：旧银饰免费抛光，维修请带来问我们。", hlead: "来到 Phúc Thịnh Silver，你可以：", cm1t: "亲手熔炼、浇铸纯银", cm1p: "火焰、坩埚和银粒，就在你的工作台上。",
-      cm2t: "刻上名字和喜欢的图案", cm2p: "字母、纪念日、小图案，亲手敲印在银上。", cm3t: "尽情发挥创意，亲手做出作品", cm3p: "自己的设计，从头到尾亲手完成。"}
+      cm2t: "Гравируете имя и любимый рисунок", cm2p: "Инициалы, дату, маленький символ: выбиваете на серебре своей рукой.", cm3t: "Творите сколько хочется и делаете вещь сами", cm3p: "Свой дизайн, от начала до конца вашими руками."}
   };
   Object.keys(ADD2).forEach(function (k) { Object.assign(L[k], ADD2[k]); });
-  var ORDER = ["en", "vi", "ko", "zh", "ru"];
+  var ORDER = ["en", "vi", "de", "he", "ru"];
   var $ = function (s) { return document.querySelector(s); };
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   document.querySelectorAll("[data-t]").forEach(function (el) { var k = el.getAttribute("data-t"); if (!(k in EN)) EN[k] = el.textContent; });
@@ -891,10 +814,8 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
         bl: "Chọn món, ngày và giờ. Yêu cầu gửi thẳng tới xưởng, chúng tôi sẽ xác nhận qua WhatsApp hoặc Zalo.", bs2: "Gửi yêu cầu đặt lịch"},
       ru: {fc: "WhatsApp, Zalo или почта", sendlive: "Отправить заявку", okh: "Заявка отправлена!", okp: "Мастерская скоро подтвердит запись в WhatsApp или Zalo. Чтобы закрепить место, переведите задаток 10 USD с человека по QR BIDV на этой странице.", sending: "Отправляем…",
         bl: "Выберите изделие, день и время. Заявка сразу уходит в мастерскую, а мы подтвердим её в WhatsApp или Zalo.", bs2: "Отправьте заявку"},
-      ko: {fc: "WhatsApp, Zalo 또는 이메일", sendlive: "예약 요청 보내기", okh: "요청을 보냈어요!", okp: "공방에서 WhatsApp이나 Zalo로 곧 확인해 드려요. 자리를 확보하려면 이 페이지의 BIDV QR로 1인 10 USD 예약금을 보내 주세요.", sending: "보내는 중…",
-        bl: "작품, 날짜, 시간을 고르세요. 요청이 바로 공방으로 전달되고, WhatsApp이나 Zalo로 확인해 드려요.", bs2: "요청 보내기"},
-      zh: {fc: "WhatsApp、Zalo 或邮箱", sendlive: "发送预约请求", okh: "请求已发送！", okp: "工坊会很快通过 WhatsApp 或 Zalo 确认。如需保留座位，请用本页的 BIDV 二维码支付每人 10 美元定金。", sending: "发送中…",
-        bl: "选择作品、日期和时间。请求会直接发到工坊，我们会通过 WhatsApp 或 Zalo 确认。", bs2: "发送请求"}
+      de: {"bl": "Wählen Sie Schmuckstück, Tag und Uhrzeit. Ihre Anfrage geht direkt an die Werkstatt, und wir bestätigen per WhatsApp oder Zalo.", "bs2": "Anfrage senden"},
+      he: {"bl": "בחרו תכשיט, יום ושעה. הבקשה מגיעה ישר לסדנה, ונאשר בוואטסאפ או ב-Zalo.", "bs2": "שולחים את הבקשה"}
     };
     Object.keys(LV).forEach(function (k) { Object.assign(k === "en" ? EN : L[k], LV[k]); });
     document.querySelectorAll('[data-t="bl"],[data-t="bs2"]').forEach(function (el) { el.textContent = EN[el.getAttribute("data-t")]; });
@@ -923,7 +844,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
   function t(k) { return (L[cur] && L[cur][k] !== undefined) ? L[cur][k] : EN[k]; }
 
   function setLang(l) {
-    cur = L[l] ? l : "en"; document.documentElement.lang = cur;
+    cur = L[l] ? l : "en"; document.documentElement.lang = cur; document.documentElement.dir = cur === "he" ? "rtl" : "ltr";
     document.querySelectorAll("[data-t]").forEach(function (el) { var v = t(el.getAttribute("data-t")); if (typeof v === "string") el.textContent = v; });
     $("#langCur").textContent = cur.toUpperCase();
     document.querySelectorAll("#langList button").forEach(function (b) { b.setAttribute("aria-current", String(b.dataset.l === cur)); });
@@ -948,7 +869,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
     fExp.innerHTML = OPTS.map(function (k) { return '<option value="' + k + '">' + t(k) + "</option>"; }).join("");
     var days = [], d = new Date();
     for (var i = 0; i < 14; i++) { var x = new Date(d); x.setDate(d.getDate() + i);
-      var lab = i === 0 ? t("today") : i === 1 ? t("tomorrow") : x.toLocaleDateString(cur === "zh" ? "zh-CN" : cur, {weekday: "short", day: "numeric", month: "numeric"});
+      var lab = i === 0 ? t("today") : i === 1 ? t("tomorrow") : x.toLocaleDateString(cur, {weekday: "short", day: "numeric", month: "numeric"});
       var iso = x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2);
       days.push('<option value="' + iso + '">' + lab + "</option>"); }
     fDay.innerHTML = days.join("");
@@ -991,7 +912,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
   g.addEventListener("mousemove", function (e) { if (!down) return; e.preventDefault(); g.scrollLeft = sl - (e.pageX - sx) * 1.3; });
 
   var hv = document.getElementById("heroVid"); if (hv && matchMedia("(prefers-reduced-motion: reduce)").matches) { hv.removeAttribute("autoplay"); hv.pause(); }
-  var saved = store("pts-lang"), q = (location.search.match(/lang=(\w\w)/) || [])[1], navL = (navigator.language || "en").slice(0, 2);
+  var saved = store("pts-lang"), q = (location.search.match(/lang=(\w\w)/) || [])[1], navL = (navigator.language || "en").slice(0, 2).replace("iw", "he");
   setLang(q || saved || (L[navL] ? navL : "en"));
 })();
 
