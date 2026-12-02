@@ -302,6 +302,13 @@ html:lang(ko) .mq span,html:lang(zh) .mq span{font-style:normal;font-size:1.3rem
 .form :is(input,select,textarea):focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,184,74,.15)}
 .form .bad{border-color:#e05555;box-shadow:0 0 0 4px rgba(224,85,85,.15)}
 .form .btn{grid-column:1/-1;width:100%}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sent{display:none;grid-column:1/-1;text-align:center;padding:24px 8px}
+.sent .ms{font-size:48px;color:#5fd08a}
+.sent h3{margin-top:8px;font-size:1.8rem}
+.sent p{margin-top:10px;color:var(--muted);line-height:1.6}
+.form.done>label,.form.done>.btn,.form.done>.alt{display:none}
+.form.done .sent{display:block}
 .form .alt{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
 .form .alt a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#7fb2ff}
 .form .alt a .brand-ic{width:20px;height:20px}
@@ -597,7 +604,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
     <div class="visit-grid">
       <div class="info rv-in">
         <div class="irow"><span class="ms">location_on</span><div><small data-t="va">Address</small><p>10E Bà Triệu, Hội An</p></div></div>
-        <div class="irow"><span class="ms">directions</span><div><small data-t="vg">Getting here</small><p data-t="vgv">About 10 minutes' walk from the Old Town.</p></div></div>
+        <div class="irow"><span class="ms">directions</span><div><small data-t="vg">Getting here</small><p data-t="vgv">About 5 minutes' walk from the Old Town.</p></div></div>
         <div class="irow"><span class="ms">schedule</span><div><small data-t="vo">Hours</small><p data-t="vov">Open daily 9:00–19:00</p></div></div>
         <div class="irow"><span class="ms">mail</span><div><small data-t="vm">Email</small><p><a href="mailto:nhatsilver@gmail.com">nhatsilver@gmail.com</a></p></div></div>
         <div class="btns">
@@ -616,6 +623,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
     <div class="sec-head center"><p class="kicker rv-in" data-t="qk">Questions</p><h2 class="rv-in silver" data-t="qh">Before you come</h2></div>
     <div class="faq">
       <details class="rv-in"><summary><span data-t="a1q">Do I need to book?</span><span class="ms">expand_more</span></summary><p data-t="a1">Walk-ins are welcome. If you come as a couple or a group, book ahead so a bench is ready for you.</p></details>
+      <details class="rv-in"><summary><span data-t="a8q">Can children join?</span><span class="ms">expand_more</span></summary><p data-t="a8">Yes, children from 8 years old can make their own piece.</p></details>
       <details class="rv-in"><summary><span data-t="a2q">How is the price calculated?</span><span class="ms">expand_more</span></summary><p data-t="a2">Workshop fee plus silver: 925 sterling silver at 150,000₫ per gram, weighed when your piece is finished.</p></details>
       <details class="rv-in"><summary><span data-t="a3q">How long does it take?</span><span class="ms">expand_more</span></summary><p data-t="a3">Rings, pendants and earrings take 1–3 hours, bangles 2–3 hours, depending on the design.</p></details>
       <details class="rv-in"><summary><span data-t="a4q">Can I take it home the same day?</span><span class="ms">expand_more</span></summary><p data-t="a4">Yes. You leave with your finished piece.</p></details>
@@ -695,7 +703,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       fn: "Tên của bạn", fx: "Món muốn làm", fd: "Ngày", ft: "Giờ", fp: "Số người", fno: "Ghi chú (không bắt buộc)", send: "Gửi qua WhatsApp", or: "hoặc nhắn qua", today: "Hôm nay", tomorrow: "Ngày mai",
       o1: "Nhẫn trơn · 1 giờ · 700.000đ + bạc", o2: "Nhẫn đính đá · 3 giờ · 1.500.000đ + bạc", o3: "Nhẫn kiểu khó · 3 giờ · 1.500.000đ + bạc",
       o4: "Kiềng tay · 1.200.000–1.400.000đ + bạc", o5: "Mặt dây chuyền, bông tai · hỏi giá",
-      vk: "Địa chỉ", vh: "Ghé xưởng ở Hội An", va: "Địa chỉ", vg: "Đường đi", vgv: "Khoảng 10 phút đi bộ từ phố cổ.", vo: "Giờ mở cửa", vov: "Mỗi ngày 9:00–19:00", dir: "Chỉ đường",
+      vk: "Địa chỉ", vh: "Ghé xưởng ở Hội An", va: "Địa chỉ", vg: "Đường đi", vgv: "Khoảng 5 phút đi bộ từ phố cổ.", vo: "Giờ mở cửa", vov: "Mỗi ngày 9:00–19:00", dir: "Chỉ đường",
       qk: "Câu hỏi", qh: "Trước khi đến", a1q: "Có cần đặt trước không?", a1: "Ghé thẳng vẫn được. Đi cặp đôi hoặc đi nhóm thì nên đặt trước để xưởng chuẩn bị sẵn bàn.",
       a2q: "Giá tính thế nào?", a2: "Phí workshop cộng tiền bạc: bạc 925 giá 150.000đ/gram, cân khi làm xong.",
       a3q: "Mất bao lâu?", a3: "Nhẫn trơn khoảng 1 giờ, nhẫn đính đá hoặc kiểu khó khoảng 3 giờ.",
@@ -731,7 +739,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       fn: "Ваше имя", fx: "Изделие", fd: "День", ft: "Время", fp: "Человек", fno: "Примечание (необязательно)", send: "Отправить в WhatsApp", or: "или напишите в", today: "Сегодня", tomorrow: "Завтра",
       o1: "Гладкое кольцо · 1 ч · 700 000 ₫ + серебро", o2: "Кольцо с камнем · 3 ч · 1 500 000 ₫ + серебро", o3: "Сложное кольцо · 3 ч · 1 500 000 ₫ + серебро",
       o4: "Браслет-обруч · 1 200 000–1 400 000 ₫ + серебро", o5: "Кулон или серьги · узнать цену",
-      vk: "Адрес", vh: "Ждём вас в Хойане", va: "Адрес", vg: "Как добраться", vgv: "Около 10 минут пешком от старого города.", vo: "Часы работы", vov: "Каждый день 9:00–19:00", dir: "Маршрут",
+      vk: "Адрес", vh: "Ждём вас в Хойане", va: "Адрес", vg: "Как добраться", vgv: "Около 5 минут пешком от старого города.", vo: "Часы работы", vov: "Каждый день 9:00–19:00", dir: "Маршрут",
       qk: "Вопросы", qh: "Перед визитом", a1q: "Нужно ли записываться?", a1: "Можно прийти без записи. Если вы вдвоём или компанией, лучше записаться, чтобы для вас подготовили места.",
       a2q: "Как считается цена?", a2: "Плата за мастер-класс плюс серебро: 925-я проба по 150 000 ₫ за грамм, изделие взвешивают в конце.",
       a3q: "Сколько это длится?", a3: "Гладкое кольцо около часа, кольцо с камнем или сложное около 3 часов.",
@@ -766,7 +774,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       fn: "이름", fx: "만들 작품", fd: "날짜", ft: "시간", fp: "인원", fno: "메모 (선택)", send: "WhatsApp으로 보내기", or: "또는 메시지:", today: "오늘", tomorrow: "내일",
       o1: "기본 반지 · 1시간 · 700,000₫ + 은값", o2: "스톤 반지 · 3시간 · 1,500,000₫ + 은값", o3: "디자인 반지 · 3시간 · 1,500,000₫ + 은값",
       o4: "뱅글 · 1,200,000–1,400,000₫ + 은값", o5: "펜던트 · 귀걸이 · 가격 문의",
-      vk: "오시는 길", vh: "호이안에서 만나요", va: "주소", vg: "가는 방법", vgv: "구시가지에서 걸어서 약 10분.", vo: "영업시간", vov: "매일 9:00–19:00", dir: "길찾기",
+      vk: "오시는 길", vh: "호이안에서 만나요", va: "주소", vg: "가는 방법", vgv: "구시가지에서 걸어서 약 5분.", vo: "영업시간", vov: "매일 9:00–19:00", dir: "길찾기",
       qk: "자주 묻는 질문", qh: "방문 전에", a1q: "예약이 필요한가요?", a1: "그냥 와도 돼요. 커플이나 단체라면 자리를 준비할 수 있게 예약을 추천해요.",
       a2q: "가격은 어떻게 계산하나요?", a2: "클래스 비용 + 은값: 925 실버 1g당 150,000₫, 완성 후 무게를 재요.",
       a3q: "얼마나 걸리나요?", a3: "기본 반지 약 1시간, 스톤 · 디자인 반지 약 3시간이에요.",
@@ -801,7 +809,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       fn: "你的名字", fx: "想做的饰品", fd: "日期", ft: "时间", fp: "人数", fno: "备注（选填）", send: "通过 WhatsApp 发送", or: "或通过以下方式联系", today: "今天", tomorrow: "明天",
       o1: "素圈戒指 · 1 小时 · 700,000₫ + 银料", o2: "镶石戒指 · 3 小时 · 1,500,000₫ + 银料", o3: "复杂款戒指 · 3 小时 · 1,500,000₫ + 银料",
       o4: "银手镯 · 1,200,000–1,400,000₫ + 银料", o5: "吊坠、耳环 · 询价",
-      vk: "交通", vh: "会安见", va: "地址", vg: "怎么去", vgv: "从古镇步行约 10 分钟。", vo: "营业时间", vov: "每天 9:00–19:00", dir: "导航",
+      vk: "交通", vh: "会安见", va: "地址", vg: "怎么去", vgv: "从古镇步行约 5 分钟。", vo: "营业时间", vov: "每天 9:00–19:00", dir: "导航",
       qk: "常见问题", qh: "来之前", a1q: "需要预约吗？", a1: "可以直接到店。情侣或多人前来，建议提前预约，以便为你们准备好位置。",
       a2q: "价格怎么算？", a2: "课程费加银料费：925 银每克 150,000₫，完成后称重。",
       a3q: "需要多长时间？", a3: "素圈戒指约 1 小时，镶石或复杂款约 3 小时。",
@@ -817,6 +825,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       ex1: "Mạ vàng 24K: 200.000đ cho nhẫn, mặt dây; 300.000đ cho kiềng, bông tai", ex2: "Giảm 10% cho món thứ hai", ex3: "Dây chuyền bạc bán sẵn (làm mới mất 3–4 ngày)",
       p1p: "Thời gian làm và thợ bạc kèm từng bước: nhẫn và mặt dây từ 700.000đ, kiềng tay từ 1.200.000đ, bông tai từ 1.200.000đ một đôi.",
       s3: "nhẫn hoặc mặt bạc trơn, 1 giờ", a3: "Nhẫn, mặt dây và bông tai 1–3 giờ, kiềng tay 2–3 giờ, tùy mẫu.",
+      a8q: "Trẻ em có tham gia được không?", a8: "Được, trẻ em từ 8 tuổi có thể tự tay làm một món.",
       a7q: "Có mạ vàng được không?", a7: "Có, mạ vàng 24K: 200.000đ cho nhẫn hoặc mặt dây, 300.000đ cho kiềng hoặc bông tai.",
       o1: "Nhẫn trơn · 1 giờ · 700.000đ", o2: "Nhẫn kiểu khó · 3 giờ · 1.500.000đ", o3: "Nhẫn đính đá · 3 giờ · 1.500.000đ", o4: "Kiềng trơn · 2 giờ · 1.200.000–1.400.000đ",
       o5: "Kiềng có hạt · 3 giờ · 1.800.000đ", o6: "Mặt bạc trơn · 1 giờ · 700.000đ", o7: "Mặt bạc có hạt · 3 giờ · 1.500.000đ", o8: "Bông tai trơn (đôi) · 2 giờ · 1.200.000đ", o9: "Bông tai đính đá (đôi) · 3 giờ · 1.800.000đ"},
@@ -826,6 +835,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       ex1: "Позолота 24K: 200 000 ₫ за кольцо или кулон, 300 000 ₫ за браслет или серьги", ex2: "Скидка 10% на второе изделие", ex3: "Серебряные цепочки продаём готовыми (изготовление занимает 3–4 дня)",
       p1p: "Время за верстаком и помощь ювелира на каждом шаге: кольца и кулоны от 700 000 ₫, браслеты от 1 200 000 ₫, серьги от 1 200 000 ₫ за пару.",
       s3: "гладкое кольцо или кулон, 1 час", a3: "Кольца, кулоны и серьги 1–3 часа, браслеты 2–3 часа, в зависимости от модели.",
+      a8q: "Можно прийти с детьми?", a8: "Да, дети с 8 лет могут сами сделать украшение.",
       a7q: "Можно покрыть золотом?", a7: "Да, позолота 24K: 200 000 ₫ за кольцо или кулон, 300 000 ₫ за браслет или серьги.",
       o1: "Гладкое кольцо · 1 ч · 700 000 ₫", o2: "Кольцо сложной формы · 3 ч · 1 500 000 ₫", o3: "Кольцо с камнем · 3 ч · 1 500 000 ₫", o4: "Гладкий браслет · 2 ч · 1 200 000–1 400 000 ₫",
       o5: "Браслет с бусинами · 3 ч · 1 800 000 ₫", o6: "Гладкий кулон · 1 ч · 700 000 ₫", o7: "Кулон с камнями · 3 ч · 1 500 000 ₫", o8: "Серьги гладкие (пара) · 2 ч · 1 200 000 ₫", o9: "Серьги с камнями (пара) · 3 ч · 1 800 000 ₫"},
@@ -835,6 +845,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       ex1: "24K 금도금: 반지 · 펜던트 200,000₫, 뱅글 · 귀걸이 300,000₫", ex2: "두 번째 작품 10% 할인", ex3: "은 체인은 완제품으로 판매해요 (제작은 3–4일 소요)",
       p1p: "작업 시간과 장인의 단계별 지도: 반지 · 펜던트 700,000₫부터, 뱅글 1,200,000₫부터, 귀걸이 한 쌍 1,200,000₫부터.",
       s3: "기본 반지 · 펜던트, 1시간", a3: "반지 · 펜던트 · 귀걸이는 1–3시간, 뱅글은 2–3시간 걸려요 (디자인에 따라).",
+      a8q: "아이도 참여할 수 있나요?", a8: "네, 8세 이상 어린이는 직접 만들 수 있어요.",
       a7q: "금도금도 되나요?", a7: "네, 24K 금도금: 반지 · 펜던트 200,000₫, 뱅글 · 귀걸이 300,000₫.",
       o1: "기본 반지 · 1시간 · 700,000₫", o2: "디자인 반지 · 3시간 · 1,500,000₫", o3: "스톤 반지 · 3시간 · 1,500,000₫", o4: "기본 뱅글 · 2시간 · 1,200,000–1,400,000₫",
       o5: "비즈 뱅글 · 3시간 · 1,800,000₫", o6: "기본 펜던트 · 1시간 · 700,000₫", o7: "스톤 펜던트 · 3시간 · 1,500,000₫", o8: "기본 귀걸이 (한 쌍) · 2시간 · 1,200,000₫", o9: "스톤 귀걸이 (한 쌍) · 3시간 · 1,800,000₫"},
@@ -844,6 +855,7 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
       ex1: "24K 镀金：戒指或吊坠 200,000₫，手镯或耳环 300,000₫", ex2: "第二件作品九折", ex3: "银项链链条为现成出售（定制需 3–4 天）",
       p1p: "制作时间和银匠的全程指导：戒指和吊坠 700,000₫ 起，手镯 1,200,000₫ 起，耳环每对 1,200,000₫ 起。",
       s3: "素圈戒指或吊坠，1 小时", a3: "戒指、吊坠和耳环 1–3 小时，手镯 2–3 小时，视款式而定。",
+      a8q: "孩子可以参加吗？", a8: "可以，8 岁以上的孩子可以亲手制作。",
       a7q: "可以镀金吗？", a7: "可以，24K 镀金：戒指或吊坠 200,000₫，手镯或耳环 300,000₫。",
       o1: "素圈戒指 · 1 小时 · 700,000₫", o2: "复杂款戒指 · 3 小时 · 1,500,000₫", o3: "镶石戒指 · 3 小时 · 1,500,000₫", o4: "素款手镯 · 2 小时 · 1,200,000–1,400,000₫",
       o5: "串珠手镯 · 3 小时 · 1,800,000₫", o6: "素款吊坠 · 1 小时 · 700,000₫", o7: "镶石吊坠 · 3 小时 · 1,500,000₫", o8: "素款耳环（一对）· 2 小时 · 1,200,000₫", o9: "镶石耳环（一对）· 3 小时 · 1,800,000₫"}
@@ -868,6 +880,23 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
   L.en = EN;
   EN.dcopied = "Account number copied";
   var cur = "en";
+  var T0 = Date.now();
+  if (window.LIVE) {
+    // боевой сайт: заявка уходит через бота в Zalo — тексты про WhatsApp меняем
+    var LV = {
+      en: {bl: "Pick a piece, a day and a time. Your request goes straight to the workshop, and we'll confirm on WhatsApp or Zalo.", bs2: "Send the request", sending: "Sending…"},
+      vi: {fc: "WhatsApp, Zalo hoặc email", sendlive: "Gửi yêu cầu đặt lịch", okh: "Đã gửi yêu cầu!", okp: "Xưởng sẽ xác nhận qua WhatsApp hoặc Zalo. Để giữ chỗ, bạn chuyển khoản đặt cọc 10 USD mỗi khách bằng mã QR BIDV trên trang này.", sending: "Đang gửi…",
+        bl: "Chọn món, ngày và giờ. Yêu cầu gửi thẳng tới xưởng, chúng tôi sẽ xác nhận qua WhatsApp hoặc Zalo.", bs2: "Gửi yêu cầu đặt lịch"},
+      ru: {fc: "WhatsApp, Zalo или почта", sendlive: "Отправить заявку", okh: "Заявка отправлена!", okp: "Мастерская скоро подтвердит запись в WhatsApp или Zalo. Чтобы закрепить место, переведите задаток 10 USD с человека по QR BIDV на этой странице.", sending: "Отправляем…",
+        bl: "Выберите изделие, день и время. Заявка сразу уходит в мастерскую, а мы подтвердим её в WhatsApp или Zalo.", bs2: "Отправьте заявку"},
+      ko: {fc: "WhatsApp, Zalo 또는 이메일", sendlive: "예약 요청 보내기", okh: "요청을 보냈어요!", okp: "공방에서 WhatsApp이나 Zalo로 곧 확인해 드려요. 자리를 확보하려면 이 페이지의 BIDV QR로 1인 10 USD 예약금을 보내 주세요.", sending: "보내는 중…",
+        bl: "작품, 날짜, 시간을 고르세요. 요청이 바로 공방으로 전달되고, WhatsApp이나 Zalo로 확인해 드려요.", bs2: "요청 보내기"},
+      zh: {fc: "WhatsApp、Zalo 或邮箱", sendlive: "发送预约请求", okh: "请求已发送！", okp: "工坊会很快通过 WhatsApp 或 Zalo 确认。如需保留座位，请用本页的 BIDV 二维码支付每人 10 美元定金。", sending: "发送中…",
+        bl: "选择作品、日期和时间。请求会直接发到工坊，我们会通过 WhatsApp 或 Zalo 确认。", bs2: "发送请求"}
+    };
+    Object.keys(LV).forEach(function (k) { Object.assign(k === "en" ? EN : L[k], LV[k]); });
+    document.querySelectorAll('[data-t="bl"],[data-t="bs2"]').forEach(function (el) { el.textContent = EN[el.getAttribute("data-t")]; });
+  }
   // нижняя панель на телефоне: не дублируем кнопки — прячем, пока видны кнопки обложки или форма записи
   (function () {
     var targets = [document.querySelector(".hero-ctas"), document.getElementById("form")].filter(Boolean);
@@ -918,7 +947,8 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
     var days = [], d = new Date();
     for (var i = 0; i < 14; i++) { var x = new Date(d); x.setDate(d.getDate() + i);
       var lab = i === 0 ? t("today") : i === 1 ? t("tomorrow") : x.toLocaleDateString(cur === "zh" ? "zh-CN" : cur, {weekday: "short", day: "numeric", month: "numeric"});
-      days.push('<option value="' + x.toISOString().slice(0, 10) + '">' + lab + "</option>"); }
+      var iso = x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2);
+      days.push('<option value="' + iso + '">' + lab + "</option>"); }
     fDay.innerHTML = days.join("");
     if (ev) fExp.value = ev; if (dv) fDay.value = dv;
   }
@@ -933,7 +963,15 @@ footer.site{background:#0c0a0a;color:#cfc4ba;padding:64px 0 120px;border-top:1px
     var txt = "Xin chào Phúc Thịnh Silver! Tôi muốn đặt lịch workshop:\n- Tên: " + n.value.trim() + "\n- Món: " + L.vi[fExp.value] + "\n- Ngày: " + day + ", giờ " + fTime.value +
       "\n- Số người: " + $("#fPeople").value + (note ? "\n- Ghi chú: " + note : "") +
       "\n\nHi! I'd like to book: " + EN[fExp.value] + ", " + day + " at " + fTime.value + ", " + $("#fPeople").value + " people.";
-    openWA(txt);
+    if (!window.LIVE) { openWA(txt); return; }
+    var c = $("#fContact"); if (!c.value.trim()) { c.classList.add("bad"); c.focus(); return; } c.classList.remove("bad");
+    var btn = $("#fSend"), lab = btn.querySelector("[data-t]"); btn.disabled = true; lab.textContent = t("sending");
+    var body = {name: n.value.trim(), contact: c.value.trim(), date: fDay.value, time: fTime.value, people: parseInt($("#fPeople").value, 10) || 1,
+      service: EN[fExp.value], service_vi: L.vi[fExp.value], note: note, lang: cur, website: $("#fWeb").value, elapsed: Date.now() - T0};
+    fetch("/api/book", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)})
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) throw 0; $("#form").classList.add("done"); $("#sent").scrollIntoView({block: "center"}); })
+      .catch(function () { btn.disabled = false; lab.textContent = t("sendlive"); openWA(txt + "\n" + c.value.trim()); });
   });
 
   var io = new IntersectionObserver(function (ents) { ents.forEach(function (en) { if (!en.isIntersecting) return; en.target.classList.add("in"); io.unobserve(en.target); }); }, {threshold: .12, rootMargin: "0px 0px -6% 0px"});
