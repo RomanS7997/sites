@@ -75,13 +75,13 @@ section{position:relative}
 .progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--red),var(--gold));z-index:60}
 .nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
 .nav.solid{background:rgba(18,16,16,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-.nav-in{display:flex;align-items:center;gap:32px;height:84px;transition:height .3s}
-.nav.solid .nav-in{height:70px}
-.brand{display:flex;align-items:center;gap:12px;flex:none}
-.brand img{width:46px;height:46px;flex:none;filter:drop-shadow(0 6px 14px rgba(232,184,74,.25))}
+.nav-in{display:flex;align-items:center;gap:32px;height:96px;transition:height .3s}
+.nav.solid .nav-in{height:80px}
+.brand{display:flex;align-items:center;gap:14px;flex:none}
+.brand img{width:64px;height:64px;flex:none;filter:drop-shadow(0 6px 14px rgba(232,184,74,.25))}
 .wordmark{display:block;line-height:1}
-.wordmark b{display:block;font:700 1.45rem/1 var(--head);letter-spacing:.12em;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wordmark small{display:block;margin-top:5px;font:600 .58rem/1 'Inter',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.wordmark b{display:block;font:700 1.95rem/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.12em;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wordmark small{display:block;margin-top:7px;font:600 .72rem/1 'Inter',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
 .links{display:flex;gap:28px;margin-left:auto;font-size:.9rem;font-weight:500}
 .links a{opacity:.78;position:relative;padding:8px 0}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
@@ -94,7 +94,8 @@ section{position:relative}
 .lang ul button{width:100%;text-align:left;padding:10px 12px;border:0;border-radius:10px;background:transparent;cursor:pointer;font-size:.92rem}
 .lang ul button:hover,.lang ul button[aria-current=true]{background:rgba(184,29,36,.22)}
 @media (max-width:1060px){.links{display:none}.nav-end{margin-left:auto}}
-@media (max-width:600px){.nav-in,.nav.solid .nav-in{height:66px}.nav-cta{display:none}.brand img{width:40px;height:40px}.wordmark b{font-size:1.22rem}.wordmark small{font-size:.5rem;letter-spacing:.24em}}
+@media (max-width:600px){.nav-in,.nav.solid .nav-in{height:74px}.nav-cta{display:none}.brand{gap:11px}.brand img{width:52px;height:52px}.wordmark b{font-size:1.45rem}.wordmark small{font-size:.58rem;letter-spacing:.24em}}
+@media (max-width:380px){.brand img{width:46px;height:46px}.wordmark b{font-size:1.28rem}.wordmark small{font-size:.52rem;letter-spacing:.2em}}
 
 /* обложка */
 .hero{min-height:100svh;display:flex;align-items:center;padding:136px 0 96px;overflow:hidden;isolation:isolate}
@@ -809,8 +810,8 @@ html[dir=rtl] .hic i{right:auto;left:-4px}
   EN.dcopied = "Account number copied";
   var cur = "en";
   var T0 = Date.now();
-  if (window.LIVE) {
-    // боевой сайт: заявка уходит через бота в Zalo — тексты про WhatsApp меняем
+  if (window.LIVE && window.BOT_FORM) {
+    // боевой сайт с формой через бота: заявка уходит через бота в Zalo — тексты про WhatsApp меняем
     var LV = {
       en: {bl: "Pick a piece, a day and a time. Your request goes straight to the workshop, and we'll confirm on WhatsApp or Zalo.", bs2: "Send the request", sending: "Sending…"},
       vi: {fc: "WhatsApp, Zalo hoặc email", sendlive: "Gửi yêu cầu đặt lịch", okh: "Đã gửi yêu cầu!", okp: "Xưởng sẽ xác nhận qua WhatsApp hoặc Zalo. Để giữ chỗ, bạn chuyển khoản đặt cọc 10 USD mỗi khách bằng mã QR BIDV trên trang này.", sending: "Đang gửi…",
@@ -889,7 +890,11 @@ html[dir=rtl] .hic i{right:auto;left:-4px}
     var txt = "Xin chào Phúc Thịnh Silver! Tôi muốn đặt lịch workshop:\n- Tên: " + n.value.trim() + "\n- Món: " + L.vi[fExp.value] + "\n- Ngày: " + day + ", giờ " + fTime.value +
       "\n- Số người: " + $("#fPeople").value + (note ? "\n- Ghi chú: " + note : "") +
       "\n\nHi! I'd like to book: " + EN[fExp.value] + ", " + day + " at " + fTime.value + ", " + $("#fPeople").value + " people.";
-    if (!window.LIVE) { openWA(txt); return; }
+    if (!window.LIVE || !window.BOT_FORM) {
+      // на домене: копия заявки Роману через бота (гость пишет мастерской в WhatsApp сам)
+      if (window.LIVE && navigator.sendBeacon) try { navigator.sendBeacon("/api/book", new Blob([JSON.stringify({name: n.value.trim(), contact: "WhatsApp (khách nhắn thẳng cho xưởng)",
+        date: fDay.value, time: fTime.value, people: parseInt($("#fPeople").value, 10) || 1, service: EN[fExp.value], service_vi: L.vi[fExp.value], note: note, lang: cur, elapsed: Date.now() - T0})], {type: "application/json"})); } catch (e) {}
+      openWA(txt); return; }
     var c = $("#fContact"); if (!c.value.trim()) { c.classList.add("bad"); c.focus(); return; } c.classList.remove("bad");
     var btn = $("#fSend"), lab = btn.querySelector("[data-t]"); btn.disabled = true; lab.textContent = t("sending");
     var body = {name: n.value.trim(), contact: c.value.trim(), date: fDay.value, time: fTime.value, people: parseInt($("#fPeople").value, 10) || 1,
