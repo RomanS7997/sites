@@ -100,7 +100,7 @@ bdi.n{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 
 /* обложка: слева заголовок, справа «студия» с изделиями */
 .hero{padding:48px 0 112px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:72px;align-items:center;min-height:calc(100svh - 80px - 160px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:72px;align-items:center}
 .hero h1{font-size:clamp(3.2rem,6.2vw,6.2rem);margin-top:28px}
 html:lang(vi) .hero h1{font-size:clamp(2.7rem,4.8vw,4.9rem)}
 html:lang(ru) .hero h1{font-size:clamp(2.5rem,4.6vw,4.7rem)}
@@ -113,42 +113,36 @@ html:lang(he) .hero h1{font-size:clamp(3rem,5.4vw,5.4rem)}
 .hero-rate b{font:300 2.4rem/1 var(--serif);color:var(--ink)}
 .hero-rate .stars{color:var(--tan);letter-spacing:2px;font-size:.9rem}
 .hero-rate .brand-ic{width:22px;height:22px}
-.stage{position:relative;border-radius:4px;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#efe5d7 0%,#dccab3 55%,#c5ad8f 100%)}
-.stage::after{content:"";position:absolute;left:8%;right:8%;bottom:13%;height:1px;background:rgba(36,26,20,.14)}
-.hero .stage{aspect-ratio:1/1.02}
-.stage img{position:absolute;height:auto;filter:drop-shadow(0 28px 26px rgba(40,24,12,.34)) drop-shadow(0 6px 6px rgba(40,24,12,.25))}
-.hero .stage .s-back{width:41%;left:3%;bottom:14%}
-.hero .stage .s-main{width:55%;left:24%;bottom:12.5%;z-index:2}
-.hero .stage .s-front{width:37%;right:2%;bottom:12%;z-index:3}
-.stage .tag{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;font:500 .72rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(36,26,20,.62)}
-html:is(:lang(he),:lang(ko),:lang(zh)) .stage .tag{letter-spacing:.04em;font-size:.8rem}
-@media (max-width:960px){.hero{padding:20px 0 88px}.hero-grid{grid-template-columns:1fr;gap:40px;min-height:0}.hero .stage{order:-1;aspect-ratio:1.25/1}}
-@media (max-width:600px){.hero-ctas .btn{width:100%}.hero-ctas{gap:22px}.hero .stage{aspect-ratio:1.08/1}}
+.hero-ph{margin:0;justify-self:end}
+.hero-ph .ph{height:min(76svh,780px);aspect-ratio:3/4;overflow:hidden;border-radius:4px}
+.hero-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-ph figcaption{margin-top:14px;font:500 .74rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+html:is(:lang(he),:lang(ko),:lang(zh)) .hero-ph figcaption{letter-spacing:.04em;font-size:.82rem}
+@media (max-width:960px){.hero{padding:20px 0 88px}.hero-grid{grid-template-columns:1fr;gap:36px;min-height:0}.hero-ph{order:-1;justify-self:stretch}.hero-ph .ph{height:auto;width:100%;aspect-ratio:4/4.4}}
+@media (max-width:600px){.hero-ctas .btn{width:100%}.hero-ctas{gap:22px}}
 .fade{opacity:0;transform:translateY(14px);animation:rise 1s .1s cubic-bezier(.2,.8,.2,1) forwards}
 .fade.d2{animation-delay:.25s}.fade.d3{animation-delay:.4s}
 @keyframes rise{to{opacity:1;transform:none}}
 
 /* что шьём */
-.made{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 28px}
-.item .stage{aspect-ratio:4/5;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.item:hover .stage{transform:translateY(-4px)}
-.item .stage img{left:50%;bottom:14%;transform:translateX(-50%);max-height:76%;width:auto;max-width:78%}
-.item .stage.photo img{position:static;transform:none;filter:none;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
-.item .stage.photo::after{display:none}
+.made{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}
+.item figure{margin:0;aspect-ratio:3/4;overflow:hidden;border-radius:4px;background:var(--bg-2)}
+.item img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.item:hover img{transform:scale(1.03)}
 .item .meta{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
 .item .meta i{font:normal 500 .76rem/1 var(--sans);letter-spacing:.14em;color:var(--tan)}
 .item .price{font:500 1rem/1.3 var(--sans);color:var(--ink)}
 .item h3{margin-top:14px;font-size:clamp(1.7rem,2.1vw,2.1rem)}
 html:is(:lang(ko),:lang(zh)) .item h3{font-size:1.5rem}
 .item p{margin-top:10px;color:var(--muted);font-size:.97rem;max-width:500px}
-.item:nth-child(even){margin-top:72px}
-.small-list{margin-top:96px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.item:nth-child(2){margin-top:72px}
+.small-list{margin-top:96px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
 .small-list div{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:26px 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line)}
 .small-list h3{font-size:2rem}
 html:is(:lang(ko),:lang(zh)) .small-list h3{font-size:1.4rem}
 .small-list .price{font:500 1.02rem/1.3 var(--sans)}
-@media (max-width:1100px){.made{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 24px}.item:nth-child(even){margin-top:56px}}
-@media (max-width:640px){.made{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 14px}.item .meta{display:block}.item .meta i{display:block;margin-bottom:6px}.item .price bdi.n{white-space:normal}.item:nth-child(even){margin-top:36px}.item h3{font-size:1.45rem}.item p{font-size:.92rem}.item .price{font-size:.86rem}.small-list{grid-template-columns:1fr;margin-top:64px}.small-list h3{font-size:1.6rem}}
+@media (max-width:1100px){.made{gap:48px 20px}.item:nth-child(2){margin-top:48px}.small-list{grid-template-columns:1fr;margin-top:72px}}
+@media (max-width:640px){.made{grid-template-columns:1fr;gap:48px}.item:nth-child(2){margin-top:0}.item figure{aspect-ratio:4/4.6}.item h3{font-size:1.45rem}.item p{font-size:.92rem}.item .price{font-size:.86rem}.small-list{grid-template-columns:1fr;margin-top:64px}.small-list h3{font-size:1.6rem}}
 
 /* светлый блок: цитата и четыре довода */
 .quote{max-width:1060px}
@@ -294,12 +288,7 @@ footer.site{background:#0f0a07;color:var(--muted);padding:80px 0 120px;border-to
       </div>
       <div class="hero-rate fade d3"><svg class="brand-ic"><use href="#b-google"/></svg><b>5.0</b><span><span class="stars">★★★★★</span><br><span data-t="rate">85 reviews on Google</span></span></div>
     </div>
-    <div class="stage fade d2" aria-label="Handmade leather bags from 3QU">
-      <div class="tag"><span data-t="hst">Made in our workshop</span><span>3QU · Hội An</span></div>
-      <img class="s-back" src="img/cut-backpack.webp" alt="Black leather backpack" width="1100" height="1056">
-      <img class="s-main" src="img/cut-tote.webp" alt="Brown leather tote" width="909" height="1100">
-      <img class="s-front" src="img/cut-red.webp" alt="Red leather shoulder bag" width="1023" height="1100">
-    </div>
+    <figure class="hero-ph fade d2"><div class="ph"><picture><source srcset="img/kim-bag.webp" type="image/webp"><img src="img/kim-bag.jpg" alt="A guest with her new leather bag under the 3QU Leather Shop sign" width="1500" height="2000"></picture></div><figcaption data-t="hcap">The shop · 348 Nguyễn Duy Hiệu, Hội An</figcaption></figure>
   </div>
 </section>
 
@@ -310,16 +299,15 @@ footer.site{background:#0f0a07;color:var(--muted);padding:80px 0 120px;border-to
       <p class="lead rv-in" data-t="ml">Choose a style in the shop or bring a photo. The price depends on the leather and the size.</p>
     </div>
     <div class="made">
-      <article class="item rv-in"><div class="stage"><img src="img/cut-red.webp" alt="Red leather handbag" loading="lazy"></div>
+      <article class="item rv-in"><figure><picture><source srcset="img/handbags.webp" type="image/webp"><img src="img/handbags.jpg" alt="Six handmade leather handbags" loading="lazy"></picture></figure>
         <div class="meta"><i>01</i><span class="price" data-a="600000" data-b="1500000"></span></div><h3 data-t="p1">Handbags</h3><p data-t="p1d">Shoulder bags, totes and crossbody bags, from a style in the shop or your photo.</p></article>
-      <article class="item rv-in" style="--d:.06s"><div class="stage"><img src="img/cut-tote.webp" alt="Brown leather laptop tote" loading="lazy"></div>
+      <article class="item rv-in" style="--d:.06s"><figure><picture><source srcset="img/tote.webp" type="image/webp"><img src="img/tote.jpg" alt="Brown leather laptop tote" loading="lazy"></picture></figure>
         <div class="meta"><i>02</i><span class="price" data-a="1200000" data-b="1600000"></span></div><h3 data-t="p2">Laptop bags</h3><p data-t="p2d">Sized to your laptop, with the pockets you need.</p></article>
-      <article class="item rv-in" style="--d:.12s"><div class="stage photo"><picture><source srcset="img/shoes.webp" type="image/webp"><img src="img/shoes.jpg" alt="Handmade leather sandals and clogs in the shop" loading="lazy"></picture></div>
-        <div class="meta"><i>03</i><span class="price" data-a="700000" data-b="1200000"></span></div><h3 data-t="p3">Shoes</h3><p data-t="p3d">Sandals, clogs, loafers and heels, made to your feet.</p></article>
-      <article class="item rv-in" style="--d:.18s"><div class="stage"><img src="img/cut-jacket.webp" alt="Black leather jacket made to measure" loading="lazy"></div>
-        <div class="meta"><i>04</i><span class="price" data-a="2200000" data-b="3400000"></span></div><h3 data-t="p4">Leather jackets</h3><p data-t="p4d">Made to your measurements, in the leather and colour you choose.</p></article>
+      <article class="item rv-in" style="--d:.12s"><figure><picture><source srcset="img/kim-jacket.webp" type="image/webp"><img src="img/kim-jacket.jpg" alt="A guest wearing his made-to-measure leather jacket in the shop" loading="lazy"></picture></figure>
+        <div class="meta"><i>03</i><span class="price" data-a="2200000" data-b="3400000"></span></div><h3 data-t="p4">Leather jackets</h3><p data-t="p4d">Made to your measurements, in the leather and colour you choose.</p></article>
     </div>
     <div class="small-list rv-in">
+      <div><h3 data-t="p3">Shoes</h3><span class="price" data-a="700000" data-b="1200000"></span></div>
       <div><h3 data-t="p5">Belts</h3><span class="price" data-a="300000"></span></div>
       <div><h3 data-t="p6">Wallets</h3><span class="price" data-a="300000"></span></div>
     </div>
@@ -364,7 +352,7 @@ footer.site{background:#0f0a07;color:var(--muted);padding:80px 0 120px;border-to
       <p class="lead rv-in" data-t="sl">Shelves of bags, backpacks and shoes to try on, and the workshop where your piece is made.</p>
     </div>
     <div class="shop-grid">
-      <figure class="a rv-in"><picture><source srcset="img/hero.webp" type="image/webp"><img src="img/hero.jpg" alt="3QU Leather Shop sign above shelves of bags" loading="lazy"></picture><figcaption data-t="sc1">Inside the shop</figcaption></figure>
+      <figure class="a rv-in"><picture><source srcset="img/kim-board.webp" type="image/webp"><img src="img/kim-board.jpg" alt="A guest with a leather backgammon board made in the shop" loading="lazy"></picture><figcaption data-t="sc1">Inside the shop</figcaption></figure>
       <figure class="b rv-in" style="--d:.08s"><picture><source srcset="img/shelves.webp" type="image/webp"><img src="img/shelves.jpg" alt="Leather bags and backpacks on the shelves" loading="lazy"></picture><figcaption data-t="sc2">Bags and backpacks</figcaption></figure>
       <figure class="c rv-in" style="--d:.16s"><picture><source srcset="img/shop.webp" type="image/webp"><img src="img/shop.jpg" alt="3QU shop front at 348 Nguyễn Duy Hiệu" loading="lazy"></picture><figcaption><bdi dir="ltr">348 Nguyễn Duy Hiệu</bdi></figcaption></figure>
     </div>
