@@ -293,6 +293,25 @@ html:lang(zh) .pk-c small,html:lang(ko) .pk-c small{letter-spacing:.06em}
 .pk-var button:hover{color:var(--ink)}
 .pk-var button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 @media (max-width:760px){.pk-reg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:24px;margin:0 calc(var(--gut) * -1) 18px;padding-inline:var(--gut)}.pk-reg::-webkit-scrollbar{display:none}.pk-r{flex:none;font-size:19px}.pk-var{gap:8px 20px;padding-top:20px}.pk-var small{flex-basis:100%}}
+/* листание вбок на телефоне (15.12): строка крутится только по горизонтали, вертикальный свайп уходит странице;
+   подсказка: строка сама слегка «подаётся» влево при первом показе, справа — тонкая линейка с бегунком и подпись «Листайте» до первого свайпа */
+@media (max-width:760px){
+  .tabs-in,.pk-reg,.pk-tabs,.strip{overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+  .tabs-in{width:100%;padding-inline:calc(var(--gut) - 14px)}
+  .strip{scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+}
+.sw{display:none}
+@media (max-width:760px){
+  .sw.on{display:flex;align-items:center;justify-content:flex-end;gap:12px;pointer-events:none}
+  .sw b{font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);white-space:nowrap;transition:opacity .6s,transform .6s var(--ease)}
+  .sw.used b{opacity:0;transform:translateX(10px)}
+  .sw s{position:relative;display:block;flex:none;width:64px;height:1px;background:var(--line-2);text-decoration:none}
+  .sw i{position:absolute;left:0;top:-1px;height:3px;background:var(--accent);transition:width .3s}
+  #pkReg+.sw{margin:-6px 0 18px}
+  #pkTabs+.sw{margin-top:14px}
+  .tabs .sw.on{display:none}
+  #strip+.sw{padding-inline:var(--gut);margin-top:2px}
+}
 /* видео-полоса с цитатой */
 .band{position:relative;height:min(92vh,860px);min-height:520px;overflow:hidden;color:var(--on);display:flex;align-items:center;background:#0e141a}
 .band video,.band img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
@@ -404,8 +423,12 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
 .foot h4{margin:0 0 18px;font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#ee9a7c}
 .foot a{display:flex;align-items:center;gap:10px;padding:5px 0;color:var(--on)}
 .foot a:hover{color:#fff}
-.zi{display:grid;place-items:center;width:22px;height:22px;border-radius:5px;background:#0068ff;color:#fff;flex:none}
-.zi svg{width:18px;height:18px}
+.foot a{gap:12px}
+.fi{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;flex:none}
+.fi svg{width:18px;height:18px}
+.fi-wa{background:#25d366}.fi-wa svg{fill:#fff}
+.fi-zalo{background:#0068ff}.fi-zalo svg{width:24px;height:24px;fill:#fff}
+.fi-g{background:#fff}.fi-g svg{width:20px;height:20px}
 .foot p{color:var(--on-2)}
 .foot>small{grid-column:1/-1;padding-top:36px;border-top:1px solid var(--dline);color:var(--on-2);font-size:13px}
 .foot .big{font:300 clamp(54px,9vw,140px)/.9 var(--serif);letter-spacing:-.03em;grid-column:1/-1;margin-bottom:28px;color:var(--on)}
@@ -441,7 +464,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
     <linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff3d2e"/></linearGradient>
     <symbol id="b-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
     <symbol id="b-zalo" viewBox="0 0 24 24"><path d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z"/></symbol>
-    <symbol id="b-google" viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></symbol>
+    <symbol id="b-gmaps" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></symbol><symbol id="b-google" viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></symbol>
     <!-- знак Kent Travel: солнце с пальмой, волна и самолёт (по их логотипу) -->
     <symbol id="klogo" viewBox="0 0 64 64"><circle cx="29" cy="31" r="22" fill="url(#kg)"/><path d="M25 49c1-8 3-15 7-21" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M32 28c-5-6-12-6-16-2 6-1 11 0 16 2zM32 28c-2-8 1-14 7-16-3 6-5 11-7 16zM32 28c6-5 13-4 16 1-6-2-11-2-16-1zM32 28c-6 1-11 6-12 11 4-5 8-8 12-11z" fill="#fff"/><path d="M5 45c12 8 32 10 53-4-14 16-40 18-53 4z" fill="#1593d6"/><path d="M46 14l13-6-3 4 4 4h-3l-3-2-5 2z" fill="#1593d6"/></symbol>
   </defs>
@@ -649,9 +672,9 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
     <div class="big rv"><span data-t="fbig1">See Vietnam</span> <em data-t="fbig2">with Kent.</em></div>
     <div><a class="brand" href="#top"><svg viewBox="0 0 64 64"><use href="#klogo"/></svg><span class="nm"><b>Kent Travel</b><small data-t="brandSub">Agency · Vietnam</small></span></a><p style="margin-top:20px;max-width:360px" data-t="ftp">Private tours in the north, the centre, the south and on Phú Quốc, planned with you on WhatsApp.</p></div>
     <div><h4 data-t="fc">Contact</h4>
-      <a class="wa-link" href="https://wa.me/84905955395" target="_blank" rel="noopener"><svg class="brand-ic"><use href="#b-wa"/></svg>WhatsApp · +84 905 955 395</a>
-      <a href="https://zalo.me/0905955395" target="_blank" rel="noopener"><span class="zi"><svg class="brand-ic"><use href="#b-zalo"/></svg></span>Zalo</a>
-      <a href="https://www.google.com/maps/place/?q=place_id:ChIJA1_p8HQXQjERdjTFoeSnhZU" target="_blank" rel="noopener"><svg class="brand-ic"><use href="#b-google"/></svg>Google Maps</a></div>
+      <a class="wa-link" href="https://wa.me/84905955395" target="_blank" rel="noopener"><span class="fi fi-wa"><svg><use href="#b-wa"/></svg></span>WhatsApp · +84 905 955 395</a>
+      <a href="https://zalo.me/0905955395" target="_blank" rel="noopener"><span class="fi fi-zalo"><svg><use href="#b-zalo"/></svg></span>Zalo</a>
+      <a href="https://www.google.com/maps/place/?q=place_id:ChIJA1_p8HQXQjERdjTFoeSnhZU" target="_blank" rel="noopener"><span class="fi fi-g"><svg><use href="#b-gmaps"/></svg></span>Google Maps</a></div>
     <div><h4 data-t="fo">Office</h4><p><span data-t="office">By appointment</span><br>33/8 Tô Hiến Thành, An Hải, Đà Nẵng<br><span data-t="open">Open 24 hours</span></p></div>
     <small><span data-t="ft1">Kent Travel Agency · Đà Nẵng, Việt Nam</span> · <span data-t="demo">Preview version of the website</span></small>
   </div>
@@ -2038,6 +2061,61 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
     addEventListener("pointerup", function () { if (!down) return; down = false; s.style.scrollSnapType = ""; });
     s.addEventListener("click", function (e) { if (moved) e.preventDefault(); }, true);
   }
+  function initSwipe() {
+    var LBL = {en: "Swipe", zh: "左右滑动", ko: "옆으로 넘기기", ru: "Листайте", vi: "Vuốt ngang"};
+    var mq = matchMedia("(max-width:760px)"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+    ["#tabs", "#pkReg", "#pkTabs", "#strip"].forEach(function (sel) {
+      var el = $(sel); if (!el) return;
+      var sw = document.createElement("div"); sw.className = "sw"; sw.setAttribute("aria-hidden", "true");
+      sw.innerHTML = "<b></b><s><i></i></s>";
+      el.parentNode.insertBefore(sw, el.nextSibling);
+      var b = sw.firstChild, bar = sw.querySelector("i"), raf = 0, nudging = false, shown = false, tm = [];
+      function upd() {
+        raf = 0;
+        var max = el.scrollWidth - el.clientWidth, on = mq.matches && max > 6;
+        sw.classList.toggle("on", on);
+        if (!on) return;
+        b.textContent = LBL[lang] || LBL.en;
+        var w = Math.max(14, Math.round(64 * el.clientWidth / el.scrollWidth));
+        bar.style.width = w + "px";
+        bar.style.transform = "translateX(" + Math.round((64 - w) * Math.min(1, Math.max(0, el.scrollLeft / max))) + "px)";
+      }
+      function q() { if (!raf) raf = requestAnimationFrame(upd); }
+      function stop() { tm.forEach(clearTimeout); tm = []; if (nudging) { nudging = false; el.style.scrollSnapType = ""; } }
+      function keep() {
+        if (!mq.matches || nudging) return;
+        var a = el.querySelector('[aria-selected="true"],[aria-pressed="true"]'); if (!a) return;
+        var r = el.getBoundingClientRect(), s = a.getBoundingClientRect(), pad = 20;
+        if (s.left < r.left + pad) el.scrollTo({left: el.scrollLeft + s.left - r.left - pad, behavior: "smooth"});
+        else if (s.right > r.right - pad) el.scrollTo({left: el.scrollLeft + s.right - r.right + pad + 40, behavior: "smooth"});
+      }
+      el.addEventListener("scroll", function () { if (!nudging && el.scrollLeft > 8) sw.classList.add("used"); q(); }, {passive: true});
+      el.addEventListener("touchstart", stop, {passive: true});
+      el.addEventListener("pointerdown", stop);
+      el.addEventListener("click", function () { setTimeout(keep, 30); });
+      addEventListener("resize", q);
+      new MutationObserver(function () { q(); requestAnimationFrame(keep); }).observe(el, {childList: true});
+      if ("ResizeObserver" in window) new ResizeObserver(q).observe(el);
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (en) {
+          if (shown || !en[0].isIntersecting) return;
+          var max = el.scrollWidth - el.clientWidth;
+          if (!mq.matches || max < 7 || el.scrollLeft > 4 || calm.matches) return;
+          shown = true; io.disconnect();
+          tm.push(setTimeout(function () {
+            nudging = true; el.style.scrollSnapType = "none";
+            el.scrollTo({left: Math.min(90, max), behavior: "smooth"});
+            tm.push(setTimeout(function () {
+              el.scrollTo({left: 0, behavior: "smooth"});
+              tm.push(setTimeout(function () { nudging = false; el.style.scrollSnapType = ""; }, 700));
+            }, 700));
+          }, 450));
+        }, {threshold: 0.9});
+        io.observe(el);
+      }
+      upd();
+    });
+  }
   function initForm() {
     $("#fReg").addEventListener("change", fillTours);
     var d = $("#fDate"); if (d) { var n = new Date(); n.setDate(n.getDate() + 14); d.min = new Date().toISOString().slice(0, 10); }
@@ -2074,7 +2152,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
   initLang();
   $$("[data-count]").forEach(function (e) { observe(e); });
   var st = $("#steps"); if (st) observe(st);
-  initForm(); initScroll(); initStrip(); initMbar();
+  initForm(); initScroll(); initStrip(); initMbar(); initSwipe();
   requestAnimationFrame(function () { document.body.classList.add("ready"); });
   if (document.readyState === "complete") initHero(); else addEventListener("load", initHero);
   initBand();
