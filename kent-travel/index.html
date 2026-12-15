@@ -222,6 +222,77 @@ html:lang(zh) .pnote p,html:lang(ko) .pnote p{font-style:normal;font-weight:400}
 @media (max-width:1000px){.panel{grid-template-columns:1fr;gap:40px}.reg{position:static;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end}.reg h3{margin-top:0}.reg .ph{aspect-ratio:4/3}}
 @media (max-width:640px){.cards{grid-template-columns:1fr;gap:40px}.reg{grid-template-columns:1fr}.pnote{grid-template-columns:1fr;gap:12px}}
 
+/* готовые пакеты (15.12, программы от команды Kent) */
+#packages{background:var(--paper)}
+.pk-tabs{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0 28px;border-bottom:1px solid var(--line)}
+.pk-tab{position:relative;text-align:left;border:0;background:none;cursor:pointer;padding:26px 0 24px;color:var(--muted);font:inherit;transition:color .3s}
+.pk-tab::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line-2);transition:height .3s,background .3s}
+.pk-tab b{display:inline-block;font:300 clamp(48px,4.6vw,72px)/.9 var(--serif);letter-spacing:-.02em;margin-right:10px;vertical-align:bottom}
+.pk-tab span{display:inline-block;font-size:15px;font-weight:500;vertical-align:bottom;padding-bottom:6px}
+.pk-tab small{display:block;margin-top:12px;font-size:12.5px;letter-spacing:.06em;color:var(--accent);opacity:.75}
+.pk-tab:hover{color:var(--ink)}
+.pk-tab[aria-selected="true"]{color:var(--ink)}
+.pk-tab[aria-selected="true"]::before{height:3px;background:var(--accent)}
+.pk-tab[aria-selected="true"] small{opacity:1}
+.pk-body{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.5fr);gap:72px;align-items:start;margin-top:64px}
+.pk-body.show{animation:pin .8s var(--ease)}
+.pk-side{position:sticky;top:108px}
+body.nav-hidden .pk-side{top:28px}
+.pk-side .ph{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:var(--paper-2)}
+.pk-side .ph img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
+.pk-side .ph .dur{position:absolute;left:16px;top:16px;background:rgba(251,249,244,.95);color:var(--ink);font-size:13px;font-weight:500;letter-spacing:.04em;padding:7px 11px;border-radius:2px}
+.pk-side h3{margin-top:28px;font:300 clamp(30px,2.6vw,40px)/1.1 var(--serif);letter-spacing:-.01em}
+.pk-side .places{margin-top:10px;font-size:13.5px;letter-spacing:.06em;color:var(--accent)}
+.pk-perks{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
+.pk-perks li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.pk-perks li::before{content:"✦";flex:none;color:var(--accent);font-size:11px}
+.pk-side .btn{margin-top:28px;width:100%;justify-content:flex-start}
+.pk-side .pr{margin-top:12px;font-size:13.5px;color:var(--muted)}
+.pk-days{list-style:none;margin:0;padding:0;counter-reset:d}
+.pk-days>li{display:grid;grid-template-columns:96px minmax(0,1fr) 168px;gap:0 32px;padding:34px 0;border-top:1px solid var(--line)}
+.pk-days>li:first-child{border-top:0;padding-top:0}
+.pk-n{font:300 64px/.9 var(--serif);letter-spacing:-.03em;color:var(--accent)}
+.pk-c small{display:block;font:500 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+html:lang(zh) .pk-c small,html:lang(ko) .pk-c small{letter-spacing:.06em}
+.pk-c h4{margin:10px 0 0;font:400 clamp(24px,2vw,30px)/1.15 var(--serif)}
+.pk-c ul{list-style:none;margin:16px 0 0;padding:0}
+.pk-c ul li{position:relative;padding:5px 0 5px 22px;font-size:16px;line-height:1.55;color:#3d3a35}
+.pk-c ul li::before{content:"";position:absolute;left:0;top:15px;width:11px;height:1px;background:var(--accent)}
+.pk-days .ph{aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:var(--paper-2)}
+.pk-days .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.pk-days>li:hover .ph img{transform:scale(1.06)}
+.pk-inc{margin-top:84px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;background:var(--white);border:1px solid var(--line)}
+.pk-inc>div{padding:44px 44px 40px}
+.pk-inc>div+div{border-left:1px solid var(--line)}
+.pk-inc h4{margin:0 0 20px;font:400 clamp(24px,2vw,30px)/1.15 var(--serif)}
+.pk-inc ul{list-style:none;margin:0;padding:0}
+.pk-inc .il{columns:2;column-gap:36px}
+.pk-inc li{break-inside:avoid;display:flex;gap:12px;align-items:baseline;padding:7px 0;font-size:15.5px;line-height:1.5}
+.pk-inc .il li::before{content:"✓";flex:none;color:var(--accent);font-weight:600}
+.pk-inc .kl li::before{content:"·";flex:none;color:var(--accent);font-weight:700}
+.pk-inc p{margin:0 0 30px;color:var(--muted);font-size:15.5px}
+.pk-jump{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:8px;padding:24px 28px;background:var(--ink);color:var(--on);border-radius:2px;font:400 clamp(20px,1.7vw,24px)/1.25 var(--serif);transition:background .3s}
+.pk-jump:hover{background:#0b1116}
+.pk-jump i{flex:none;font-style:normal;font-family:var(--sans);font-size:22px;color:var(--accent-2);transition:transform .35s var(--ease)}
+.pk-jump:hover i{transform:translateX(6px)}
+@media (max-width:1100px){.pk-days>li{grid-template-columns:72px minmax(0,1fr)}.pk-days .ph{display:none}.pk-n{font-size:52px}}
+@media (max-width:1000px){.pk-body{grid-template-columns:1fr;gap:48px}.pk-side{position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start}.pk-side .ph{grid-row:span 6;aspect-ratio:4/5}.pk-side h3{margin-top:0}.pk-inc{grid-template-columns:1fr}.pk-inc>div+div{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:760px){.pk-tabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:22px;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut)}.pk-tabs::-webkit-scrollbar{display:none}.pk-tab{flex:none;min-width:150px;padding:20px 0 18px}.pk-tab b{font-size:44px}.pk-tab span{font-size:14px}.pk-side{display:block}.pk-side .ph{aspect-ratio:4/3}.pk-side h3{margin-top:24px}.pk-days>li{grid-template-columns:52px minmax(0,1fr);gap:0 16px;padding:28px 0}.pk-n{font-size:40px}.pk-c ul li{font-size:15.5px}.pk-inc>div{padding:30px 22px 28px}.pk-inc .il{columns:1}.pk-body{margin-top:40px}.pk-inc{margin-top:56px}}
+
+.pk-reg{display:flex;flex-wrap:wrap;gap:6px 36px;margin:0 0 26px}
+.pk-r{position:relative;border:0;background:none;cursor:pointer;padding:6px 0 10px;font:400 clamp(19px,1.6vw,24px)/1.1 var(--serif);color:var(--muted);transition:color .3s}
+.pk-r i{font:500 11px/1 var(--sans);font-style:normal;color:var(--accent);vertical-align:super;margin-left:6px;letter-spacing:.04em}
+.pk-r::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.pk-r:hover,.pk-r[aria-pressed="true"]{color:var(--ink)}
+.pk-r[aria-pressed="true"]::after{transform:scaleX(1)}
+.pk-var{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 28px;padding:26px 0 0}
+.pk-var[hidden]{display:none}
+.pk-var small{font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.pk-var button{border:0;border-bottom:1px solid transparent;background:none;cursor:pointer;padding:4px 0 5px;font:500 15.5px/1.3 var(--sans);color:var(--muted);transition:color .3s,border-color .3s}
+.pk-var button:hover{color:var(--ink)}
+.pk-var button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+@media (max-width:760px){.pk-reg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:24px;margin:0 calc(var(--gut) * -1) 18px;padding-inline:var(--gut)}.pk-reg::-webkit-scrollbar{display:none}.pk-r{flex:none;font-size:19px}.pk-var{gap:8px 20px;padding-top:20px}.pk-var small{flex-basis:100%}}
 /* видео-полоса с цитатой */
 .band{position:relative;height:min(92vh,860px);min-height:520px;overflow:hidden;color:var(--on);display:flex;align-items:center;background:#0e141a}
 .band video,.band img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
@@ -443,6 +514,20 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
   </div>
 </section>
 
+<section class="sec" id="packages">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="label rv" id="pkK">Premium packages</span><h2 class="h2 rv" id="pkH"></h2></div>
+      <p class="lead rv" id="pkL"></p>
+    </div>
+    <div class="pk-reg rv" id="pkReg"></div>
+    <div class="pk-tabs rv" role="tablist" id="pkTabs"></div>
+    <div class="pk-var" id="pkVar" hidden></div>
+    <div class="pk-body" id="pkBody"><aside class="pk-side" id="pkSide"></aside><ol class="pk-days" id="pkDays"></ol></div>
+    <div class="pk-inc rv" id="pkInc"></div>
+  </div>
+</section>
+
 <section class="band" id="band">
   <picture><source media="(max-width:700px)" srcset="img/band-m-poster.webp" type="image/webp"><source srcset="img/band-poster.webp" type="image/webp"><img src="img/band-poster.jpg" alt="" loading="lazy"></picture>
   <video id="bandVid" muted playsinline loop preload="none" aria-hidden="true"></video>
@@ -616,7 +701,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
   var REEL = [[0, "north", "Hạ Long"], [3.2, "north", "Sa Pa"], [6.4, "north", ""], [9.6, "central", "Bà Nà Hills"], [12.8, "central", "Đà Nẵng"], [16, "south", "Sài Gòn"], [19.2, "south", "Mekong"], [22.4, "", ""]];
   var REEL_LEN = 27.4;
   /* соцсети Kent: вписать ссылки, когда пришлют (15.12 спросил в группе); пустая ссылка — кнопки нет */
-  var SOCIAL = {soFb: "", soXhs: "", soIg: ""};
+  var SOCIAL = {soFb: "https://www.facebook.com/kentmilano1994/", soXhs: "", soIg: ""};  /* FB из их же программ туров 15.12 */
 
   /* отзывы с Google, как написаны гостями */
   var REVIEWS = [
@@ -929,6 +1014,736 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
 
   var lang = "en";
   var EN_TXT = {};
+  /* пакеты Kent (15.12, из docx команды «210 … Premium package»): id, регион, дней, ночей, фото, места, дни по порядку. Цены не показываем — Kent просил */
+  var PKGS = [
+    ["pk4", "central", 4, 3, "k-hoian", "Đà Nẵng · Hội An · Bà Nà", ["arrHA", "dn", "bana", "dep"]],
+    ["pk5d", "central", 5, 4, "pk-coconut", "Đà Nẵng · Bà Nà · Hội An", ["arrDN", "dn", "bana", "hoian", "dep"]],
+    ["pk5h", "central", 5, 4, "pk-incense", "Đà Nẵng · Huế · Bà Nà · Hội An", ["arrST", "hue", "bana", "hoian", "dep"]],
+    ["pk6", "central", 6, 5, "pk-bana", "Đà Nẵng · Huế · Bà Nà · Hội An", ["arrFree", "hue", "dn", "bana", "hoian", "dep"]]
+  ];
+  var PKDAY = {arrHA: ["lanterns", "L"], arrDN: ["k-dragon", "L"], arrST: ["k-ladybuddha", "L"], arrFree: ["k-beach", "L"], dn: ["pk-lovebridge", "BL"], bana: ["goldenbridge", "BL"], hue: ["hue", "BL"], hoian: ["pk-coconut", "BL"], dep: ["k-restaurant", "B"]};
+  var PK = {};
+  PK.en = {
+    k: "Premium packages · Da Nang", h: "Whole trips, <em>planned day by day</em>",
+    l: "Kent's ready-made itineraries, from the pick-up at Da Nang airport to the last coffee before your flight. Everything is flexible: swap a day or add a night.",
+    n: {pk4: "days · 3 nights", pk5d: "days · 4 nights", pk5h: "days · with Huế", pk6: "days · 5 nights"},
+    t: {pk4: "Da Nang, Hội An & Bà Nà in 4 days", pk5d: "Da Nang & Hội An at an easy pace", pk5h: "Da Nang, Huế & Hội An", pk6: "All of central Vietnam in 6 days"},
+    perks: ["Personal butler: Kent himself", "VIP fast-track at the airport", "Flexible itinerary", "No deposit, no shopping stops"],
+    day: "Day {n}", B: "Breakfast", L: "Lunch", ask: "Ask the price on WhatsApp", pr: "Price depends on your dates and group",
+    inc: "Included in every package", not: "Not included", kid: "Children", jump: "Full day-by-day packages from Da Nang",
+    wa: "Hi Kent! I'm interested in the package: {t} ({d}). Dates: … People: …",
+    x: {meet: "Pick-up at Da Nang airport with your name sign, VIP fast-track through immigration", sim: "A free SIM card with data for everyone", bc: "Welcome lunch at Bếp Cuốn, listed in the Michelin Guide"},
+    d: {
+      arrHA: ["Arrival · Hội An by night", ["@meet", "@sim", "@bc", "Hotel check-in, then the coconut forest by basket boat, with coconut desserts", "Hội An Old Town: the 400-year-old Japanese Bridge, Fujian Assembly Hall, a 200-year-old merchant house", "Hội An night market"]],
+      arrDN: ["Arrival · Da Nang city", ["@meet", "@sim", "@bc", "Da Nang Museum", "Dragon Bridge and the Love Bridge", "Mỹ Khê beach", "Free evening: night market or a massage near the hotel"]],
+      arrST: ["Arrival · Sơn Trà and the beach", ["@meet", "@sim", "@bc", "Linh Ứng Pagoda on Sơn Trà, with Vietnam's tallest Lady Buddha", "The pink cathedral, built by the French in 1923", "Mỹ Khê beach"]],
+      arrFree: ["Arrival · an easy first day", ["@meet", "@sim", "Welcome lunch at a Michelin Guide restaurant", "Hotel check-in and a free afternoon", "Free evening: night market or a massage near the hotel"]],
+      dn: ["Da Nang, all day", ["Linh Ứng Pagoda and the Lady Buddha on Sơn Trà peninsula", "The pink cathedral (1923)", "Food tour in Hàn Market, then coconut or salted coffee", "Seafood lunch at Mộc Quán or Bếp Hên, both in the Michelin Guide", "Marble Mountains, with a view over the sea", "Free time at a shopping mall", "Evening Hàn River cruise: the Dragon Bridge fire and water show on Fri–Sun, Apsara dance and fruit on other days"]],
+      bana: ["Bà Nà Hills", ["45 minutes to Bà Nà Hills, then one of the longest cable cars in the world", "The Golden Bridge held by giant stone hands", "French village, old wine cellar, Le Jardin d'Amour gardens", "International buffet lunch on the mountain", "Fantasy Park games included", "Come down when you like (the park closes at 5 pm); evening on Bạch Đằng street or at Sơn Trà night market"]],
+      hue: ["Huế, the old capital", ["Hải Vân Pass, with a coffee stop at the top", "Photo stop at Lăng Cô Bay", "About two hours inside the Imperial City of the Nguyễn dynasty", "Royal-style lunch at Hoàng Phú restaurant", "Thiên Mụ Pagoda, more than 400 years old", "The colourful incense village, then back to Da Nang"]],
+      hoian: ["Hội An, UNESCO town", ["Free morning, or a duck farm and a rice-field café on the way", "Coconut forest by basket boat, with coconut desserts", "Lunch: bánh mì Phượng and Mót herbal drink", "Check-in at a hotel in the Old Town", "Japanese Bridge, Fujian Assembly Hall, an old merchant house", "Hội An night market (the Memories Show is optional, not included)"]],
+      dep: ["Goodbye, Vietnam", ["Breakfast and check-out", "Coffee and last-minute shopping", "Private van to the airport at the time of your flight", "Bánh mì and Vietnamese coffee at the airport (ask Kent in advance)"]]
+    },
+    il: ["VIP fast-track at immigration", "4-star hotels in good locations", "Private van and driver, no time limit", "Hotel breakfast every day and the lunches in the itinerary", "All entrance tickets in the itinerary", "Free SIM or eSIM with unlimited data", "Coffee every day (order with the guide an hour ahead)", "Drinking water all day and a universal adapter", "Chinese- or English-speaking guide", "Free wheelchair, baby stroller and walking stick", "Travel insurance", "Pay in any currency, no deposit"],
+    nl: "Flights, other meals and personal expenses.",
+    kl: ["Under 100 cm or under 4: free", "100–140 cm or under 8: 50%, sharing the parents' bed", "Over 140 cm or 8 and older: adult price"]
+  };
+  PK.zh = {
+    k: "岘港精品套餐", h: "完整行程，<em>每天都安排好</em>",
+    l: "Kent的现成行程：从岘港机场接机，到登机前的最后一杯咖啡。全程灵活，可以换一天，也可以加一晚。",
+    n: {pk4: "天3晚", pk5d: "天4晚", pk5h: "天4晚 · 含顺化", pk6: "天5晚"},
+    t: {pk4: "岘港·会安·巴拿山 4天3晚", pk5d: "岘港与会安 慢游5天4晚", pk5h: "岘港·顺化·会安 5天4晚", pk6: "越南中部全览 6天5晚"},
+    perks: ["专属管家：Kent本人", "机场VIP快速通关", "行程灵活可调", "无需订金，无购物点"],
+    day: "第{n}天", B: "早餐", L: "午餐", ask: "WhatsApp询价", pr: "价格按日期和人数报价",
+    inc: "每个套餐都包含", not: "不含", kid: "儿童", jump: "查看岘港套餐每日行程",
+    wa: "Kent您好！我对这个套餐感兴趣：{t}（{d}）。日期：… 人数：…",
+    x: {meet: "岘港机场举牌接机，VIP快速通道入境", sim: "每人赠送一张流量电话卡", bc: "欢迎午餐：米其林指南推荐的Bếp Cuốn餐厅"},
+    d: {
+      arrHA: ["抵达 · 夜游会安", ["@meet", "@sim", "@bc", "入住酒店，乘簸箕船游椰林，品尝椰子甜品", "会安古镇：400年的日本桥、福建会馆、200年的老商宅", "会安夜市"]],
+      arrDN: ["抵达 · 岘港市区", ["@meet", "@sim", "@bc", "岘港博物馆", "龙桥与爱情桥", "美溪海滩", "晚上自由活动：夜市或酒店附近按摩"]],
+      arrST: ["抵达 · 山茶半岛与海滩", ["@meet", "@sim", "@bc", "山茶半岛灵应寺，越南最高的观音像", "粉红教堂，法国人1923年建造", "美溪海滩"]],
+      arrFree: ["抵达 · 轻松的第一天", ["@meet", "@sim", "米其林指南餐厅欢迎午餐", "入住酒店，下午自由活动", "晚上自由活动：夜市或酒店附近按摩"]],
+      dn: ["岘港一日游", ["山茶半岛灵应寺与观音像", "粉红教堂（1923年）", "韩市场美食之旅，再来一杯椰子咖啡或盐咖啡", "海鲜午餐：米其林指南推荐的Mộc Quán或Bếp Hên", "五行山，俯瞰大海", "商场自由购物", "晚上汉江游船：周五至周日看龙桥喷火喷水，平日看Apsara舞蹈、吃水果"]],
+      bana: ["巴拿山", ["车程45分钟，乘坐世界最长的缆车之一上山", "佛手金桥", "法国村、古酒窖、爱情花园", "山顶国际自助午餐", "梦幻乐园游戏免费", "下山时间自定（下午5点闭园），晚上漫步白藤街或逛山茶夜市"]],
+      hue: ["古都顺化", ["海云岭，山顶停留喝咖啡", "朗姑湾拍照", "阮朝皇城游览约两小时", "皇家风味午餐：Hoàng Phú餐厅", "天姥寺，400多年历史", "彩色香村，然后返回岘港"]],
+      hoian: ["会安，世界文化遗产古镇", ["上午自由活动，或顺路参观鸭场和稻田咖啡馆", "乘簸箕船游椰林，品尝椰子甜品", "午餐：Phượng法棍和会安草药茶Mót", "入住古镇酒店", "日本桥、福建会馆、老商宅", "会安夜市（会安印象秀自选，不含）"]],
+      dep: ["再见，越南", ["早餐后退房", "喝咖啡、最后购物", "按航班时间专车送机", "机场送上越南法棍和咖啡（请提前告诉Kent）"]]
+    },
+    il: ["入境VIP快速通道", "地段好的四星级酒店", "专车司机，不限时间", "每天酒店早餐和行程内午餐", "行程内所有门票", "免费无限流量电话卡或eSIM", "每天一杯咖啡（提前一小时告诉导游）", "全天饮用水和万能转换插头", "中文或英文导游", "免费轮椅、婴儿车、拐杖", "旅游保险", "任何货币付款，无需订金"],
+    nl: "机票、其他餐食和个人消费。",
+    kl: ["100厘米以下或4岁以下：免费", "100–140厘米或8岁以下：半价，与父母同床", "140厘米以上或8岁以上：按成人价"]
+  };
+  PK.ko = {
+    k: "다낭 프리미엄 패키지", h: "완성된 여행, <em>하루하루 계획대로</em>",
+    l: "다낭 공항 픽업부터 비행기 타기 전 마지막 커피까지, Kent가 준비한 일정입니다. 하루를 바꾸거나 하룻밤을 더해도 됩니다.",
+    n: {pk4: "일 · 3박", pk5d: "일 · 4박", pk5h: "일 · 4박 · 후에", pk6: "일 · 5박"},
+    t: {pk4: "다낭·호이안·바나힐 3박 4일", pk5d: "다낭과 호이안 여유롭게 4박 5일", pk5h: "다낭·후에·호이안 4박 5일", pk6: "베트남 중부 일주 5박 6일"},
+    perks: ["전담 버틀러: Kent 대표", "공항 VIP 패스트트랙", "일정 변경 가능", "예약금 없음, 쇼핑 강요 없음"],
+    day: "{n}일차", B: "조식", L: "중식", ask: "WhatsApp으로 가격 문의", pr: "가격은 날짜와 인원에 따라 안내",
+    inc: "모든 패키지 포함", not: "불포함", kid: "어린이", jump: "다낭 패키지 일정 자세히 보기",
+    wa: "안녕하세요 Kent! 이 패키지에 관심 있어요: {t} ({d}). 날짜: … 인원: …",
+    x: {meet: "다낭 공항에서 이름 피켓으로 마중, VIP 패스트트랙으로 입국 심사", sim: "1인 1개 데이터 유심 무료", bc: "환영 점심: 미쉐린 가이드에 오른 Bếp Cuốn"},
+    d: {
+      arrHA: ["도착 · 호이안의 밤", ["@meet", "@sim", "@bc", "호텔 체크인 후 바구니배로 코코넛 숲, 코코넛 디저트", "호이안 구시가: 400년 된 일본교, 복건회관, 200년 된 상인의 집", "호이안 야시장"]],
+      arrDN: ["도착 · 다낭 시내", ["@meet", "@sim", "@bc", "다낭 박물관", "용다리와 사랑의 다리", "미케 해변", "저녁 자유: 야시장 또는 호텔 근처 마사지"]],
+      arrST: ["도착 · 선짜 반도와 해변", ["@meet", "@sim", "@bc", "선짜 반도 린응사, 베트남에서 가장 큰 해수관음상", "1923년 프랑스인이 지은 핑크 성당", "미케 해변"]],
+      arrFree: ["도착 · 여유로운 첫날", ["@meet", "@sim", "미쉐린 가이드 식당에서 환영 점심", "호텔 체크인, 오후 자유 시간", "저녁 자유: 야시장 또는 호텔 근처 마사지"]],
+      dn: ["다낭 하루", ["선짜 반도 린응사와 해수관음상", "핑크 성당(1923년)", "한시장 푸드 투어, 코코넛 커피나 소금 커피", "점심: 미쉐린 가이드 해산물 식당 Mộc Quán 또는 Bếp Hên", "오행산, 바다 전망", "쇼핑몰 자유 시간", "저녁 한강 크루즈: 금~일은 용다리 불·물 쇼, 평일은 압사라 춤과 과일"]],
+      bana: ["바나힐", ["45분 이동 후 세계에서 가장 긴 케이블카 중 하나 탑승", "거대한 손이 받친 골든 브리지", "프랑스 마을, 옛 와인 저장고, 사랑의 정원", "산 위 인터내셔널 뷔페 점심", "판타지 파크 놀이기구 무료", "하산 시간 자유(오후 5시 폐장), 저녁 박당 거리 산책 또는 선짜 야시장"]],
+      hue: ["옛 수도 후에", ["하이반 고개, 정상에서 커피 한 잔", "랑꼬 만 사진 스톱", "응우옌 왕조 황성 약 2시간 관람", "왕실풍 점심: Hoàng Phú 식당", "400년 넘은 티엔무 사원", "알록달록한 향 마을, 다낭으로 복귀"]],
+      hoian: ["유네스코 마을 호이안", ["오전 자유, 또는 가는 길에 오리 농장과 논 뷰 카페", "바구니배로 코코넛 숲, 코코넛 디저트", "점심: 반미 프엉과 호이안 약초 음료 못", "구시가 호텔 체크인", "일본교, 복건회관, 옛 상인의 집", "호이안 야시장(메모리즈 쇼는 선택, 불포함)"]],
+      dep: ["안녕, 베트남", ["조식 후 체크아웃", "커피와 마지막 쇼핑", "항공편 시간에 맞춰 전용차로 공항 이동", "공항에서 반미와 베트남 커피(Kent에게 미리 요청)"]]
+    },
+    il: ["입국 VIP 패스트트랙", "위치 좋은 4성급 호텔", "전용 차량과 기사, 시간 제한 없음", "매일 호텔 조식, 일정 내 점심", "일정 내 모든 입장권", "무제한 데이터 유심 또는 eSIM", "매일 커피(1시간 전 가이드에게 주문)", "하루 종일 생수, 멀티 어댑터", "중국어 또는 영어 가이드", "휠체어, 유모차, 지팡이 무료", "여행자 보험", "모든 통화로 결제, 예약금 없음"],
+    nl: "항공권, 기타 식사, 개인 경비.",
+    kl: ["100cm 미만 또는 4세 미만: 무료", "100–140cm 또는 8세 미만: 50%, 부모와 같은 침대", "140cm 이상 또는 8세 이상: 성인 요금"]
+  };
+  PK.ru = {
+    k: "Готовые пакеты · Дананг", h: "Вся поездка, <em>расписанная по дням</em>",
+    l: "Готовые маршруты Kent: от встречи в аэропорту Дананга до последнего кофе перед вылетом. Всё гибко: можно поменять день или добавить ночь.",
+    n: {pk4: "дня · 3 ночи", pk5d: "дней · 4 ночи", pk5h: "дней · с Хюэ", pk6: "дней · 5 ночей"},
+    t: {pk4: "Дананг, Хойан и Бана Хиллс за 4 дня", pk5d: "Дананг и Хойан без спешки", pk5h: "Дананг, Хюэ и Хойан", pk6: "Весь центр Вьетнама за 6 дней"},
+    perks: ["Личный помощник — сам Kent", "VIP-коридор на паспортном контроле", "Маршрут можно менять", "Без предоплаты и без магазинов"],
+    day: "День {n}", B: "Завтрак", L: "Обед", ask: "Узнать цену в WhatsApp", pr: "Цена зависит от дат и числа гостей",
+    inc: "Входит в каждый пакет", not: "Не входит", kid: "Дети", jump: "Готовые пакеты из Дананга по дням",
+    wa: "Здравствуйте, Kent! Интересует пакет: {t} ({d}). Даты: … Человек: …",
+    x: {meet: "Встреча в аэропорту Дананга с табличкой, VIP-коридор на паспортном контроле", sim: "Бесплатная сим-карта с интернетом каждому", bc: "Приветственный обед в Bếp Cuốn из гида Michelin"},
+    d: {
+      arrHA: ["Прилёт · вечерний Хойан", ["@meet", "@sim", "@bc", "Заселение, потом кокосовый лес на круглых лодках и кокосовые десерты", "Старый Хойан: Японский мост (400 лет), Фуцзяньский зал, купеческий дом (200 лет)", "Ночной рынок Хойана"]],
+      arrDN: ["Прилёт · Дананг", ["@meet", "@sim", "@bc", "Музей Дананга", "Мост Дракона и Мост любви", "Пляж Микхе", "Вечер свободен: ночной рынок или массаж рядом с отелем"]],
+      arrST: ["Прилёт · Шонча и пляж", ["@meet", "@sim", "@bc", "Пагода Линьынг на Шонче, самая высокая статуя Гуаньинь во Вьетнаме", "Розовый собор, построен французами в 1923 году", "Пляж Микхе"]],
+      arrFree: ["Прилёт · спокойный первый день", ["@meet", "@sim", "Приветственный обед в ресторане из гида Michelin", "Заселение и свободный день в отеле", "Вечер свободен: ночной рынок или массаж рядом с отелем"]],
+      dn: ["Дананг за день", ["Пагода Линьынг и статуя Гуаньинь на полуострове Шонча", "Розовый собор (1923)", "Гастротур по рынку Хан, потом кокосовый или солёный кофе", "Обед из морепродуктов в Mộc Quán или Bếp Hên из гида Michelin", "Мраморные горы с видом на море", "Свободное время в торговом центре", "Вечерний круиз по реке Хан: с пятницы по воскресенье огненное шоу Моста Дракона, в будни танец апсар и фрукты"]],
+      bana: ["Бана Хиллс", ["45 минут до Бана Хиллс и одна из самых длинных канатных дорог в мире", "Золотой мост на каменных руках", "Французская деревня, старый винный погреб, сад любви", "Обед-буфет на вершине", "Аттракционы Fantasy Park включены", "Спуск когда захотите (парк до 17:00), вечером набережная Батьданг или ночной рынок Шонча"]],
+      hue: ["Хюэ, старая столица", ["Перевал Хайван с остановкой на кофе", "Фотостоп у залива Лангко", "Около двух часов в Императорском городе династии Нгуен", "Обед в королевском стиле в Hoàng Phú", "Пагода Тхьенму, ей больше 400 лет", "Разноцветная деревня благовоний и обратно в Дананг"]],
+      hoian: ["Хойан, город ЮНЕСКО", ["Свободное утро или по пути утиная ферма и кафе среди рисовых полей", "Кокосовый лес на круглых лодках, кокосовые десерты", "Обед: бань ми Фыонг и травяной напиток мот", "Заселение в отель в Старом городе", "Японский мост, Фуцзяньский зал, купеческий дом", "Ночной рынок Хойана (шоу Memories по желанию, не входит)"]],
+      dep: ["До свидания, Вьетнам", ["Завтрак и выезд из отеля", "Кофе и покупки напоследок", "Машина в аэропорт ко времени вашего рейса", "Бань ми и вьетнамский кофе в аэропорту (заказать у Kent заранее)"]]
+    },
+    il: ["VIP-коридор на паспортном контроле", "Отели 4★ в удобных местах", "Своя машина с водителем без ограничения по времени", "Завтраки в отеле и обеды по программе", "Все входные билеты по программе", "Сим-карта или eSIM с безлимитным интернетом", "Кофе каждый день (заказать у гида за час)", "Вода весь день и универсальный переходник", "Гид, говорящий по-китайски или по-английски", "Кресло-коляска, детская коляска и трость бесплатно", "Страховка", "Оплата в любой валюте, без предоплаты"],
+    nl: "Перелёт, другие обеды и ужины, личные расходы.",
+    kl: ["До 100 см или до 4 лет — бесплатно", "100–140 см или до 8 лет — 50%, спят с родителями", "Выше 140 см или от 8 лет — как взрослые"]
+  };
+  PK.vi = {
+    k: "Gói cao cấp · Đà Nẵng", h: "Trọn chuyến đi, <em>lên lịch từng ngày</em>",
+    l: "Lịch trình có sẵn của Kent, từ lúc đón ở sân bay Đà Nẵng đến ly cà phê cuối cùng trước giờ bay. Linh hoạt: đổi một ngày hay thêm một đêm đều được.",
+    n: {pk4: "ngày 3 đêm", pk5d: "ngày 4 đêm", pk5h: "ngày 4 đêm · Huế", pk6: "ngày 5 đêm"},
+    t: {pk4: "Đà Nẵng · Hội An · Bà Nà 4N3Đ", pk5d: "Đà Nẵng và Hội An thong thả 5N4Đ", pk5h: "Đà Nẵng · Huế · Hội An 5N4Đ", pk6: "Trọn miền Trung 6N5Đ"},
+    perks: ["Quản gia riêng: anh Kent", "Fast track VIP ở sân bay", "Lịch trình linh hoạt", "Không cọc, không ép mua sắm"],
+    day: "Ngày {n}", B: "Sáng", L: "Trưa", ask: "Hỏi giá qua WhatsApp", pr: "Giá tùy ngày đi và số khách",
+    inc: "Gói nào cũng có", not: "Không bao gồm", kid: "Trẻ em", jump: "Xem các gói Đà Nẵng theo từng ngày",
+    wa: "Chào Kent! Mình quan tâm gói: {t} ({d}). Ngày đi: … Số người: …",
+    x: {meet: "Đón tại sân bay Đà Nẵng với bảng tên, nhập cảnh qua làn VIP", sim: "Tặng mỗi khách một sim data", bc: "Ăn trưa chào mừng ở Bếp Cuốn (Michelin Guide)"},
+    d: {
+      arrHA: ["Đón khách · Hội An về đêm", ["@meet", "@sim", "@bc", "Nhận phòng, đi rừng dừa bằng thuyền thúng, ăn chè dừa", "Phố cổ Hội An: Chùa Cầu 400 năm, Hội quán Phúc Kiến, nhà cổ 200 năm", "Chợ đêm Hội An"]],
+      arrDN: ["Đón khách · Đà Nẵng", ["@meet", "@sim", "@bc", "Bảo tàng Đà Nẵng", "Cầu Rồng và cầu Tình Yêu", "Biển Mỹ Khê", "Buổi tối tự do: chợ đêm hoặc massage gần khách sạn"]],
+      arrST: ["Đón khách · Sơn Trà và biển", ["@meet", "@sim", "@bc", "Chùa Linh Ứng Sơn Trà, tượng Quan Âm cao nhất Việt Nam", "Nhà thờ màu hồng, người Pháp xây năm 1923", "Biển Mỹ Khê"]],
+      arrFree: ["Đón khách · ngày đầu thong thả", ["@meet", "@sim", "Ăn trưa chào mừng ở nhà hàng Michelin Guide", "Nhận phòng, buổi chiều tự do", "Buổi tối tự do: chợ đêm hoặc massage gần khách sạn"]],
+      dn: ["Một ngày Đà Nẵng", ["Chùa Linh Ứng và tượng Quan Âm trên bán đảo Sơn Trà", "Nhà thờ màu hồng (1923)", "Ăn vặt ở chợ Hàn, cà phê dừa hoặc cà phê muối", "Ăn trưa hải sản ở Mộc Quán hoặc Bếp Hên (Michelin Guide)", "Ngũ Hành Sơn, ngắm biển", "Tự do mua sắm ở trung tâm thương mại", "Tối du thuyền sông Hàn: Cầu Rồng phun lửa phun nước từ thứ 6 đến chủ nhật, ngày thường xem múa Apsara, ăn trái cây"]],
+      bana: ["Bà Nà Hills", ["45 phút lên Bà Nà, đi một trong những tuyến cáp treo dài nhất thế giới", "Cầu Vàng trên đôi bàn tay khổng lồ", "Làng Pháp, hầm rượu cổ, vườn hoa Le Jardin d'Amour", "Buffet trưa quốc tế trên núi", "Miễn phí trò chơi Fantasy Park", "Về lúc nào tùy ý (đóng cửa 17h), tối dạo phố Bạch Đằng hoặc chợ đêm Sơn Trà"]],
+      hue: ["Cố đô Huế", ["Đèo Hải Vân, dừng uống cà phê ngắm cảnh", "Dừng chụp ảnh vịnh Lăng Cô", "Khoảng 2 tiếng tham quan Đại Nội triều Nguyễn", "Ăn trưa kiểu cung đình ở nhà hàng Hoàng Phú", "Chùa Thiên Mụ hơn 400 năm", "Làng hương nhiều màu, rồi về Đà Nẵng"]],
+      hoian: ["Hội An, di sản UNESCO", ["Buổi sáng tự do, hoặc ghé trại vịt và quán cà phê giữa đồng lúa", "Rừng dừa bằng thuyền thúng, chè dừa", "Ăn trưa bánh mì Phượng, uống nước Mót", "Nhận phòng khách sạn ở phố cổ", "Chùa Cầu, Hội quán Phúc Kiến, nhà cổ", "Chợ đêm Hội An (Ký Ức Hội An tự chọn, không bao gồm)"]],
+      dep: ["Tạm biệt Việt Nam", ["Ăn sáng, trả phòng", "Cà phê, mua sắm lần cuối", "Xe riêng đưa ra sân bay theo giờ bay", "Bánh mì và cà phê Việt ở sân bay (đặt trước với anh Kent)"]]
+    },
+    il: ["Fast track VIP khi nhập cảnh", "Khách sạn 4 sao vị trí đẹp", "Xe riêng và tài xế, không giới hạn thời gian", "Ăn sáng ở khách sạn mỗi ngày, ăn trưa theo lịch trình", "Tất cả vé tham quan trong lịch trình", "Sim hoặc eSIM data không giới hạn", "Cà phê mỗi ngày (đặt với hướng dẫn viên trước 1 tiếng)", "Nước uống cả ngày, ổ cắm đa năng", "Hướng dẫn viên tiếng Trung hoặc tiếng Anh", "Miễn phí xe lăn, xe đẩy em bé, gậy chống", "Bảo hiểm du lịch", "Thanh toán bằng mọi loại tiền, không cọc"],
+    nl: "Vé máy bay, các bữa ăn khác, chi phí cá nhân.",
+    kl: ["Dưới 100 cm hoặc dưới 4 tuổi: miễn phí", "100–140 cm hoặc dưới 8 tuổi: 50%, ngủ chung với bố mẹ", "Trên 140 cm hoặc từ 8 tuổi: tính như người lớn"]
+  };
+  LANGS.forEach(function (l) { T[l].waPk_ = PK[l].wa; PKGS.forEach(function (p) { T[l][p[0] + "_t"] = PK[l].t[p[0]]; }); });
+  /* 15.12 16:11–16:12: пакеты Хошимина (код 107) и Фукуока (305) от команды Kent */
+  PKGS.push(
+    ["pkS4", "south", 4, 3, "pk-baden", "Sài Gòn · Tây Ninh", ["sArr4", "sBaden4", "sCity4", "sDep"]],
+    ["pkS5c", "south", 5, 4, "mekong2", "Sài Gòn · Mỹ Tho · Cần Thơ", ["sArrC", "sCityC", "sMekong", "sCaiRang", "sDep"]],
+    ["pkS5t", "south", 5, 4, "pk-caodai", "Sài Gòn · Củ Chi · Tây Ninh", ["sArrT", "sCityT", "sCuchiT", "sBadenT", "sDep"]],
+    ["pkS6", "south", 6, 5, "pk-landmark81", "Sài Gòn · Mekong · Củ Chi · Tây Ninh", ["sArr6", "sCity6", "sMekong6", "sCaiCuchi", "sBaden6", "sDep"]],
+    ["pq4", "pq", 4, 3, "pk-pqbeach", "Dinh Cậu · Safari · Hòn Thơm", ["pArr", "pSafari", "pHonThom", "pDep"]],
+    ["pq5", "pq", 5, 4, "pk-vinwonders", "Safari · VinWonders · Hòn Thơm", ["pArr", "pSafari", "pVinW", "pHonThom", "pDep"]],
+    ["pq6", "pq", 6, 5, "pqislands", "VinWonders · Hòn Thơm · An Thới", ["pArr", "pSafari", "pVinW", "pHonThom", "pIslands", "pDep"]]
+  );
+  var PKDAY2 = {sArr4: ["saigon", "L"], sBaden4: ["pk-baden", "BL"], sCity4: ["saigon2", "B"], sDep: ["saigon2", "B"],
+    sArrC: ["saigon", "L"], sCityC: ["pk-cruise", "BD"], sMekong: ["mekong2", "BL"], sCaiRang: ["mekong", "B"],
+    sArrT: ["saigon", "L"], sCityT: ["pk-cruise", "BD"], sCuchiT: ["pk-caodai", "B"], sBadenT: ["pk-baden", "BL"],
+    sArr6: ["saigon", "L"], sCity6: ["saigon2", "B"], sMekong6: ["mekong2", "BL"], sCaiCuchi: ["mekong", "B"], sBaden6: ["pk-baden", "BL"],
+    pArr: ["pq-sunrise", "L"], pSafari: ["phuquoc", "B"], pVinW: ["pk-vinwonders", "BL"], pHonThom: ["pq-cable", "BL"], pIslands: ["pqislands", "BL"], pDep: ["pk-pqbeach", "B"]};
+  Object.keys(PKDAY2).forEach(function (k) { PKDAY[k] = PKDAY2[k]; });
+  var PKM = {};
+  PKM.en = {
+    k: "Premium packages", l: "Kent's ready-made itineraries, from the airport pick-up to the last coffee before your flight. Everything is flexible: swap a day or add a night.",
+    jump: "Ready-made packages, day by day", D: "Dinner",
+    n: {pkS4: "days · 3 nights", pkS5c: "days · Mekong", pkS5t: "days · Tây Ninh", pkS6: "days · 5 nights", pq4: "days · 3 nights", pq5: "days · 4 nights", pq6: "days · 5 nights"},
+    t: {pkS4: "Saigon & Bà Đen Mountain", pkS5c: "Saigon & the Mekong Delta", pkS5t: "Saigon, Củ Chi & Tây Ninh", pkS6: "The whole south in 6 days", pq4: "Phú Quốc in 4 days", pq5: "Phú Quốc with VinWonders", pq6: "Phú Quốc and the islands"},
+    perks: {south: ["VIP fast-track at Tân Sơn Nhất airport", "Private car and driver", "Chinese- or English-speaking guide", "No deposit, no shopping stops"], pq: ["VIP fast-track at the airport", "Park and show tickets included", "Chinese- or English-speaking guide", "No deposit, no shopping stops"]},
+    x: {meetS: "Pick-up at Tân Sơn Nhất airport with your name sign, VIP fast-track through immigration", bcS: "Welcome lunch at Bếp Cuốn Saigon", meetP: "Pick-up at Phú Quốc airport with your name sign, VIP fast-track through immigration"},
+    d: {
+      sArr4: ["Arrival · French Saigon", ["@meetS", "@sim", "@bcS", "Notre-Dame Cathedral and the Central Post Office", "Reunification Palace", "Photos at the Opera House"]],
+      sBaden4: ["Bà Đen Mountain & Cao Đài", ["Cable car up Bà Đen in Tây Ninh, the highest peak in the south (986 m)", "Buffet lunch on the mountain", "The 72-metre bronze Lady Buddha and Linh Sơn Tiên Thạch pagoda, over 300 years old", "Cao Đài Holy See and its midday ceremony", "Back to Saigon in the evening"]],
+      sCity4: ["Saigon markets & nightlife", ["Bến Thành Market", "Saigon Opera House, finished in 1900", "Bình Tây Market in Chợ Lớn", "Evening on Bùi Viện street"]],
+      sDep: ["Goodbye, Vietnam", ["Breakfast and a free morning", "Coffee and last-minute shopping", "Check-out and transfer to the airport"]],
+      sArrC: ["Arrival · Saigon city tour", ["@meetS", "@sim", "@bcS", "Notre-Dame Cathedral and the Central Post Office", "Reunification Palace", "Bến Thành Market"]],
+      sCityC: ["Saigon's hidden corners", ["Flower market and Thiên Hậu Pagoda in Chợ Lớn", "Bình Tây Market", "Saigon Opera House", "Landmark 81, the tallest building in Vietnam (optional)", "Dinner cruise on the Saigon River aboard the Bến Nghé, with a traditional show"]],
+      sMekong: ["Mekong: Mỹ Tho to Cần Thơ", ["About 4 hours' drive, with a stop in Mỹ Tho", "Boat trip on the Tiền River past the Dragon, Unicorn, Turtle and Phoenix islets", "Riverside lunch: crispy elephant-ear fish, sour soup and more", "Coconut candy village and tropical fruit", "Rowing boat through the coconut canals", "Night in Cần Thơ"]],
+      sCaiRang: ["Cái Răng floating market", ["Early boat to Cái Răng, one of the largest floating markets in the Mekong", "Coffee, noodle soup or fruit from the boats (own expense)", "Village walk and a fruit garden", "Drive back to Saigon (about 4 hours)", "Evening on Nguyễn Huệ or Bùi Viện street"]],
+      sArrT: ["Arrival · Saigon", ["@meetS", "@sim", "@bcS", "Notre-Dame Cathedral and the Central Post Office", "Coffee in a Saigon café", "Evening on Nguyễn Huệ walking street"]],
+      sCityT: ["Saigon city tour", ["Bến Thành Market", "Saigon Opera House", "Bình Tây Market and Thiên Hậu Pagoda, built around 1760", "Dinner cruise aboard the Bến Nghé", "Bùi Viện street at night"]],
+      sCuchiT: ["Củ Chi tunnels & Tây Ninh", ["Củ Chi tunnels: 250 km of wartime tunnels, a shooting range and wartime food", "Drive to Tây Ninh (about 2 hours)", "Cao Đài Holy See", "Dầu Tiếng Lake", "Free evening in Tây Ninh"]],
+      sBadenT: ["Bà Đen Mountain", ["Cable car to the top of Bà Đen (986 m)", "Buffet lunch on the mountain", "The 72-metre bronze Lady Buddha and Linh Sơn Tiên Thạch pagoda", "Back to Saigon, dinner and Landmark 81 (optional)"]],
+      sArr6: ["Arrival · Saigon", ["@meetS", "@sim", "@bcS", "Notre-Dame Cathedral and the Central Post Office", "A city bus ride around Saigon", "Evening on Nguyễn Huệ walking street"]],
+      sCity6: ["Saigon markets", ["Bến Thành Market", "Saigon Opera House", "Bình Tây Market and Thiên Hậu Pagoda", "Bùi Viện street at night"]],
+      sMekong6: ["Mekong: Mỹ Tho to Cần Thơ", ["About 4 hours' drive, with a stop in Mỹ Tho", "Boat trip on the Tiền River past the four islets", "Riverside lunch: crispy elephant-ear fish, sour soup and more", "Coconut candy village and a rowing boat through the coconut canals", "Ninh Kiều night market in Cần Thơ"]],
+      sCaiCuchi: ["Cái Răng & Củ Chi", ["Early visit to Cái Răng floating market", "Drive to the Củ Chi tunnels (about 4 hours)", "Củ Chi tunnels, a shooting range and wartime food", "On to Tây Ninh for the night"]],
+      sBaden6: ["Bà Đen & Cao Đài", ["Cable car to the top of Bà Đen (986 m)", "Buffet lunch on the mountain", "The 72-metre bronze Lady Buddha and Linh Sơn Tiên Thạch pagoda", "Cao Đài Holy See", "Back to Saigon (about 2 hours)"]],
+      pArr: ["Arrival · Phú Quốc sunset", ["@meetP", "Welcome lunch", "Hotel check-in and a Vietnamese salt coffee on the house", "Dinh Cậu shrine on the rocks above the sea", "Sunset at Camia café (own expense)", "Phú Quốc night market"]],
+      pSafari: ["Safari & Grand World", ["Vinpearl Safari: giraffes, elephants, rhinos, tigers and lions", "Safari tram through the semi-wild zone", "Grand World, “the city that never sleeps”: a gondola on the Venice river", "Evening show “Essence of Vietnam”", "Light and fountain show and the Grand World night market"]],
+      pVinW: ["VinWonders", ["A full day at VinWonders, six themed zones", "Fairy-tale world for children, roller coasters for the brave", "Sea Shell Palace, Vietnam's largest aquarium, with an underwater tunnel", "Water park with slides and a wave pool", "Buffet lunch in the park and the afternoon parade", "Dinner at a local restaurant"]],
+      pHonThom: ["Hòn Thơm & Sunset Town", ["Sun Premier Village Primavera, the Mediterranean town", "The Hòn Thơm cable car, the world's longest over the sea", "Beach time on Hòn Thơm (water park or snorkelling optional)", "Buffet lunch at Mango restaurant", "Khem Beach: white sand and clear water", "Sunset Town: the Dragon Staircase, a seaside café and sunset at the Kiss Bridge", "Evening: VUI-Fest night market and the Symphony of the Sea show with fireworks"]],
+      pIslands: ["Island hopping in An Thới", ["Car and guide meet you at the hotel at 8 am", "Mây Rút Trong island: white sand and turquoise water", "Móng Tay island and its famous photo spots", "Lunch included", "Sea walking among the coral and parasailing", "Gầm Ghì island, the “coral kingdom”", "Evening at Phú Quốc night market"]],
+      pDep: ["Goodbye, Phú Quốc", ["Breakfast and a free morning for shopping or the beach", "Check-out and transfer to the airport", "Bánh mì at the airport (ask Kent in advance)"]]
+    },
+    il: {
+      south: ["VIP fast-track at immigration", "4-star hotels with breakfast", "Private car for the whole itinerary", "All entrance tickets", "The meals in the itinerary", "Free SIM card with data", "Drinking water all day", "Chinese- or English-speaking guide", "Travel insurance", "No shopping stops", "Pay in any currency, no deposit"],
+      pq: ["VIP fast-track at immigration", "4-star hotel with breakfast", "Private car for the whole itinerary", "Tickets: Vinpearl Safari, Hòn Thơm cable car, gondola, both evening shows", "VinWonders and island tickets in the longer packages", "The meals in the itinerary", "Salt coffee on day one, bánh mì on the last day", "Drinking water all day", "Chinese- or English-speaking guide", "Travel insurance", "No shopping stops", "Pay in any currency, no deposit"]
+    },
+    kl: {
+      south: ["Under 100 cm or under 3: free", "100–140 cm or 4–8 years: 70% (75% on the 6-day trip)", "Over 140 cm or 9 and older: adult price"],
+      pq: ["Under 100 cm or under 4: free", "100–140 cm or under 9: 70%", "Over 140 cm or 9 and older: adult price"]
+    }
+  };
+  PKM.zh = {
+    k: "精品套餐", l: "Kent的现成行程：从机场接机，到登机前的最后一杯咖啡。全程灵活，可以换一天，也可以加一晚。",
+    jump: "查看套餐每日行程", D: "晚餐",
+    n: {pkS4: "天3晚", pkS5c: "天4晚 · 湄公河", pkS5t: "天4晚 · 西宁", pkS6: "天5晚", pq4: "天3晚", pq5: "天4晚", pq6: "天5晚"},
+    t: {pkS4: "西贡与黑婆山 4天3晚", pkS5c: "西贡与湄公河三角洲 5天4晚", pkS5t: "西贡·古芝·西宁 5天4晚", pkS6: "越南南部全览 6天5晚", pq4: "富国岛 4天3晚", pq5: "富国岛与珍珠乐园 5天4晚", pq6: "富国岛跳岛游 6天5晚"},
+    perks: {south: ["新山一机场VIP快速通关", "专车司机", "中文或英文导游", "无需订金，无购物点"], pq: ["机场VIP快速通关", "乐园和演出门票全含", "中文或英文导游", "无需订金，无购物点"]},
+    x: {meetS: "新山一机场举牌接机，VIP快速通道入境", bcS: "欢迎午餐：西贡Bếp Cuốn餐厅", meetP: "富国岛机场举牌接机，VIP快速通道入境"},
+    d: {
+      sArr4: ["抵达 · 法式西贡", ["@meetS", "@sim", "@bcS", "红教堂和中央邮局", "统一宫", "在歌剧院前拍照"]],
+      sBaden4: ["黑婆山与高台教", ["乘缆车登上西宁黑婆山，南部最高峰（986米）", "山上自助午餐", "72米高的铜观音像和300多年的灵山仙石寺", "高台教圣殿，观看正午礼拜", "晚上返回西贡"]],
+      sCity4: ["西贡市场与夜生活", ["滨城市场", "西贡歌剧院，建于1900年", "堤岸平西市场", "晚上逛范五老背包客街"]],
+      sDep: ["再见，越南", ["早餐后自由活动", "喝咖啡、最后购物", "退房，专车送机"]],
+      sArrC: ["抵达 · 西贡市区游", ["@meetS", "@sim", "@bcS", "红教堂和中央邮局", "统一宫", "滨城市场"]],
+      sCityC: ["西贡的隐秘角落", ["花市和堤岸天后宫", "平西市场", "西贡歌剧院", "越南最高楼Landmark 81（自选）", "西贡河Bến Nghé游船晚餐，欣赏传统表演"]],
+      sMekong: ["湄公河：从美萩到芹苴", ["车程约4小时，途经美萩", "乘船游前江，经过龙、麟、龟、凤四岛", "河边午餐：脆皮象耳鱼、酸汤等", "椰子糖作坊和热带水果", "乘手划船穿过椰林小河", "夜宿芹苴"]],
+      sCaiRang: ["丐冷水上市场", ["清晨乘船游丐冷水上市场，湄公河最大的水上市场之一", "在船上买咖啡、米粉或水果（自费）", "乡村散步，参观果园", "返回西贡（约4小时）", "晚上逛阮惠步行街或范五老街"]],
+      sArrT: ["抵达 · 西贡", ["@meetS", "@sim", "@bcS", "红教堂和中央邮局", "在西贡咖啡馆喝咖啡", "晚上逛阮惠步行街"]],
+      sCityT: ["西贡市区游", ["滨城市场", "西贡歌剧院", "平西市场和约1760年建的天后宫", "Bến Nghé游船晚餐", "夜游范五老街"]],
+      sCuchiT: ["古芝地道与西宁", ["古芝地道：250公里战时地道，可体验射击和战时饮食", "前往西宁（约2小时）", "高台教圣殿", "油汀湖", "晚上在西宁自由活动"]],
+      sBadenT: ["黑婆山", ["乘缆车登上黑婆山顶（986米）", "山上自助午餐", "72米铜观音像和灵山仙石寺", "返回西贡，晚餐后可登Landmark 81（自选）"]],
+      sArr6: ["抵达 · 西贡", ["@meetS", "@sim", "@bcS", "红教堂和中央邮局", "乘城市观光巴士", "晚上逛阮惠步行街"]],
+      sCity6: ["西贡市场", ["滨城市场", "西贡歌剧院", "平西市场和天后宫", "夜游范五老街"]],
+      sMekong6: ["湄公河：从美萩到芹苴", ["车程约4小时，途经美萩", "乘船游前江，经过四座小岛", "河边午餐：脆皮象耳鱼、酸汤等", "椰子糖作坊，乘手划船穿过椰林小河", "芹苴宁桥夜市"]],
+      sCaiCuchi: ["丐冷与古芝", ["清晨游丐冷水上市场", "前往古芝地道（约4小时）", "古芝地道，射击和战时饮食体验", "前往西宁过夜"]],
+      sBaden6: ["黑婆山与高台教", ["乘缆车登上黑婆山顶（986米）", "山上自助午餐", "72米铜观音像和灵山仙石寺", "高台教圣殿", "返回西贡（约2小时）"]],
+      pArr: ["抵达 · 富国岛日落", ["@meetP", "欢迎午餐", "入住酒店，送一杯越南盐咖啡", "海边礁石上的丁求庙", "在Camia咖啡馆看日落（自费）", "富国岛夜市"]],
+      pSafari: ["野生动物园与大世界", ["珍珠野生动物园：长颈鹿、大象、犀牛、老虎和狮子", "乘游览车穿过半野生区", "富国岛大世界“不夜城”：在威尼斯河上坐贡多拉", "晚上观看《越南精华》演出", "灯光喷泉秀和大世界夜市"]],
+      pVinW: ["珍珠乐园", ["在珍珠乐园玩一整天，共六大主题区", "孩子们的童话世界，勇敢者的过山车", "越南最大的贝壳水族馆，有海底隧道", "水上乐园：滑道和造浪池", "园内自助午餐，下午看花车巡游", "当地餐厅晚餐"]],
+      pHonThom: ["香岛与日落小镇", ["地中海风格的Primavera小镇", "香岛跨海缆车，世界最长的跨海缆车", "香岛海滩时光（水上乐园、浮潜自选）", "Mango餐厅自助午餐", "Khem海滩：白沙清水", "日落小镇：龙阶梯、海边咖啡馆、亲吻桥看日落", "晚上逛VUI-Fest夜市，看《海洋交响曲》烟火秀"]],
+      pIslands: ["安泰群岛跳岛游", ["早上8点专车和导游到酒店接您", "Mây Rút Trong岛：白沙碧水", "Móng Tay岛和网红拍照点", "午餐已含", "海底漫步看珊瑚，滑翔伞", "Gầm Ghì岛，“珊瑚王国”", "晚上逛富国岛夜市"]],
+      pDep: ["再见，富国岛", ["早餐后自由购物或海边散步", "退房，专车送机", "机场送上越南法棍（请提前告诉Kent）"]]
+    },
+    il: {
+      south: ["入境VIP快速通道", "含早餐的四星级酒店", "全程专车", "所有门票", "行程内餐食", "免费流量电话卡", "全天饮用水", "中文或英文导游", "旅游保险", "无购物点", "任何货币付款，无需订金"],
+      pq: ["入境VIP快速通道", "含早餐的四星级酒店", "全程专车", "门票：珍珠野生动物园、香岛缆车、贡多拉、两场晚间演出", "较长套餐含珍珠乐园和跳岛门票", "行程内餐食", "第一天盐咖啡，最后一天越南法棍", "全天饮用水", "中文或英文导游", "旅游保险", "无购物点", "任何货币付款，无需订金"]
+    },
+    kl: {
+      south: ["100厘米以下或3岁以下：免费", "100–140厘米或4–8岁：70%（6天行程为75%）", "140厘米以上或9岁以上：按成人价"],
+      pq: ["100厘米以下或4岁以下：免费", "100–140厘米或9岁以下：70%", "140厘米以上或9岁以上：按成人价"]
+    }
+  };
+  PKM.ko = {
+    k: "프리미엄 패키지", l: "공항 픽업부터 비행기 타기 전 마지막 커피까지, Kent가 준비한 일정입니다. 하루를 바꾸거나 하룻밤을 더해도 됩니다.",
+    jump: "패키지 일정 자세히 보기", D: "석식",
+    n: {pkS4: "일 · 3박", pkS5c: "일 · 메콩", pkS5t: "일 · 떠이닌", pkS6: "일 · 5박", pq4: "일 · 3박", pq5: "일 · 4박", pq6: "일 · 5박"},
+    t: {pkS4: "사이공과 바덴산 3박 4일", pkS5c: "사이공과 메콩 델타 4박 5일", pkS5t: "사이공·꾸찌·떠이닌 4박 5일", pkS6: "베트남 남부 일주 5박 6일", pq4: "푸꾸옥 3박 4일", pq5: "푸꾸옥과 빈원더스 4박 5일", pq6: "푸꾸옥과 섬 투어 5박 6일"},
+    perks: {south: ["떤선녓 공항 VIP 패스트트랙", "전용 차량과 기사", "중국어 또는 영어 가이드", "예약금 없음, 쇼핑 강요 없음"], pq: ["공항 VIP 패스트트랙", "테마파크·공연 입장권 포함", "중국어 또는 영어 가이드", "예약금 없음, 쇼핑 강요 없음"]},
+    x: {meetS: "떤선녓 공항에서 이름 피켓으로 마중, VIP 패스트트랙으로 입국 심사", bcS: "환영 점심: 사이공 Bếp Cuốn", meetP: "푸꾸옥 공항에서 이름 피켓으로 마중, VIP 패스트트랙으로 입국 심사"},
+    d: {
+      sArr4: ["도착 · 프렌치 사이공", ["@meetS", "@sim", "@bcS", "노트르담 대성당과 중앙우체국", "통일궁", "오페라 하우스 앞 사진"]],
+      sBaden4: ["바덴산과 까오다이", ["떠이닌 바덴산 케이블카, 남부 최고봉(986m)", "산 위 뷔페 점심", "72m 청동 관음상과 300년 넘은 린선띠엔탁 사원", "까오다이 성전과 정오 예배", "저녁에 사이공 복귀"]],
+      sCity4: ["사이공 시장과 밤", ["벤탄 시장", "1900년 완공된 사이공 오페라 하우스", "쩌런의 빈떠이 시장", "저녁 부이비엔 거리"]],
+      sDep: ["안녕, 베트남", ["조식 후 자유 시간", "커피와 마지막 쇼핑", "체크아웃 후 공항 이동"]],
+      sArrC: ["도착 · 사이공 시내 투어", ["@meetS", "@sim", "@bcS", "노트르담 대성당과 중앙우체국", "통일궁", "벤탄 시장"]],
+      sCityC: ["사이공의 숨은 명소", ["꽃시장과 쩌런 티엔허우 사원", "빈떠이 시장", "사이공 오페라 하우스", "베트남 최고층 랜드마크 81(선택)", "사이공강 벤응에 디너 크루즈와 전통 공연"]],
+      sMekong: ["메콩: 미토에서 껀터까지", ["약 4시간 이동, 미토 경유", "띠엔강 보트로 용·기린·거북·봉황 섬 지나기", "강변 점심: 코끼리귀 생선 튀김, 새콤한 국 등", "코코넛 캔디 마을과 열대 과일", "노 젓는 배로 코코넛 수로 탐방", "껀터 숙박"]],
+      sCaiRang: ["까이랑 수상시장", ["이른 아침 배로 메콩 최대 수상시장 중 하나인 까이랑으로", "배 위에서 커피, 쌀국수, 과일(개인 부담)", "시골 마을 산책과 과수원", "사이공으로 복귀(약 4시간)", "저녁 응우옌후에 거리나 부이비엔 거리"]],
+      sArrT: ["도착 · 사이공", ["@meetS", "@sim", "@bcS", "노트르담 대성당과 중앙우체국", "사이공 카페에서 커피", "저녁 응우옌후에 보행자 거리"]],
+      sCityT: ["사이공 시내 투어", ["벤탄 시장", "사이공 오페라 하우스", "빈떠이 시장과 1760년경 지어진 티엔허우 사원", "벤응에 디너 크루즈", "부이비엔 거리의 밤"]],
+      sCuchiT: ["꾸찌 터널과 떠이닌", ["꾸찌 터널: 250km 전쟁 터널, 사격장과 전시 음식 체험", "떠이닌으로 이동(약 2시간)", "까오다이 성전", "자우띠엥 호수", "떠이닌에서 자유 저녁"]],
+      sBadenT: ["바덴산", ["케이블카로 바덴산 정상(986m)", "산 위 뷔페 점심", "72m 청동 관음상과 린선띠엔탁 사원", "사이공 복귀, 저녁과 랜드마크 81(선택)"]],
+      sArr6: ["도착 · 사이공", ["@meetS", "@sim", "@bcS", "노트르담 대성당과 중앙우체국", "시티 버스로 사이공 한 바퀴", "저녁 응우옌후에 보행자 거리"]],
+      sCity6: ["사이공 시장", ["벤탄 시장", "사이공 오페라 하우스", "빈떠이 시장과 티엔허우 사원", "부이비엔 거리의 밤"]],
+      sMekong6: ["메콩: 미토에서 껀터까지", ["약 4시간 이동, 미토 경유", "띠엔강 보트로 네 개의 섬 지나기", "강변 점심: 코끼리귀 생선 튀김, 새콤한 국 등", "코코넛 캔디 마을, 노 젓는 배로 코코넛 수로", "껀터 닌끼에우 야시장"]],
+      sCaiCuchi: ["까이랑과 꾸찌", ["이른 아침 까이랑 수상시장", "꾸찌 터널로 이동(약 4시간)", "꾸찌 터널, 사격장과 전시 음식 체험", "떠이닌으로 이동 후 숙박"]],
+      sBaden6: ["바덴산과 까오다이", ["케이블카로 바덴산 정상(986m)", "산 위 뷔페 점심", "72m 청동 관음상과 린선띠엔탁 사원", "까오다이 성전", "사이공 복귀(약 2시간)"]],
+      pArr: ["도착 · 푸꾸옥의 노을", ["@meetP", "환영 점심", "호텔 체크인, 베트남 소금 커피 서비스", "바다 위 바위에 선 딘까우 사당", "까미아 카페에서 노을(개인 부담)", "푸꾸옥 야시장"]],
+      pSafari: ["사파리와 그랜드 월드", ["빈펄 사파리: 기린, 코끼리, 코뿔소, 호랑이, 사자", "트램으로 반야생 구역 탐방", "‘잠들지 않는 도시’ 그랜드 월드: 베니스 운하 곤돌라", "저녁 공연 ‘에센스 오브 베트남’", "조명·분수 쇼와 그랜드 월드 야시장"]],
+      pVinW: ["빈원더스", ["빈원더스에서 하루 종일, 6개 테마 구역", "아이들을 위한 동화 나라, 용감한 이들을 위한 롤러코스터", "해저 터널이 있는 베트남 최대 아쿠아리움", "슬라이드와 파도 풀이 있는 워터파크", "파크 내 뷔페 점심과 오후 퍼레이드", "현지 식당에서 저녁"]],
+      pHonThom: ["혼텀 섬과 선셋 타운", ["지중해풍 프리마베라 마을", "세계에서 가장 긴 해상 케이블카, 혼텀 케이블카", "혼텀 해변(워터파크·스노클링 선택)", "망고 레스토랑 뷔페 점심", "켐 비치: 하얀 모래와 맑은 바다", "선셋 타운: 용 계단, 해변 카페, 키스 브리지 노을", "저녁 VUI-Fest 야시장과 불꽃놀이 쇼 ‘심포니 오브 더 씨’"]],
+      pIslands: ["안터이 섬 투어", ["오전 8시 호텔에서 차량과 가이드 픽업", "머이룻쫑 섬: 하얀 모래와 에메랄드빛 바다", "몽따이 섬의 인기 포토 스폿", "점심 포함", "산호 사이 씨워킹과 패러세일링", "‘산호 왕국’ 감기 섬", "저녁 푸꾸옥 야시장"]],
+      pDep: ["안녕, 푸꾸옥", ["조식 후 쇼핑이나 해변 산책", "체크아웃 후 공항 이동", "공항에서 반미(Kent에게 미리 요청)"]]
+    },
+    il: {
+      south: ["입국 VIP 패스트트랙", "조식 포함 4성급 호텔", "전 일정 전용 차량", "모든 입장권", "일정 내 식사", "데이터 유심 무료", "하루 종일 생수", "중국어 또는 영어 가이드", "여행자 보험", "쇼핑 강요 없음", "모든 통화로 결제, 예약금 없음"],
+      pq: ["입국 VIP 패스트트랙", "조식 포함 4성급 호텔", "전 일정 전용 차량", "입장권: 빈펄 사파리, 혼텀 케이블카, 곤돌라, 저녁 공연 2개", "긴 패키지는 빈원더스와 섬 투어 입장권 포함", "일정 내 식사", "첫날 소금 커피, 마지막 날 반미", "하루 종일 생수", "중국어 또는 영어 가이드", "여행자 보험", "쇼핑 강요 없음", "모든 통화로 결제, 예약금 없음"]
+    },
+    kl: {
+      south: ["100cm 미만 또는 3세 미만: 무료", "100–140cm 또는 4–8세: 70%(6일 일정은 75%)", "140cm 이상 또는 9세 이상: 성인 요금"],
+      pq: ["100cm 미만 또는 4세 미만: 무료", "100–140cm 또는 9세 미만: 70%", "140cm 이상 또는 9세 이상: 성인 요금"]
+    }
+  };
+  PKM.ru = {
+    k: "Готовые пакеты", l: "Готовые маршруты Kent: от встречи в аэропорту до последнего кофе перед вылетом. Всё гибко: можно поменять день или добавить ночь.",
+    jump: "Готовые пакеты по дням", D: "Ужин",
+    n: {pkS4: "дня · 3 ночи", pkS5c: "дней · Меконг", pkS5t: "дней · Тэйнинь", pkS6: "дней · 5 ночей", pq4: "дня · 3 ночи", pq5: "дней · 4 ночи", pq6: "дней · 5 ночей"},
+    t: {pkS4: "Сайгон и гора Баден", pkS5c: "Сайгон и дельта Меконга", pkS5t: "Сайгон, Кути и Тэйнинь", pkS6: "Весь юг за 6 дней", pq4: "Фукуок за 4 дня", pq5: "Фукуок и VinWonders", pq6: "Фукуок и острова"},
+    perks: {south: ["VIP-коридор в аэропорту Таншоннят", "Своя машина с водителем", "Гид, говорящий по-китайски или по-английски", "Без предоплаты и без магазинов"], pq: ["VIP-коридор в аэропорту", "Билеты в парки и на шоу включены", "Гид, говорящий по-китайски или по-английски", "Без предоплаты и без магазинов"]},
+    x: {meetS: "Встреча в аэропорту Таншоннят с табличкой, VIP-коридор на паспортном контроле", bcS: "Приветственный обед в Bếp Cuốn Saigon", meetP: "Встреча в аэропорту Фукуока с табличкой, VIP-коридор на паспортном контроле"},
+    d: {
+      sArr4: ["Прилёт · французский Сайгон", ["@meetS", "@sim", "@bcS", "Собор Нотр-Дам и Центральный почтамт", "Дворец Воссоединения", "Фото у Оперного театра"]],
+      sBaden4: ["Гора Баден и Каодай", ["Канатная дорога на Баден в Тэйнине, самую высокую гору юга (986 м)", "Обед-буфет на горе", "72-метровая бронзовая Гуаньинь и пагода Линьшон Тьентхать, ей больше 300 лет", "Святой престол Каодай и полуденная служба", "Вечером обратно в Сайгон"]],
+      sCity4: ["Рынки и ночной Сайгон", ["Рынок Бентхань", "Оперный театр Сайгона, 1900 год", "Рынок Биньтэй в Чолоне", "Вечер на улице Буйвиен"]],
+      sDep: ["До свидания, Вьетнам", ["Завтрак и свободное утро", "Кофе и покупки напоследок", "Выезд из отеля и трансфер в аэропорт"]],
+      sArrC: ["Прилёт · обзорный Сайгон", ["@meetS", "@sim", "@bcS", "Собор Нотр-Дам и Центральный почтамт", "Дворец Воссоединения", "Рынок Бентхань"]],
+      sCityC: ["Тайные уголки Сайгона", ["Цветочный рынок и пагода Тхьенхау в Чолоне", "Рынок Биньтэй", "Оперный театр Сайгона", "Landmark 81, самое высокое здание Вьетнама (по желанию)", "Ужин на теплоходе Bến Nghé по реке Сайгон с традиционным шоу"]],
+      sMekong: ["Меконг: от Митхо до Кантхо", ["Около 4 часов в пути с остановкой в Митхо", "Лодка по реке Тьен мимо островов Дракона, Единорога, Черепахи и Феникса", "Обед у реки: хрустящая рыба «слоновье ухо», кислый суп и другое", "Деревня кокосовых конфет и тропические фрукты", "Вёсельная лодка по кокосовым каналам", "Ночь в Кантхо"]],
+      sCaiRang: ["Плавучий рынок Кайранг", ["Рано утром на лодке на Кайранг, один из крупнейших плавучих рынков Меконга", "Кофе, суп с лапшой или фрукты прямо с лодок (за свой счёт)", "Прогулка по деревне и фруктовый сад", "Обратно в Сайгон (около 4 часов)", "Вечер на Нгуенхюэ или Буйвиен"]],
+      sArrT: ["Прилёт · Сайгон", ["@meetS", "@sim", "@bcS", "Собор Нотр-Дам и Центральный почтамт", "Кофе в сайгонском кафе", "Вечер на пешеходной улице Нгуенхюэ"]],
+      sCityT: ["Обзорный Сайгон", ["Рынок Бентхань", "Оперный театр Сайгона", "Рынок Биньтэй и пагода Тхьенхау, построенная около 1760 года", "Ужин на теплоходе Bến Nghé", "Ночная улица Буйвиен"]],
+      sCuchiT: ["Туннели Кути и Тэйнинь", ["Туннели Кути: 250 км военных ходов, тир и еда военных лет", "Переезд в Тэйнинь (около 2 часов)", "Святой престол Каодай", "Озеро Зау Тьенг", "Свободный вечер в Тэйнине"]],
+      sBadenT: ["Гора Баден", ["Канатная дорога на вершину Бадена (986 м)", "Обед-буфет на горе", "72-метровая бронзовая Гуаньинь и пагода Линьшон", "Обратно в Сайгон, ужин и Landmark 81 (по желанию)"]],
+      sArr6: ["Прилёт · Сайгон", ["@meetS", "@sim", "@bcS", "Собор Нотр-Дам и Центральный почтамт", "Поездка по городу на туристическом автобусе", "Вечер на пешеходной улице Нгуенхюэ"]],
+      sCity6: ["Рынки Сайгона", ["Рынок Бентхань", "Оперный театр Сайгона", "Рынок Биньтэй и пагода Тхьенхау", "Ночная улица Буйвиен"]],
+      sMekong6: ["Меконг: от Митхо до Кантхо", ["Около 4 часов в пути с остановкой в Митхо", "Лодка по реке Тьен мимо четырёх островов", "Обед у реки: хрустящая рыба «слоновье ухо», кислый суп и другое", "Деревня кокосовых конфет и вёсельная лодка по каналам", "Ночной рынок Ниньхьеу в Кантхо"]],
+      sCaiCuchi: ["Кайранг и Кути", ["Рано утром плавучий рынок Кайранг", "Переезд к туннелям Кути (около 4 часов)", "Туннели Кути, тир и еда военных лет", "Дальше в Тэйнинь на ночь"]],
+      sBaden6: ["Баден и Каодай", ["Канатная дорога на вершину Бадена (986 м)", "Обед-буфет на горе", "72-метровая бронзовая Гуаньинь и пагода Линьшон", "Святой престол Каодай", "Обратно в Сайгон (около 2 часов)"]],
+      pArr: ["Прилёт · закат на Фукуоке", ["@meetP", "Приветственный обед", "Заселение и вьетнамский солёный кофе в подарок", "Храм Динькау на скалах над морем", "Закат в кафе Camia (за свой счёт)", "Ночной рынок Фукуока"]],
+      pSafari: ["Сафари и Grand World", ["Vinpearl Safari: жирафы, слоны, носороги, тигры и львы", "Сафари-трамвай по полудикой зоне", "Grand World, «город, который не спит»: гондола по венецианскому каналу", "Вечернее шоу «Essence of Vietnam»", "Шоу света и фонтанов и ночной рынок Grand World"]],
+      pVinW: ["VinWonders", ["Целый день в VinWonders, шесть тематических зон", "Сказочный мир для детей, американские горки для смелых", "Sea Shell Palace, самый большой аквариум Вьетнама, с подводным тоннелем", "Аквапарк с горками и волновым бассейном", "Обед-буфет в парке и дневной парад", "Ужин в местном ресторане"]],
+      pHonThom: ["Хонтхом и Sunset Town", ["Средиземноморский городок Primavera", "Канатная дорога на Хонтхом, самая длинная над морем в мире", "Пляж на Хонтхоме (аквапарк или снорклинг по желанию)", "Обед-буфет в ресторане Mango", "Пляж Кхем: белый песок и прозрачная вода", "Sunset Town: Лестница дракона, кафе у моря и закат на Мосту поцелуев", "Вечером ночной рынок VUI-Fest и шоу «Symphony of the Sea» с фейерверком"]],
+      pIslands: ["Острова Антхой", ["Машина и гид ждут в отеле в 8:00", "Остров Мэйзуттьонг: белый песок и бирюзовая вода", "Остров Монгтай и его известные места для фото", "Обед включён", "Прогулка по дну среди кораллов и парасейлинг", "Остров Гамги, «коралловое королевство»", "Вечером ночной рынок Фукуока"]],
+      pDep: ["До свидания, Фукуок", ["Завтрак и свободное утро для покупок или пляжа", "Выезд из отеля и трансфер в аэропорт", "Бань ми в аэропорту (заказать у Kent заранее)"]]
+    },
+    il: {
+      south: ["VIP-коридор на паспортном контроле", "Отели 4★ с завтраком", "Своя машина на весь маршрут", "Все входные билеты", "Обеды и ужины по программе", "Бесплатная сим-карта с интернетом", "Вода весь день", "Гид, говорящий по-китайски или по-английски", "Страховка", "Без магазинов", "Оплата в любой валюте, без предоплаты"],
+      pq: ["VIP-коридор на паспортном контроле", "Отель 4★ с завтраком", "Своя машина на весь маршрут", "Билеты: Vinpearl Safari, канатная дорога на Хонтхом, гондола, два вечерних шоу", "В длинных пакетах ещё VinWonders и острова", "Обеды по программе", "Солёный кофе в первый день, бань ми в последний", "Вода весь день", "Гид, говорящий по-китайски или по-английски", "Страховка", "Без магазинов", "Оплата в любой валюте, без предоплаты"]
+    },
+    kl: {
+      south: ["До 100 см или до 3 лет — бесплатно", "100–140 см или 4–8 лет — 70% (в 6-дневном туре 75%)", "Выше 140 см или от 9 лет — как взрослые"],
+      pq: ["До 100 см или до 4 лет — бесплатно", "100–140 см или до 9 лет — 70%", "Выше 140 см или от 9 лет — как взрослые"]
+    }
+  };
+  PKM.vi = {
+    k: "Gói cao cấp", l: "Lịch trình có sẵn của Kent, từ lúc đón ở sân bay đến ly cà phê cuối cùng trước giờ bay. Linh hoạt: đổi một ngày hay thêm một đêm đều được.",
+    jump: "Xem các gói theo từng ngày", D: "Tối",
+    n: {pkS4: "ngày 3 đêm", pkS5c: "ngày 4 đêm · miền Tây", pkS5t: "ngày 4 đêm · Tây Ninh", pkS6: "ngày 5 đêm", pq4: "ngày 3 đêm", pq5: "ngày 4 đêm", pq6: "ngày 5 đêm"},
+    t: {pkS4: "Sài Gòn · núi Bà Đen 4N3Đ", pkS5c: "Sài Gòn · miền Tây 5N4Đ", pkS5t: "Sài Gòn · Củ Chi · Tây Ninh 5N4Đ", pkS6: "Trọn miền Nam 6N5Đ", pq4: "Phú Quốc 4N3Đ", pq5: "Phú Quốc và VinWonders 5N4Đ", pq6: "Phú Quốc và các đảo 6N5Đ"},
+    perks: {south: ["Fast track VIP ở sân bay Tân Sơn Nhất", "Xe riêng và tài xế", "Hướng dẫn viên tiếng Trung hoặc tiếng Anh", "Không cọc, không ép mua sắm"], pq: ["Fast track VIP ở sân bay", "Đã gồm vé công viên và show", "Hướng dẫn viên tiếng Trung hoặc tiếng Anh", "Không cọc, không ép mua sắm"]},
+    x: {meetS: "Đón tại sân bay Tân Sơn Nhất với bảng tên, nhập cảnh qua làn VIP", bcS: "Ăn trưa chào mừng ở Bếp Cuốn Sài Gòn", meetP: "Đón tại sân bay Phú Quốc với bảng tên, nhập cảnh qua làn VIP"},
+    d: {
+      sArr4: ["Đón khách · Sài Gòn kiểu Pháp", ["@meetS", "@sim", "@bcS", "Nhà thờ Đức Bà và Bưu điện Thành phố", "Dinh Độc Lập", "Chụp ảnh ở Nhà hát Thành phố"]],
+      sBaden4: ["Núi Bà Đen và Tòa Thánh Cao Đài", ["Cáp treo lên núi Bà Đen, Tây Ninh, đỉnh cao nhất Nam Bộ (986 m)", "Buffet trưa trên núi", "Tượng Phật Bà Tây Bổ Đà Sơn bằng đồng cao 72 m, chùa Linh Sơn Tiên Thạch hơn 300 năm", "Tòa Thánh Cao Đài, xem lễ cúng trưa", "Tối về lại Sài Gòn"]],
+      sCity4: ["Chợ và đêm Sài Gòn", ["Chợ Bến Thành", "Nhà hát Thành phố, xây xong năm 1900", "Chợ Bình Tây ở Chợ Lớn", "Buổi tối ở phố Bùi Viện"]],
+      sDep: ["Tạm biệt Việt Nam", ["Ăn sáng, buổi sáng tự do", "Cà phê, mua sắm lần cuối", "Trả phòng, xe đưa ra sân bay"]],
+      sArrC: ["Đón khách · dạo Sài Gòn", ["@meetS", "@sim", "@bcS", "Nhà thờ Đức Bà và Bưu điện Thành phố", "Dinh Độc Lập", "Chợ Bến Thành"]],
+      sCityC: ["Góc khuất Sài Gòn", ["Chợ hoa và chùa Bà Thiên Hậu ở Chợ Lớn", "Chợ Bình Tây", "Nhà hát Thành phố", "Landmark 81, tòa nhà cao nhất Việt Nam (tự chọn)", "Ăn tối trên du thuyền Bến Nghé, xem biểu diễn truyền thống"]],
+      sMekong: ["Miền Tây: Mỹ Tho đến Cần Thơ", ["Khoảng 4 tiếng đi xe, ghé Mỹ Tho", "Đi thuyền trên sông Tiền qua cồn Long, Lân, Quy, Phụng", "Ăn trưa ven sông: cá tai tượng chiên xù, canh chua…", "Làng kẹo dừa và trái cây miệt vườn", "Xuồng ba lá qua rạch dừa", "Nghỉ đêm ở Cần Thơ"]],
+      sCaiRang: ["Chợ nổi Cái Răng", ["Sáng sớm đi thuyền ra chợ nổi Cái Răng, một trong những chợ nổi lớn nhất miền Tây", "Cà phê, hủ tiếu hay trái cây ngay trên ghe (tự túc)", "Dạo làng quê và vườn trái cây", "Về Sài Gòn (khoảng 4 tiếng)", "Buổi tối ở phố đi bộ Nguyễn Huệ hoặc Bùi Viện"]],
+      sArrT: ["Đón khách · Sài Gòn", ["@meetS", "@sim", "@bcS", "Nhà thờ Đức Bà và Bưu điện Thành phố", "Cà phê kiểu Sài Gòn", "Tối dạo phố đi bộ Nguyễn Huệ"]],
+      sCityT: ["Dạo Sài Gòn", ["Chợ Bến Thành", "Nhà hát Thành phố", "Chợ Bình Tây và chùa Bà Thiên Hậu (khoảng 1760)", "Ăn tối trên du thuyền Bến Nghé", "Phố Bùi Viện về đêm"]],
+      sCuchiT: ["Địa đạo Củ Chi và Tây Ninh", ["Địa đạo Củ Chi: 250 km đường hầm thời chiến, bắn súng và món ăn thời chiến", "Đi Tây Ninh (khoảng 2 tiếng)", "Tòa Thánh Cao Đài", "Hồ Dầu Tiếng", "Buổi tối tự do ở Tây Ninh"]],
+      sBadenT: ["Núi Bà Đen", ["Cáp treo lên đỉnh Bà Đen (986 m)", "Buffet trưa trên núi", "Tượng Phật Bà bằng đồng cao 72 m và chùa Linh Sơn Tiên Thạch", "Về Sài Gòn, ăn tối, Landmark 81 (tự chọn)"]],
+      sArr6: ["Đón khách · Sài Gòn", ["@meetS", "@sim", "@bcS", "Nhà thờ Đức Bà và Bưu điện Thành phố", "Đi xe buýt tham quan thành phố", "Tối dạo phố đi bộ Nguyễn Huệ"]],
+      sCity6: ["Chợ Sài Gòn", ["Chợ Bến Thành", "Nhà hát Thành phố", "Chợ Bình Tây và chùa Bà Thiên Hậu", "Phố Bùi Viện về đêm"]],
+      sMekong6: ["Miền Tây: Mỹ Tho đến Cần Thơ", ["Khoảng 4 tiếng đi xe, ghé Mỹ Tho", "Đi thuyền trên sông Tiền qua bốn cồn", "Ăn trưa ven sông: cá tai tượng chiên xù, canh chua…", "Làng kẹo dừa, xuồng ba lá qua rạch dừa", "Chợ đêm Ninh Kiều, Cần Thơ"]],
+      sCaiCuchi: ["Cái Răng và Củ Chi", ["Sáng sớm đi chợ nổi Cái Răng", "Đi địa đạo Củ Chi (khoảng 4 tiếng)", "Địa đạo Củ Chi, bắn súng, món ăn thời chiến", "Về Tây Ninh nghỉ đêm"]],
+      sBaden6: ["Bà Đen và Cao Đài", ["Cáp treo lên đỉnh Bà Đen (986 m)", "Buffet trưa trên núi", "Tượng Phật Bà bằng đồng cao 72 m và chùa Linh Sơn Tiên Thạch", "Tòa Thánh Cao Đài", "Về Sài Gòn (khoảng 2 tiếng)"]],
+      pArr: ["Đón khách · hoàng hôn Phú Quốc", ["@meetP", "Ăn trưa chào mừng", "Nhận phòng, mời ly cà phê muối", "Dinh Cậu trên ghềnh đá bên biển", "Ngắm hoàng hôn ở Camia (tự túc)", "Chợ đêm Phú Quốc"]],
+      pSafari: ["Safari và Grand World", ["Vinpearl Safari: hươu cao cổ, voi, tê giác, hổ, sư tử", "Đi xe tham quan khu bán hoang dã", "Grand World, “thành phố không ngủ”: đi thuyền gondola trên sông Venice", "Show tối “Tinh hoa Việt Nam”", "Nhạc nước, ánh sáng và chợ đêm Grand World"]],
+      pVinW: ["VinWonders", ["Cả ngày ở VinWonders, sáu khu chủ đề", "Thế giới cổ tích cho bé, tàu lượn cho người thích cảm giác mạnh", "Thủy cung Cung điện Vỏ Sò lớn nhất Việt Nam, có đường hầm dưới nước", "Công viên nước với cầu trượt và hồ tạo sóng", "Buffet trưa trong công viên, xem diễu hành buổi chiều", "Ăn tối ở nhà hàng địa phương"]],
+      pHonThom: ["Hòn Thơm và Thị trấn Hoàng Hôn", ["Thị trấn Địa Trung Hải Primavera", "Cáp treo Hòn Thơm, dài nhất thế giới vượt biển", "Tắm biển Hòn Thơm (công viên nước, lặn ống thở tự chọn)", "Buffet trưa ở nhà hàng Mango", "Bãi Khem cát trắng, nước trong", "Sunset Town: Cầu thang Rồng, cà phê biển, ngắm hoàng hôn ở Cầu Hôn", "Tối dạo chợ đêm VUI-Fest, xem show pháo hoa “Bản giao hưởng biển”"]],
+      pIslands: ["Tour đảo An Thới", ["8 giờ sáng xe và hướng dẫn viên đón ở khách sạn", "Hòn Mây Rút Trong: cát trắng, nước xanh ngọc", "Hòn Móng Tay với các góc chụp ảnh nổi tiếng", "Đã gồm bữa trưa", "Đi bộ dưới biển ngắm san hô và dù lượn", "Hòn Gầm Ghì, “vương quốc san hô”", "Tối dạo chợ đêm Phú Quốc"]],
+      pDep: ["Tạm biệt Phú Quốc", ["Ăn sáng, buổi sáng tự do mua sắm hay dạo biển", "Trả phòng, xe đưa ra sân bay", "Bánh mì ở sân bay (đặt trước với anh Kent)"]]
+    },
+    il: {
+      south: ["Fast track VIP khi nhập cảnh", "Khách sạn 4 sao kèm ăn sáng", "Xe riêng suốt lịch trình", "Tất cả vé tham quan", "Các bữa ăn trong lịch trình", "Tặng sim data", "Nước uống cả ngày", "Hướng dẫn viên tiếng Trung hoặc tiếng Anh", "Bảo hiểm du lịch", "Không ép mua sắm", "Thanh toán bằng mọi loại tiền, không cọc"],
+      pq: ["Fast track VIP khi nhập cảnh", "Khách sạn 4 sao kèm ăn sáng", "Xe riêng suốt lịch trình", "Vé: Vinpearl Safari, cáp treo Hòn Thơm, thuyền gondola, hai show buổi tối", "Gói dài hơn có thêm vé VinWonders và tour đảo", "Các bữa ăn trong lịch trình", "Cà phê muối ngày đầu, bánh mì ngày cuối", "Nước uống cả ngày", "Hướng dẫn viên tiếng Trung hoặc tiếng Anh", "Bảo hiểm du lịch", "Không ép mua sắm", "Thanh toán bằng mọi loại tiền, không cọc"]
+    },
+    kl: {
+      south: ["Dưới 100 cm hoặc dưới 3 tuổi: miễn phí", "100–140 cm hoặc 4–8 tuổi: 70% (tour 6 ngày: 75%)", "Trên 140 cm hoặc từ 9 tuổi: tính như người lớn"],
+      pq: ["Dưới 100 cm hoặc dưới 4 tuổi: miễn phí", "100–140 cm hoặc dưới 9 tuổi: 70%", "Trên 140 cm hoặc từ 9 tuổi: tính như người lớn"]
+    }
+  };
+  LANGS.forEach(function (l) {
+    var P = PK[l], m = PKM[l];
+    P.k = m.k; P.l = m.l; P.jump = m.jump; P.D = m.D;
+    P.perks = {central: P.perks, south: m.perks.south, pq: m.perks.pq};
+    P.il = {central: P.il, south: m.il.south, pq: m.il.pq};
+    P.kl = {central: P.kl, south: m.kl.south, pq: m.kl.pq};
+    ["n", "t", "x", "d"].forEach(function (f) { Object.keys(m[f]).forEach(function (k) { P[f][k] = m[f][k]; }); });
+    T[l].waPk_ = P.wa;
+    PKGS.forEach(function (p) { T[l][p[0] + "_t"] = P.t[p[0]]; });
+  });
+  /* 15.12 16:14: пакеты Далата и Нячанга (код 201). Далат 4/5 дней в трёх вариантах: NG — классика, NL — кафе и природа, TE — с детьми */
+  PKGS.push(
+    ["nt4", "dl", 4, 3, "pk-vinnt", "Nha Trang · Vinpearl · Hòn Tằm", ["ntArr4", "ntVin", "ntTour4", "sDep"]],
+    ["nt5", "dl", 5, 4, "pk-tramhuong", "Nha Trang · Vinpearl · Hòn Tằm", ["ntArr5", "ntVin", "ntCity5", "ntTour5", "sDep"]],
+    ["dl4c", "dl", 4, 3, "dalat2", "Đà Lạt", ["dArrC", "dDatanla", "dTrucLam", "sDep"], "dl4", "c"],
+    ["dl4n", "dl", 4, 3, "dalat", "Đà Lạt", ["dArrN", "dDreamy", "dNature", "sDep"], "dl4", "n"],
+    ["dl4k", "dl", 4, 3, "pk-capybara", "Đà Lạt", ["dArrN", "dDreamyK", "dKids4", "sDep"], "dl4", "k"],
+    ["dl5c", "dl", 5, 4, "pk-datanla", "Đà Lạt", ["dArrC", "dDatanla", "dTrucLam", "dCityC", "sDep"], "dl5", "c"],
+    ["dl5n", "dl", 5, 4, "dalat2", "Đà Lạt", ["dArrN", "dDreamy", "dNature", "dLangbiang", "sDep"], "dl5", "n"],
+    ["dl5k", "dl", 5, 4, "pk-capybara", "Đà Lạt", ["dArrN", "dDreamy", "dKids5", "dLangbiang", "sDep"], "dl5", "k"],
+    ["dlnt5", "dl", 5, 4, "nhatrang", "Đà Lạt · Nha Trang", ["dArrDL", "dDatanla", "ntVinDL", "ntTourDL", "sDep"]],
+    ["ntdl6", "dl", 6, 5, "pk-longson", "Nha Trang · Đà Lạt", ["ntArr6", "ntVin", "ntToDL", "dTour6", "dlToNT", "sDep"]]
+  );
+  var PKDAY3 = {ntArr4: ["pk-ponagar", "L"], ntArr5: ["pk-ponagar", "L"], ntArr6: ["pk-longson", "L"], ntVin: ["pk-vinnt", "BL"], ntVinDL: ["pk-vinnt", "BL"],
+    ntTour4: ["nhatrang", "BL"], ntCity5: ["pk-longson", "B"], ntTour5: ["pk-tramhuong", "BL"], ntTourDL: ["pk-ponagar", "B"], ntToDL: ["dalat", "B"],
+    dTour6: ["pk-datanla", "B"], dlToNT: ["dalat2", "B"], dArrC: ["dalat", "LD"], dArrDL: ["dalat", "L"], dDatanla: ["pk-datanla", "B"],
+    dTrucLam: ["dalat2", "B"], dCityC: ["dalat2", "B"], dArrN: ["dalat", "LD"], dDreamy: ["dalat2", "B"], dDreamyK: ["dalat2", "B"],
+    dNature: ["pk-datanla", "B"], dKids4: ["pk-capybara", "B"], dKids5: ["pk-capybara", "B"], dLangbiang: ["pk-capybara", "B"]};
+  Object.keys(PKDAY3).forEach(function (k) { PKDAY[k] = PKDAY3[k]; });
+  var PKN = {};
+  PKN.en = {
+    rg: {central: "Da Nang · Hue · Hoi An", south: "Saigon · Mekong", dl: "Da Lat · Nha Trang", pq: "Phu Quoc"},
+    vs: "Choose the style", v: {c: "Classic", n: "Cafés & nature", k: "With children"},
+    n: {nt4: "days · 3 nights", nt5: "days · 4 nights", dl4c: "days · 3 nights", dl4n: "days · 3 nights", dl4k: "days · 3 nights", dl5c: "days · 4 nights", dl5n: "days · 4 nights", dl5k: "days · 4 nights", dlnt5: "days · 4 nights", ntdl6: "days · 5 nights"},
+    t: {nt4: "Nha Trang in 4 days", nt5: "Nha Trang in 5 days", dl4c: "Classic Đà Lạt", dl4n: "Đà Lạt cafés & nature", dl4k: "Đà Lạt with children", dl5c: "Classic Đà Lạt", dl5n: "Đà Lạt cafés & nature", dl5k: "Đà Lạt with children", dlnt5: "Đà Lạt and Nha Trang", ntdl6: "Sea and mountains: Nha Trang & Đà Lạt"},
+    perks: ["Private car and driver", "Welcome lunch in every package", "Chinese- or English-speaking guide", "No deposit, no shopping stops"],
+    x: {meetN: "Pick-up at Cam Ranh airport with your name sign, VIP fast-track through immigration", meetD: "Pick-up at Liên Khương airport (Đà Lạt) with your name sign"},
+    d: {
+      ntArr4: ["Arrival · Nha Trang by the sea", ["@meetN", "Welcome lunch", "Po Nagar Cham Towers, over 1,000 years of Cham culture", "Long Sơn Pagoda: 150 steps up to the 24-metre white Buddha", "Hòn Chồng rocks by the sea", "Free evening"]],
+      ntArr5: ["Arrival · towers and hot springs", ["@meetN", "Welcome lunch", "Po Nagar Cham Towers, over 1,000 years of Cham culture", "Hot mineral bath and water park at I-Resort (mud bath not included)", "Free evening"]],
+      ntArr6: ["Arrival · Nha Trang", ["@meetN", "Welcome lunch", "Long Sơn Pagoda and its giant white Buddha on a lotus", "Po Nagar Cham Towers, built between the 8th and 13th centuries", "Free evening in Nha Trang"]],
+      ntVin: ["Vinpearl Island", ["Cable car over the sea to Hòn Tre island", "VinWonders Nha Trang: six zones and over 100 rides for adults and children", "Southeast Asia's largest water park", "Buffet lunch on the island", "Big evening shows", "Shopping at Vinpearl Harbour"]],
+      ntVinDL: ["Down to the sea · Vinpearl", ["Morning drive from Đà Lạt down to Nha Trang", "Cable car over the sea to Hòn Tre island", "VinWonders Nha Trang: six zones and over 100 rides", "Southeast Asia's largest water park", "Buffet lunch on the island", "Night in Nha Trang"]],
+      ntTour4: ["Islands and the city", ["Oceanographic Institute: over 60,000 sea creatures, from lionfish to sharks", "Boat to Hòn Tằm island, seafood lunch on the island", "The Stone Church, built in 1928 in Gothic style", "Photos at the Đó Theatre, shaped like a fishing basket", "Nha Trang night market"]],
+      ntCity5: ["Nha Trang city tour", ["The Stone Church, built entirely of stone", "Long Sơn Pagoda and the 24-metre white Buddha", "Oceanographic Institute: over 60,000 sea creatures", "Photos at the Đó Theatre", "Free evening"]],
+      ntTour5: ["Hòn Tằm island & the coast", ["Trầm Hương Tower on the seafront", "Boat to Hòn Tằm island, seafood lunch on the island", "Hòn Chồng and Hòn Vợ rocks", "Đầm Market: dried seafood and local specialities", "Nha Trang night market"]],
+      ntTourDL: ["Nha Trang, then back to Đà Lạt", ["Long Sơn Pagoda and its giant white Buddha", "Po Nagar Cham Towers", "Hòn Chồng and Hòn Vợ rocks", "Drive back up to Đà Lạt", "Đà Lạt night market"]],
+      ntToDL: ["Up to Đà Lạt", ["Drive from Nha Trang into the highlands", "Valley of Love among the pine hills", "Lâm Viên Square", "Fairy Tale Land, inspired by the hobbit houses", "Coffee at Túi Mơ To, a vintage garden café", "Đà Lạt night market"]],
+      dTour6: ["Đà Lạt by day and night", ["Datanla: Asia's longest mountain coaster (2,400 m) past the waterfall", "The Chicken Church, Đà Lạt's cathedral", "Đà Lạt railway station, one of the oldest in Vietnam", "Coffee at the Memory Station café", "Evening at Maze Bar, a bar built like a labyrinth"]],
+      dlToNT: ["Crazy House, then back to the sea", ["The Crazy House, like walking inside a dream", "Fresh Garden flower park", "Mongo Land: mushroom houses, castles and light tunnels", "Bảo Đại Palace III, the last emperor's summer villa", "Drive back to Nha Trang"]],
+      dArrC: ["Arrival · the city of flowers", ["@meetD", "@sim", "Welcome lunch at one of Đà Lạt's best-known Vietnamese restaurants", "Valley of Love among the pine hills", "Fresh Garden flower park", "Lâm Viên Square and Xuân Hương Lake", "Welcome dinner at Buôn Kơ Lang, highland cuisine", "Đà Lạt night market"]],
+      dArrDL: ["Arrival · the city of flowers", ["@meetD", "Welcome lunch", "Valley of Love among the pine hills", "Fresh Garden flower park", "Lâm Viên Square and Xuân Hương Lake", "Đà Lạt night market"]],
+      dDatanla: ["Palace, Crazy House & Datanla", ["Bảo Đại Palace I: the emperor's study, living rooms and helipad", "The Crazy House, like walking inside a dream", "Datanla: Asia's longest mountain coaster, 2,400 m through the forest", "You set the speed and stop for photos by the waterfall"]],
+      dTrucLam: ["Trúc Lâm & old Đà Lạt", ["Trúc Lâm Zen Monastery, the calmest temple in Đà Lạt", "Choose one: the Clay Tunnel or Mongo Land", "The old railway station in French colonial style", "Đà Lạt Market: local specialities and souvenirs"]],
+      dCityC: ["Fairy tales & old cafés", ["The Chicken Church, a 1930s French Gothic cathedral", "Lunch at a local restaurant", "Fairy Tale Land, inspired by the hobbit houses", "Coffee at Hẻm Ký Ức (Memory Lane), a retro café-bar", "Free evening at the night market"]],
+      dArrN: ["Arrival · Mongo Land", ["@meetD", "@sim", "Welcome lunch at one of Đà Lạt's best-known Vietnamese restaurants", "Mongo Land: green meadows, nomad tents, a tube slide and an animal farm", "Welcome dinner at Buôn Kơ Lang, highland cuisine"]],
+      dDreamy: ["Cafés & flower hills", ["Coffee at Miền Du Mục, a rustic café in the hills (included)", "Cao Nguyên Hoa: the mountain swing and off-road rides", "Fresh Garden flower park", "The old Đà Lạt railway station"]],
+      dDreamyK: ["Cafés, flowers & LangBiang", ["Coffee at Miền Du Mục, a rustic café in the hills (included)", "Cao Nguyên Hoa: the mountain swing and off-road rides", "Fresh Garden flower park", "LangBiang Land: zipline, grass slide and mountain views"]],
+      dNature: ["Pine forest & Datanla", ["Trúc Lâm Zen Monastery", "Datanla: Asia's longest mountain coaster past the waterfall", "Lâm Viên Square and the GO! mall beneath it", "Xuân Hương Lake", "Đà Lạt night market"]],
+      dKids4: ["Fairy tales & puppies", ["Fairy Tale Land, inspired by the hobbit houses", "Puppy Farm: puppies, capybaras and play areas", "Lâm Viên Square and the GO! mall", "Xuân Hương Lake", "Đà Lạt night market"]],
+      dKids5: ["Fairy tales & Nobi Town", ["Fairy Tale Land, inspired by the hobbit houses", "Nobi Town, Doraemon's neighbourhood come to life", "Lâm Viên Square and the GO! mall", "Xuân Hương Lake", "Đà Lạt night market"]],
+      dLangbiang: ["LangBiang & strawberries", ["LangBiang Land: zipline, suspension bridge and grass slide", "Coffee at a well-known café", "Strawberry picking in a garden", "Puppy Farm: puppies, capybaras and play areas", "Free evening"]]
+    },
+    il: ["VIP fast-track at Cam Ranh airport (Nha Trang)", "4-star hotels with breakfast", "Private car for the whole itinerary", "All entrance tickets, Vinpearl cable car included", "Welcome lunch and the meals in the itinerary", "Free SIM card with data in the Đà Lạt packages", "Drinking water all day", "Chinese- or English-speaking guide", "Travel insurance", "No shopping stops", "Pay in any currency, no deposit"]
+  };
+  PKN.zh = {
+    rg: {central: "岘港·顺化·会安", south: "西贡·湄公河", dl: "大叻·芽庄", pq: "富国岛"},
+    vs: "选择风格", v: {c: "经典", n: "咖啡与自然", k: "亲子"},
+    n: {nt4: "天3晚", nt5: "天4晚", dl4c: "天3晚", dl4n: "天3晚", dl4k: "天3晚", dl5c: "天4晚", dl5n: "天4晚", dl5k: "天4晚", dlnt5: "天4晚", ntdl6: "天5晚"},
+    t: {nt4: "芽庄 4天3晚", nt5: "芽庄 5天4晚", dl4c: "经典大叻", dl4n: "大叻咖啡与自然", dl4k: "大叻亲子游", dl5c: "经典大叻", dl5n: "大叻咖啡与自然", dl5k: "大叻亲子游", dlnt5: "大叻与芽庄", ntdl6: "山与海：芽庄和大叻"},
+    perks: ["专车司机", "每个套餐都含欢迎午餐", "中文或英文导游", "无需订金，无购物点"],
+    x: {meetN: "金兰机场举牌接机，VIP快速通道入境", meetD: "大叻连姜机场举牌接机"},
+    d: {
+      ntArr4: ["抵达 · 海边的芽庄", ["@meetN", "欢迎午餐", "婆那加占婆塔，一千多年的占婆文化", "龙山寺：登150级台阶，看24米高的白佛", "海边的Hòn Chồng奇石", "晚上自由活动"]],
+      ntArr5: ["抵达 · 占婆塔与温泉", ["@meetN", "欢迎午餐", "婆那加占婆塔，一千多年的占婆文化", "I-Resort矿物温泉和水上乐园（泥浴不含）", "晚上自由活动"]],
+      ntArr6: ["抵达 · 芽庄", ["@meetN", "欢迎午餐", "龙山寺和莲花座上的巨型白佛", "婆那加占婆塔，建于8至13世纪", "晚上自由逛芽庄"]],
+      ntVin: ["珍珠岛", ["乘跨海缆车前往竹岛（Hòn Tre）", "芽庄珍珠乐园：六大区域，一百多个大人小孩都能玩的项目", "东南亚最大的水上乐园", "岛上自助午餐", "大型晚间演出", "在珍珠港购物"]],
+      ntVinDL: ["下山看海 · 珍珠岛", ["早上从大叻开车下山到芽庄", "乘跨海缆车前往竹岛（Hòn Tre）", "芽庄珍珠乐园：六大区域，一百多个项目", "东南亚最大的水上乐园", "岛上自助午餐", "夜宿芽庄"]],
+      ntTour4: ["海岛与城市", ["芽庄海洋研究所：六万多件海洋标本，从狮子鱼到鲨鱼", "乘船去蚕岛（Hòn Tằm），岛上海鲜午餐", "石头教堂，1928年建的哥特式教堂", "在渔篓造型的Đó剧院拍照", "芽庄夜市"]],
+      ntCity5: ["芽庄市区游", ["全部用石头建成的石头教堂", "龙山寺和24米高的白佛", "芽庄海洋研究所：六万多件海洋标本", "在Đó剧院拍照", "晚上自由活动"]],
+      ntTour5: ["蚕岛与海岸", ["海边的沉香塔", "乘船去蚕岛（Hòn Tằm），岛上海鲜午餐", "Hòn Chồng与Hòn Vợ夫妻石", "坝市场：海鲜干货和当地特产", "芽庄夜市"]],
+      ntTourDL: ["芽庄，再回大叻", ["龙山寺和巨型白佛", "婆那加占婆塔", "Hòn Chồng与Hòn Vợ夫妻石", "开车回大叻", "大叻夜市"]],
+      ntToDL: ["上山去大叻", ["从芽庄开车进入高原", "松林山丘间的爱情谷", "林园广场", "童话乐园，灵感来自霍比特人小屋", "在复古花园咖啡馆Túi Mơ To喝咖啡", "大叻夜市"]],
+      dTour6: ["大叻的白天和夜晚", ["达坦拉：亚洲最长的高山滑车（2400米），经过瀑布", "大叻主教座堂“鸡教堂”", "越南最古老的火车站之一大叻火车站", "在Memory Station咖啡馆喝咖啡", "晚上去迷宫一样的Maze Bar"]],
+      dlToNT: ["疯狂屋，再回海边", ["疯狂屋，像走进一场梦", "鲜花园", "Mongo Land：蘑菇屋、城堡和灯光隧道", "保大第三皇宫，末代皇帝的避暑别墅", "开车回芽庄"]],
+      dArrC: ["抵达 · 花城大叻", ["@meetD", "@sim", "欢迎午餐：大叻最有名的越南餐厅之一", "松林山丘间的爱情谷", "鲜花园", "林园广场和春香湖", "欢迎晚餐：Buôn Kơ Lang高原风味", "大叻夜市"]],
+      dArrDL: ["抵达 · 花城大叻", ["@meetD", "欢迎午餐", "松林山丘间的爱情谷", "鲜花园", "林园广场和春香湖", "大叻夜市"]],
+      dDatanla: ["皇宫、疯狂屋和达坦拉", ["保大第一皇宫：皇帝的书房、客厅和直升机坪", "疯狂屋，像走进一场梦", "达坦拉：亚洲最长的高山滑车，2400米穿过森林", "速度自己控制，可以停在瀑布边拍照"]],
+      dTrucLam: ["竹林禅院与老大叻", ["竹林禅院，大叻最宁静的寺庙", "二选一：黏土隧道或Mongo Land", "法式殖民风格的大叻老火车站", "大叻市场：当地特产和纪念品"]],
+      dCityC: ["童话与老咖啡馆", ["“鸡教堂”，1930年代的法式哥特教堂", "当地餐厅午餐", "童话乐园，灵感来自霍比特人小屋", "在复古咖啡酒吧Hẻm Ký Ức（记忆小巷）喝咖啡", "晚上自由逛夜市"]],
+      dArrN: ["抵达 · Mongo Land", ["@meetD", "@sim", "欢迎午餐：大叻最有名的越南餐厅之一", "Mongo Land：大草原、游牧帐篷、滑道和小动物农场", "欢迎晚餐：Buôn Kơ Lang高原风味"]],
+      dDreamy: ["咖啡馆与花海山丘", ["在山间游牧风咖啡馆Miền Du Mục喝咖啡（已含）", "高原花园Cao Nguyên Hoa：山顶秋千和越野车", "鲜花园", "大叻老火车站"]],
+      dDreamyK: ["咖啡、花海与朗比昂", ["在山间游牧风咖啡馆Miền Du Mục喝咖啡（已含）", "高原花园Cao Nguyên Hoa：山顶秋千和越野车", "鲜花园", "朗比昂乐园：飞索、草地滑道和山景"]],
+      dNature: ["松林与达坦拉", ["竹林禅院", "达坦拉：亚洲最长的高山滑车，经过瀑布", "林园广场和地下的GO!商场", "春香湖", "大叻夜市"]],
+      dKids4: ["童话与小狗", ["童话乐园，灵感来自霍比特人小屋", "小狗农场：小狗、水豚和游乐区", "林园广场和GO!商场", "春香湖", "大叻夜市"]],
+      dKids5: ["童话与大雄小镇", ["童话乐园，灵感来自霍比特人小屋", "Nobi Town：还原哆啦A梦里大雄家的街区", "林园广场和GO!商场", "春香湖", "大叻夜市"]],
+      dLangbiang: ["朗比昂与草莓园", ["朗比昂乐园：飞索、吊桥和草地滑道", "在知名咖啡馆喝咖啡", "去果园摘草莓", "小狗农场：小狗、水豚和游乐区", "晚上自由活动"]]
+    },
+    il: ["金兰机场（芽庄）VIP快速通道", "含早餐的四星级酒店", "全程专车", "所有门票，含珍珠岛缆车", "欢迎午餐和行程内餐食", "大叻套餐送流量电话卡", "全天饮用水", "中文或英文导游", "旅游保险", "无购物点", "任何货币付款，无需订金"]
+  };
+  PKN.ko = {
+    rg: {central: "다낭·후에·호이안", south: "사이공·메콩", dl: "달랏·나트랑", pq: "푸꾸옥"},
+    vs: "스타일 선택", v: {c: "클래식", n: "카페와 자연", k: "아이와 함께"},
+    n: {nt4: "일 · 3박", nt5: "일 · 4박", dl4c: "일 · 3박", dl4n: "일 · 3박", dl4k: "일 · 3박", dl5c: "일 · 4박", dl5n: "일 · 4박", dl5k: "일 · 4박", dlnt5: "일 · 4박", ntdl6: "일 · 5박"},
+    t: {nt4: "나트랑 3박 4일", nt5: "나트랑 4박 5일", dl4c: "클래식 달랏", dl4n: "달랏 카페와 자연", dl4k: "아이와 함께 달랏", dl5c: "클래식 달랏", dl5n: "달랏 카페와 자연", dl5k: "아이와 함께 달랏", dlnt5: "달랏과 나트랑", ntdl6: "바다와 산: 나트랑과 달랏"},
+    perks: ["전용 차량과 기사", "모든 패키지에 환영 점심 포함", "중국어 또는 영어 가이드", "예약금 없음, 쇼핑 강요 없음"],
+    x: {meetN: "깜라인 공항에서 이름 피켓으로 마중, VIP 패스트트랙으로 입국 심사", meetD: "리엔크엉 공항(달랏)에서 이름 피켓으로 마중"},
+    d: {
+      ntArr4: ["도착 · 바다의 도시 나트랑", ["@meetN", "환영 점심", "천 년이 넘는 참족 문화, 포나가르 참탑", "롱선사: 150계단 위 24m 하얀 불상", "바닷가 혼쫑 바위", "자유 저녁"]],
+      ntArr5: ["도착 · 참탑과 온천", ["@meetN", "환영 점심", "천 년이 넘는 참족 문화, 포나가르 참탑", "I-리조트 광천 온천과 워터파크(머드 배스 불포함)", "자유 저녁"]],
+      ntArr6: ["도착 · 나트랑", ["@meetN", "환영 점심", "연꽃 위에 앉은 거대한 하얀 불상, 롱선사", "8~13세기에 지어진 포나가르 참탑", "나트랑 자유 저녁"]],
+      ntVin: ["빈펄 섬", ["바다 위 케이블카로 혼째 섬까지", "빈원더스 나트랑: 6개 구역, 어른과 아이 모두를 위한 100개 넘는 놀이기구", "동남아 최대 워터파크", "섬에서 뷔페 점심", "대규모 저녁 공연", "빈펄 하버 쇼핑"]],
+      ntVinDL: ["바다로 · 빈펄 섬", ["아침에 달랏에서 나트랑으로 이동", "바다 위 케이블카로 혼째 섬까지", "빈원더스 나트랑: 6개 구역, 100개 넘는 놀이기구", "동남아 최대 워터파크", "섬에서 뷔페 점심", "나트랑 숙박"]],
+      ntTour4: ["섬과 도시", ["해양학 연구소: 쏠배감펭부터 상어까지 6만 점 넘는 해양 표본", "보트로 혼땀 섬, 섬에서 해산물 점심", "1928년 고딕 양식으로 지은 돌 성당", "고기잡이 바구니 모양의 도 극장에서 사진", "나트랑 야시장"]],
+      ntCity5: ["나트랑 시내 투어", ["돌로만 지은 돌 성당", "롱선사와 24m 하얀 불상", "해양학 연구소: 6만 점 넘는 해양 표본", "도 극장에서 사진", "자유 저녁"]],
+      ntTour5: ["혼땀 섬과 해안", ["해변의 쩜흐엉 탑", "보트로 혼땀 섬, 섬에서 해산물 점심", "혼쫑·혼보 바위", "담 시장: 건어물과 지역 특산품", "나트랑 야시장"]],
+      ntTourDL: ["나트랑, 그리고 다시 달랏으로", ["롱선사와 거대한 하얀 불상", "포나가르 참탑", "혼쫑·혼보 바위", "달랏으로 복귀", "달랏 야시장"]],
+      ntToDL: ["달랏으로", ["나트랑에서 고원으로 이동", "소나무 언덕 사이 사랑의 계곡", "럼비엔 광장", "호빗 집에서 영감을 받은 페어리 테일 랜드", "빈티지 정원 카페 뚜이머또에서 커피", "달랏 야시장"]],
+      dTour6: ["달랏의 낮과 밤", ["다딴라: 폭포를 지나는 아시아 최장 알파인 코스터(2,400m)", "달랏 대성당 ‘닭 성당’", "베트남에서 가장 오래된 역 중 하나인 달랏 기차역", "메모리 스테이션 카페에서 커피", "미로처럼 지은 메이즈 바에서 저녁"]],
+      dlToNT: ["크레이지 하우스, 그리고 다시 바다로", ["꿈속을 걷는 듯한 크레이지 하우스", "프레시 가든 꽃 공원", "몽고 랜드: 버섯 집, 성, 빛의 터널", "마지막 황제의 여름 별장, 바오다이 3궁전", "나트랑으로 복귀"]],
+      dArrC: ["도착 · 꽃의 도시", ["@meetD", "@sim", "환영 점심: 달랏에서 손꼽히는 베트남 식당", "소나무 언덕 사이 사랑의 계곡", "프레시 가든 꽃 공원", "럼비엔 광장과 쑤언흐엉 호수", "환영 저녁: 고원 요리 Buôn Kơ Lang", "달랏 야시장"]],
+      dArrDL: ["도착 · 꽃의 도시", ["@meetD", "환영 점심", "소나무 언덕 사이 사랑의 계곡", "프레시 가든 꽃 공원", "럼비엔 광장과 쑤언흐엉 호수", "달랏 야시장"]],
+      dDatanla: ["궁전, 크레이지 하우스, 다딴라", ["바오다이 1궁전: 황제의 서재, 거실, 헬기장", "꿈속을 걷는 듯한 크레이지 하우스", "다딴라: 숲을 가르는 2,400m 아시아 최장 알파인 코스터", "속도는 직접 조절, 폭포 앞에서 멈춰 사진"]],
+      dTrucLam: ["쭉럼 선원과 옛 달랏", ["달랏에서 가장 고요한 사원, 쭉럼 선원", "둘 중 하나 선택: 점토 터널 또는 몽고 랜드", "프랑스 식민지풍 옛 달랏 기차역", "달랏 시장: 특산품과 기념품"]],
+      dCityC: ["동화와 오래된 카페", ["1930년대 프랑스 고딕 양식 ‘닭 성당’", "현지 식당 점심", "호빗 집에서 영감을 받은 페어리 테일 랜드", "레트로 카페 바 Hẻm Ký Ức(기억의 골목)에서 커피", "야시장 자유 저녁"]],
+      dArrN: ["도착 · 몽고 랜드", ["@meetD", "@sim", "환영 점심: 달랏에서 손꼽히는 베트남 식당", "몽고 랜드: 초원, 유목민 텐트, 튜브 슬라이드, 동물 농장", "환영 저녁: 고원 요리 Buôn Kơ Lang"]],
+      dDreamy: ["카페와 꽃 언덕", ["언덕 위 소박한 카페 미엔주묵에서 커피(포함)", "까오응우옌호아: 산 그네와 오프로드", "프레시 가든 꽃 공원", "옛 달랏 기차역"]],
+      dDreamyK: ["카페, 꽃, 랑비앙", ["언덕 위 소박한 카페 미엔주묵에서 커피(포함)", "까오응우옌호아: 산 그네와 오프로드", "프레시 가든 꽃 공원", "랑비앙 랜드: 짚라인, 잔디 썰매, 산 풍경"]],
+      dNature: ["소나무 숲과 다딴라", ["쭉럼 선원", "다딴라: 폭포를 지나는 아시아 최장 알파인 코스터", "럼비엔 광장과 지하 GO! 쇼핑몰", "쑤언흐엉 호수", "달랏 야시장"]],
+      dKids4: ["동화와 강아지", ["호빗 집에서 영감을 받은 페어리 테일 랜드", "강아지 농장: 강아지, 카피바라, 놀이 공간", "럼비엔 광장과 GO! 쇼핑몰", "쑤언흐엉 호수", "달랏 야시장"]],
+      dKids5: ["동화와 노비 타운", ["호빗 집에서 영감을 받은 페어리 테일 랜드", "도라에몽 속 진구네 동네를 재현한 노비 타운", "럼비엔 광장과 GO! 쇼핑몰", "쑤언흐엉 호수", "달랏 야시장"]],
+      dLangbiang: ["랑비앙과 딸기", ["랑비앙 랜드: 짚라인, 출렁다리, 잔디 썰매", "유명 카페에서 커피", "농장에서 딸기 따기", "강아지 농장: 강아지, 카피바라, 놀이 공간", "자유 저녁"]]
+    },
+    il: ["깜라인 공항(나트랑) VIP 패스트트랙", "조식 포함 4성급 호텔", "전 일정 전용 차량", "빈펄 케이블카 포함 모든 입장권", "환영 점심과 일정 내 식사", "달랏 패키지는 데이터 유심 무료", "하루 종일 생수", "중국어 또는 영어 가이드", "여행자 보험", "쇼핑 강요 없음", "모든 통화로 결제, 예약금 없음"]
+  };
+  PKN.ru = {
+    rg: {central: "Дананг · Хюэ · Хойан", south: "Сайгон · Меконг", dl: "Далат · Нячанг", pq: "Фукуок"},
+    vs: "Выберите стиль", v: {c: "Классика", n: "Кафе и природа", k: "С детьми"},
+    n: {nt4: "дня · 3 ночи", nt5: "дней · 4 ночи", dl4c: "дня · 3 ночи", dl4n: "дня · 3 ночи", dl4k: "дня · 3 ночи", dl5c: "дней · 4 ночи", dl5n: "дней · 4 ночи", dl5k: "дней · 4 ночи", dlnt5: "дней · 4 ночи", ntdl6: "дней · 5 ночей"},
+    t: {nt4: "Нячанг за 4 дня", nt5: "Нячанг за 5 дней", dl4c: "Классический Далат", dl4n: "Далат: кафе и природа", dl4k: "Далат с детьми", dl5c: "Классический Далат", dl5n: "Далат: кафе и природа", dl5k: "Далат с детьми", dlnt5: "Далат и Нячанг", ntdl6: "Море и горы: Нячанг и Далат"},
+    perks: ["Своя машина с водителем", "Приветственный обед в каждом пакете", "Гид, говорящий по-китайски или по-английски", "Без предоплаты и без магазинов"],
+    x: {meetN: "Встреча в аэропорту Камрань с табличкой, VIP-коридор на паспортном контроле", meetD: "Встреча в аэропорту Льенкхыонг (Далат) с табличкой"},
+    d: {
+      ntArr4: ["Прилёт · Нячанг у моря", ["@meetN", "Приветственный обед", "Башни По Нагар: больше тысячи лет культуры тямов", "Пагода Лонгшон: 150 ступеней к 24-метровому белому Будде", "Скалы Хонтюнг у моря", "Свободный вечер"]],
+      ntArr5: ["Прилёт · башни и горячие источники", ["@meetN", "Приветственный обед", "Башни По Нагар: больше тысячи лет культуры тямов", "Минеральные источники и аквапарк I-Resort (грязевая ванна не входит)", "Свободный вечер"]],
+      ntArr6: ["Прилёт · Нячанг", ["@meetN", "Приветственный обед", "Пагода Лонгшон и огромный белый Будда на лотосе", "Башни По Нагар, построенные в VIII–XIII веках", "Свободный вечер в Нячанге"]],
+      ntVin: ["Остров Винперл", ["Канатная дорога над морем на остров Хонче", "VinWonders Нячанг: шесть зон и больше 100 аттракционов для взрослых и детей", "Самый большой аквапарк Юго-Восточной Азии", "Обед-буфет на острове", "Большие вечерние шоу", "Покупки в гавани Vinpearl"]],
+      ntVinDL: ["К морю · Винперл", ["Утром переезд из Далата в Нячанг", "Канатная дорога над морем на остров Хонче", "VinWonders Нячанг: шесть зон и больше 100 аттракционов", "Самый большой аквапарк Юго-Восточной Азии", "Обед-буфет на острове", "Ночь в Нячанге"]],
+      ntTour4: ["Острова и город", ["Океанографический институт: больше 60 000 морских обитателей, от крылаток до акул", "Лодка на остров Хонтам, обед из морепродуктов на острове", "Каменный собор 1928 года в готическом стиле", "Фото у театра До в форме рыбацкой корзины", "Ночной рынок Нячанга"]],
+      ntCity5: ["Обзорный Нячанг", ["Каменный собор, построенный целиком из камня", "Пагода Лонгшон и 24-метровый белый Будда", "Океанографический институт: больше 60 000 морских обитателей", "Фото у театра До", "Свободный вечер"]],
+      ntTour5: ["Остров Хонтам и побережье", ["Башня Чамхыонг на набережной", "Лодка на остров Хонтам, обед из морепродуктов на острове", "Скалы Хонтюнг и Хонво", "Рынок Дам: сушёные морепродукты и местные деликатесы", "Ночной рынок Нячанга"]],
+      ntTourDL: ["Нячанг и обратно в Далат", ["Пагода Лонгшон и огромный белый Будда", "Башни По Нагар", "Скалы Хонтюнг и Хонво", "Переезд обратно в Далат", "Ночной рынок Далата"]],
+      ntToDL: ["Вверх, в Далат", ["Переезд из Нячанга в горы", "Долина любви среди сосновых холмов", "Площадь Ламвьен", "Fairy Tale Land, домики в духе хоббитов", "Кофе в Túi Mơ To, винтажном кафе с садом", "Ночной рынок Далата"]],
+      dTour6: ["Далат днём и вечером", ["Датанла: самые длинные в Азии горные санки (2 400 м) мимо водопада", "«Куриная церковь», кафедральный собор Далата", "Вокзал Далата, один из старейших во Вьетнаме", "Кофе в кафе Memory Station", "Вечер в Maze Bar, баре-лабиринте"]],
+      dlToNT: ["«Сумасшедший дом» и снова к морю", ["«Сумасшедший дом», будто идёшь внутри сна", "Цветочный парк Fresh Garden", "Mongo Land: дома-грибы, замки и световые тоннели", "Дворец Бао Дая III, летняя вилла последнего императора", "Переезд обратно в Нячанг"]],
+      dArrC: ["Прилёт · город цветов", ["@meetD", "@sim", "Приветственный обед в одном из самых известных вьетнамских ресторанов Далата", "Долина любви среди сосновых холмов", "Цветочный парк Fresh Garden", "Площадь Ламвьен и озеро Суанхыонг", "Приветственный ужин в Buôn Kơ Lang, кухня горных народов", "Ночной рынок Далата"]],
+      dArrDL: ["Прилёт · город цветов", ["@meetD", "Приветственный обед", "Долина любви среди сосновых холмов", "Цветочный парк Fresh Garden", "Площадь Ламвьен и озеро Суанхыонг", "Ночной рынок Далата"]],
+      dDatanla: ["Дворец, «Сумасшедший дом» и Датанла", ["Дворец Бао Дая I: кабинет императора, гостиные и вертолётная площадка", "«Сумасшедший дом», будто идёшь внутри сна", "Датанла: самые длинные в Азии горные санки, 2 400 м через лес", "Скорость выбираете сами и останавливаетесь для фото у водопада"]],
+      dTrucLam: ["Чуклам и старый Далат", ["Дзен-монастырь Чуклам, самый тихий храм Далата", "На выбор: Глиняный туннель или Mongo Land", "Старый вокзал во французском колониальном стиле", "Рынок Далата: местные деликатесы и сувениры"]],
+      dCityC: ["Сказки и старые кафе", ["«Куриная церковь», французская готика 1930-х", "Обед в местном ресторане", "Fairy Tale Land, домики в духе хоббитов", "Кофе в Hẻm Ký Ức («Переулок памяти»), ретро-кафе и бар", "Свободный вечер на ночном рынке"]],
+      dArrN: ["Прилёт · Mongo Land", ["@meetD", "@sim", "Приветственный обед в одном из самых известных вьетнамских ресторанов Далата", "Mongo Land: зелёные луга, шатры кочевников, горка-труба и ферма с животными", "Приветственный ужин в Buôn Kơ Lang, кухня горных народов"]],
+      dDreamy: ["Кафе и цветочные холмы", ["Кофе в Miền Du Mục, деревенском кафе на холмах (включено)", "Cao Nguyên Hoa: качели над горами и багги", "Цветочный парк Fresh Garden", "Старый вокзал Далата"]],
+      dDreamyK: ["Кафе, цветы и Ланбьянг", ["Кофе в Miền Du Mục, деревенском кафе на холмах (включено)", "Cao Nguyên Hoa: качели над горами и багги", "Цветочный парк Fresh Garden", "LangBiang Land: зиплайн, спуск по траве и вид на горы"]],
+      dNature: ["Сосновый лес и Датанла", ["Дзен-монастырь Чуклам", "Датанла: самые длинные в Азии горные санки мимо водопада", "Площадь Ламвьен и торговый центр GO! под ней", "Озеро Суанхыонг", "Ночной рынок Далата"]],
+      dKids4: ["Сказки и щенки", ["Fairy Tale Land, домики в духе хоббитов", "Puppy Farm: щенки, капибары и игровые зоны", "Площадь Ламвьен и торговый центр GO!", "Озеро Суанхыонг", "Ночной рынок Далата"]],
+      dKids5: ["Сказки и Nobi Town", ["Fairy Tale Land, домики в духе хоббитов", "Nobi Town: квартал Нобиты из «Дораэмона» в натуральную величину", "Площадь Ламвьен и торговый центр GO!", "Озеро Суанхыонг", "Ночной рынок Далата"]],
+      dLangbiang: ["Ланбьянг и клубника", ["LangBiang Land: зиплайн, подвесной мост и спуск по траве", "Кофе в известном кафе", "Сбор клубники на ферме", "Puppy Farm: щенки, капибары и игровые зоны", "Свободный вечер"]]
+    },
+    il: ["VIP-коридор в аэропорту Камрань (Нячанг)", "Отели 4★ с завтраком", "Своя машина на весь маршрут", "Все входные билеты, канатная дорога на Винперл тоже", "Приветственный обед и питание по программе", "Бесплатная сим-карта с интернетом в пакетах по Далату", "Вода весь день", "Гид, говорящий по-китайски или по-английски", "Страховка", "Без магазинов", "Оплата в любой валюте, без предоплаты"]
+  };
+  PKN.vi = {
+    rg: {central: "Đà Nẵng · Huế · Hội An", south: "Sài Gòn · miền Tây", dl: "Đà Lạt · Nha Trang", pq: "Phú Quốc"},
+    vs: "Chọn kiểu tour", v: {c: "Cổ điển", n: "Cà phê & thiên nhiên", k: "Cho gia đình có bé"},
+    n: {nt4: "ngày 3 đêm", nt5: "ngày 4 đêm", dl4c: "ngày 3 đêm", dl4n: "ngày 3 đêm", dl4k: "ngày 3 đêm", dl5c: "ngày 4 đêm", dl5n: "ngày 4 đêm", dl5k: "ngày 4 đêm", dlnt5: "ngày 4 đêm", ntdl6: "ngày 5 đêm"},
+    t: {nt4: "Nha Trang 4N3Đ", nt5: "Nha Trang 5N4Đ", dl4c: "Đà Lạt cổ điển", dl4n: "Đà Lạt cà phê & thiên nhiên", dl4k: "Đà Lạt cho gia đình có bé", dl5c: "Đà Lạt cổ điển", dl5n: "Đà Lạt cà phê & thiên nhiên", dl5k: "Đà Lạt cho gia đình có bé", dlnt5: "Đà Lạt và Nha Trang", ntdl6: "Biển và núi: Nha Trang · Đà Lạt"},
+    perks: ["Xe riêng và tài xế", "Gói nào cũng có bữa trưa chào mừng", "Hướng dẫn viên tiếng Trung hoặc tiếng Anh", "Không cọc, không ép mua sắm"],
+    x: {meetN: "Đón tại sân bay Cam Ranh với bảng tên, nhập cảnh qua làn VIP", meetD: "Đón tại sân bay Liên Khương (Đà Lạt) với bảng tên"},
+    d: {
+      ntArr4: ["Đón khách · Nha Trang biển xanh", ["@meetN", "Ăn trưa chào mừng", "Tháp Bà Ponagar, hơn 1.000 năm văn hóa Chăm", "Chùa Long Sơn: 150 bậc lên tượng Phật trắng cao 24 m", "Hòn Chồng bên biển", "Buổi tối tự do"]],
+      ntArr5: ["Đón khách · tháp Chăm và suối khoáng", ["@meetN", "Ăn trưa chào mừng", "Tháp Bà Ponagar, hơn 1.000 năm văn hóa Chăm", "Tắm khoáng nóng và công viên nước I-Resort (không gồm tắm bùn)", "Buổi tối tự do"]],
+      ntArr6: ["Đón khách · Nha Trang", ["@meetN", "Ăn trưa chào mừng", "Chùa Long Sơn và tượng Phật trắng ngồi trên tòa sen", "Tháp Bà Ponagar, xây từ thế kỷ 8 đến 13", "Buổi tối tự do ở Nha Trang"]],
+      ntVin: ["Đảo Vinpearl", ["Cáp treo vượt biển ra Hòn Tre", "VinWonders Nha Trang: sáu khu, hơn 100 trò chơi cho người lớn và trẻ em", "Công viên nước lớn nhất Đông Nam Á", "Buffet trưa trên đảo", "Các show diễn lớn buổi tối", "Mua sắm ở Vinpearl Harbour"]],
+      ntVinDL: ["Xuống biển · Vinpearl", ["Sáng đi xe từ Đà Lạt xuống Nha Trang", "Cáp treo vượt biển ra Hòn Tre", "VinWonders Nha Trang: sáu khu, hơn 100 trò chơi", "Công viên nước lớn nhất Đông Nam Á", "Buffet trưa trên đảo", "Nghỉ đêm ở Nha Trang"]],
+      ntTour4: ["Đảo và thành phố", ["Viện Hải dương học: hơn 60.000 mẫu sinh vật biển, từ cá mao tiên đến cá mập", "Đi thuyền ra Hòn Tằm, ăn trưa hải sản trên đảo", "Nhà thờ Đá xây năm 1928 theo lối Gothic", "Chụp ảnh ở Nhà hát Đó hình chiếc giỏ bắt cá", "Chợ đêm Nha Trang"]],
+      ntCity5: ["Dạo Nha Trang", ["Nhà thờ Đá xây hoàn toàn bằng đá", "Chùa Long Sơn và tượng Phật trắng cao 24 m", "Viện Hải dương học: hơn 60.000 mẫu sinh vật biển", "Chụp ảnh ở Nhà hát Đó", "Buổi tối tự do"]],
+      ntTour5: ["Hòn Tằm và bờ biển", ["Tháp Trầm Hương bên bờ biển", "Đi thuyền ra Hòn Tằm, ăn trưa hải sản trên đảo", "Hòn Chồng và Hòn Vợ", "Chợ Đầm: hải sản khô và đặc sản địa phương", "Chợ đêm Nha Trang"]],
+      ntTourDL: ["Nha Trang rồi về Đà Lạt", ["Chùa Long Sơn và tượng Phật trắng", "Tháp Bà Ponagar", "Hòn Chồng và Hòn Vợ", "Về lại Đà Lạt", "Chợ đêm Đà Lạt"]],
+      ntToDL: ["Lên Đà Lạt", ["Đi xe từ Nha Trang lên cao nguyên", "Thung lũng Tình Yêu giữa đồi thông", "Quảng trường Lâm Viên", "Xứ sở cổ tích, lấy cảm hứng từ nhà người Hobbit", "Cà phê ở Túi Mơ To, quán vintage có vườn", "Chợ đêm Đà Lạt"]],
+      dTour6: ["Đà Lạt ngày và đêm", ["Datanla: máng trượt dài nhất châu Á (2.400 m) băng qua thác", "Nhà thờ Con Gà, nhà thờ chính tòa Đà Lạt", "Ga Đà Lạt, một trong những nhà ga cổ nhất Việt Nam", "Cà phê ở Memory Station", "Buổi tối ở Maze Bar, quán bar như mê cung"]],
+      dlToNT: ["Biệt thự Điên rồi về biển", ["Biệt thự Điên (Crazy House), như bước vào một giấc mơ", "Vườn hoa Fresh Garden", "Mongo Land: nhà nấm, lâu đài và đường hầm ánh sáng", "Dinh Bảo Đại III, biệt thự nghỉ hè của vị vua cuối cùng", "Về lại Nha Trang"]],
+      dArrC: ["Đón khách · thành phố ngàn hoa", ["@meetD", "@sim", "Ăn trưa chào mừng ở một nhà hàng Việt nổi tiếng nhất Đà Lạt", "Thung lũng Tình Yêu giữa đồi thông", "Vườn hoa Fresh Garden", "Quảng trường Lâm Viên và hồ Xuân Hương", "Ăn tối chào mừng ở Buôn Kơ Lang, ẩm thực đại ngàn", "Chợ đêm Đà Lạt"]],
+      dArrDL: ["Đón khách · thành phố ngàn hoa", ["@meetD", "Ăn trưa chào mừng", "Thung lũng Tình Yêu giữa đồi thông", "Vườn hoa Fresh Garden", "Quảng trường Lâm Viên và hồ Xuân Hương", "Chợ đêm Đà Lạt"]],
+      dDatanla: ["Dinh vua, Biệt thự Điên và Datanla", ["Dinh Bảo Đại I: phòng làm việc, phòng khách và bãi đáp trực thăng", "Biệt thự Điên (Crazy House), như bước vào một giấc mơ", "Datanla: máng trượt dài nhất châu Á, 2.400 m xuyên rừng", "Tự chỉnh tốc độ, dừng chụp ảnh bên thác"]],
+      dTrucLam: ["Trúc Lâm và Đà Lạt xưa", ["Thiền viện Trúc Lâm, ngôi chùa yên bình nhất Đà Lạt", "Chọn một: Đường hầm Đất Sét hoặc Mongo Land", "Ga Đà Lạt cổ kiến trúc Pháp", "Chợ Đà Lạt: đặc sản và quà lưu niệm"]],
+      dCityC: ["Cổ tích và quán cà phê xưa", ["Nhà thờ Con Gà, Gothic kiểu Pháp thập niên 1930", "Ăn trưa ở nhà hàng địa phương", "Xứ sở cổ tích, lấy cảm hứng từ nhà người Hobbit", "Cà phê ở Hẻm Ký Ức, quán bar cà phê hoài cổ", "Buổi tối tự do ở chợ đêm"]],
+      dArrN: ["Đón khách · Mongo Land", ["@meetD", "@sim", "Ăn trưa chào mừng ở một nhà hàng Việt nổi tiếng nhất Đà Lạt", "Mongo Land: đồng cỏ, lều du mục, máng trượt phao và nông trại thú", "Ăn tối chào mừng ở Buôn Kơ Lang, ẩm thực đại ngàn"]],
+      dDreamy: ["Cà phê và đồi hoa", ["Cà phê ở Miền Du Mục, quán mộc giữa đồi (đã gồm)", "Cao Nguyên Hoa: xích đu trên núi và xe địa hình", "Vườn hoa Fresh Garden", "Ga Đà Lạt cổ"]],
+      dDreamyK: ["Cà phê, hoa và LangBiang", ["Cà phê ở Miền Du Mục, quán mộc giữa đồi (đã gồm)", "Cao Nguyên Hoa: xích đu trên núi và xe địa hình", "Vườn hoa Fresh Garden", "LangBiang Land: zipline, trượt cỏ và cảnh núi"]],
+      dNature: ["Rừng thông và Datanla", ["Thiền viện Trúc Lâm", "Datanla: máng trượt dài nhất châu Á băng qua thác", "Quảng trường Lâm Viên và GO! bên dưới", "Hồ Xuân Hương", "Chợ đêm Đà Lạt"]],
+      dKids4: ["Cổ tích và cún con", ["Xứ sở cổ tích, lấy cảm hứng từ nhà người Hobbit", "Puppy Farm: cún con, chuột lang nước và khu vui chơi", "Quảng trường Lâm Viên và GO!", "Hồ Xuân Hương", "Chợ đêm Đà Lạt"]],
+      dKids5: ["Cổ tích và Nobi Town", ["Xứ sở cổ tích, lấy cảm hứng từ nhà người Hobbit", "Nobi Town: khu phố nhà Nobita trong Doraemon", "Quảng trường Lâm Viên và GO!", "Hồ Xuân Hương", "Chợ đêm Đà Lạt"]],
+      dLangbiang: ["LangBiang và dâu tây", ["LangBiang Land: zipline, cầu treo, trượt cỏ", "Cà phê ở một quán nổi tiếng", "Hái dâu tây tại vườn", "Puppy Farm: cún con, chuột lang nước và khu vui chơi", "Buổi tối tự do"]]
+    },
+    il: ["Fast track VIP ở sân bay Cam Ranh (Nha Trang)", "Khách sạn 4 sao kèm ăn sáng", "Xe riêng suốt lịch trình", "Tất cả vé tham quan, gồm cáp treo Vinpearl", "Bữa trưa chào mừng và các bữa trong lịch trình", "Tặng sim data ở các gói Đà Lạt", "Nước uống cả ngày", "Hướng dẫn viên tiếng Trung hoặc tiếng Anh", "Bảo hiểm du lịch", "Không ép mua sắm", "Thanh toán bằng mọi loại tiền, không cọc"]
+  };
+  LANGS.forEach(function (l) {
+    var P = PK[l], m = PKN[l];
+    P.rg = m.rg; P.vs = m.vs; P.v = m.v;
+    P.perks.dl = m.perks; P.il.dl = m.il; P.kl.dl = P.kl.pq;
+    ["n", "t", "x", "d"].forEach(function (f) { Object.keys(m[f]).forEach(function (k) { P[f][k] = m[f][k]; }); });
+    PKGS.forEach(function (p) { T[l][p[0] + "_t"] = P.t[p[0]]; });
+  });
+  /* 15.12 16:21: пакеты Ханоя (код 206), 15 штук. Группы по длительности, внутри — маршруты; «o» = ночь на круизе */
+  PKGS.push(
+    ["h4hl", "north", 4, 3, "pk-hljunk", "Hà Nội · Hạ Long", ["hArr", "hHLday", "hCity", "sDep"], "h4", ""],
+    ["h4sp", "north", 4, 3, "pk-fansipan", "Hà Nội · Sa Pa", ["hArr", "hSapa", "hFansiBack", "sDep"], "h4", ""],
+    ["h4hlnb", "north", 4, 3, "ninhbinh", "Hà Nội · Hạ Long · Ninh Bình", ["hArr", "hHLday", "hNB", "sDep"], "h4", ""],
+    ["h5hlo", "north", 5, 4, "pk-hlcruise", "Hà Nội · Hạ Long", ["hArr", "hHLovn", "hHLback", "hCity", "sDep"], "h5", "o"],
+    ["h5sp", "north", 5, 4, "pk-sunplaza", "Hà Nội · Sa Pa", ["hArr", "hSapa", "hFansiQ", "hCityBack", "sDep"], "h5", ""],
+    ["h5spnb", "north", 5, 4, "ninhbinh", "Hà Nội · Sa Pa · Ninh Bình", ["hArr", "hSapa", "hFansiBack", "hNB", "sDep"], "h5", ""],
+    ["h5sphl", "north", 5, 4, "pk-hljunk", "Hà Nội · Sa Pa · Hạ Long", ["hArr", "hSapa", "hFansiBack", "hHLday", "sDep"], "h5", ""],
+    ["h6sp", "north", 6, 5, "pk-fansipan", "Hà Nội · Sa Pa", ["hArr", "hSapaB", "hFansiQ", "hCatCat", "hCityBack", "sDep"], "h6", ""],
+    ["h6sphl", "north", 6, 5, "pk-hljunk", "Hà Nội · Sa Pa · Hạ Long", ["hArr", "hSapa", "hFansiQ", "hCityBack", "hHLday", "sDep"], "h6", ""],
+    ["h6spnb", "north", 6, 5, "ninhbinh", "Hà Nội · Sa Pa · Ninh Bình", ["hArr", "hSapa", "hFansiQ", "hCityBack", "hNB", "sDep"], "h6", ""],
+    ["h6spnbhl", "north", 6, 5, "pk-oquyho", "Hà Nội · Sa Pa · Ninh Bình · Hạ Long", ["hArr", "hSapa", "hFansiBack", "hNBb", "hHLday", "sDep"], "h6", ""],
+    ["h6sphlo", "north", 6, 5, "pk-hlcruise", "Hà Nội · Sa Pa · Hạ Long", ["hArr", "hSapa", "hFansiBack", "hHLovn", "hHLback", "sDep"], "h6", "o"],
+    ["h7sphlo", "north", 7, 6, "pk-hlship", "Hà Nội · Sa Pa · Hạ Long", ["hArr", "hSapa", "hFansi", "hOQuy", "hHLovn", "hHLback", "sDep"], "h7", "o"],
+    ["h7sphlnb", "north", 7, 6, "pk-oquyho", "Hà Nội · Sa Pa · Hạ Long · Ninh Bình", ["hArr", "hSapa", "hFansi", "hOQuy", "hHLday", "hNB", "sDep"], "h7", ""],
+    ["h8", "north", 8, 7, "pk-fansipan", "Hà Nội · Sa Pa · Hạ Long · Ninh Bình", ["hArr", "hSapa", "hFansi", "hOQuy", "hHLovn", "hHLback", "hNB", "sDep"], "", "o"]
+  );
+  var PKDAY4 = {hArr: ["pk-cathedral", "L"], hSapa: ["pk-sunplaza", "BL"], hSapaB: ["pk-sunplaza", "BL"], hFansi: ["pk-fansipan", "BL"], hFansiQ: ["pk-fansipan", "BL"],
+    hFansiBack: ["pk-fansipan", "BL"], hOQuy: ["pk-oquyho", "BL"], hCatCat: ["sapa2", "BL"], hCity: ["pk-mausoleum", "BL"], hCityBack: ["pk-tranquoc", "BL"],
+    hHLday: ["pk-hljunk", "BL"], hHLovn: ["pk-hlcruise", "BLD"], hHLback: ["pk-buffet", "BL"], hNB: ["ninhbinh", "BL"], hNBb: ["ninhbinh", "B"]};
+  Object.keys(PKDAY4).forEach(function (k) { PKDAY[k] = PKDAY4[k]; });
+  /* названия мест для заголовков северных пакетов */
+  var PKPL = {"Hà Nội": {zh: "河内", ko: "하노이", ru: "Ханой"}, "Sa Pa": {zh: "沙坝", ko: "사파", ru: "Сапа"}, "Hạ Long": {zh: "下龙湾", ko: "하롱베이", ru: "Халонг"}, "Ninh Bình": {zh: "宁平", ko: "닌빈", ru: "Ниньбинь"}};
+  var PKH = {};
+  PKH.en = {
+    rgN: "Hanoi · Sapa · Ha Long", ovn: "night on a cruise", nr: "{n} routes",
+    perks: ["VIP fast-track at Nội Bài airport", "Lunch every day, the first one at a Michelin-listed restaurant", "Chinese- or English-speaking guide", "No deposit, no shopping stops"],
+    x: {meetH: "Pick-up at Nội Bài airport with your name sign, VIP fast-track through immigration", busUp: "Sleeper bus with a private cabin or limousine to Sa Pa, arriving around 2 pm", busDown: "Afternoon bus back to Hà Nội, arriving around 8:30 pm"},
+    d: {
+      hArr: ["Arrival · Hà Nội", ["@meetH", "Welcome lunch at 6B Đường Thành, a Michelin-listed restaurant", "St Joseph's Cathedral, the oldest church in Hà Nội (1886)", "Coffee on Train Street, a metre from the passing train", "Free evening in the Old Quarter"]],
+      hSapa: ["Sa Pa, a town in the clouds", ["@busUp", "Lunch in Sa Pa", "Cát Cát, a Black H'mong village (costume hire at own expense)", "Viettrekking café and the red Mường Hoa mountain train", "Sun Plaza and the Stone Church"]],
+      hSapaB: ["Sa Pa, a town in the clouds", ["@busUp", "Lunch in Sa Pa", "Viettrekking café and the red Mường Hoa mountain train", "Sun Plaza and the Stone Church", "Free evening in Sa Pa"]],
+      hFansi: ["Fansipan, the roof of Indochina", ["The world's longest cable car up Fansipan", "Mountain train to the 3,147 m summit, the highest point in Indochina", "Bản Mồng alpine coaster", "Sa Pa market: souvenirs and local produce"]],
+      hFansiQ: ["Fansipan & Ô Quy Hồ", ["The world's longest cable car up Fansipan", "Mountain train to the 3,147 m summit, the highest point in Indochina", "Ô Quy Hồ, one of the most beautiful passes in the northwest", "Sa Pa Heaven Gate and the lonely tree"]],
+      hFansiBack: ["Fansipan, then back to Hà Nội", ["The world's longest cable car up Fansipan", "Mountain train to the 3,147 m summit, the highest point in Indochina", "Lunch on the mountain", "@busDown"]],
+      hOQuy: ["Ô Quy Hồ pass · back to Hà Nội", ["Ô Quy Hồ, one of the most beautiful passes in the northwest", "Sa Pa Heaven Gate", "The lonely tree of Sa Pa, above the clouds", "@busDown"]],
+      hCatCat: ["Cát Cát village", ["Sa Pa town market", "Moana Gate, a Bali-style photo spot above the valley", "Cát Cát, a Black H'mong village", "Rainbow slide down the hillside", "On Saturday evenings: the Sa Pa love market"]],
+      hCity: ["Hà Nội city tour", ["Hồ Chí Minh Mausoleum", "Trấn Quốc Pagoda on West Lake", "Lunch in the city", "Hoàn Kiếm Lake", "Egg coffee at Giảng Café, famous for it since 1946", "Hop-on hop-off city bus"]],
+      hCityBack: ["Back to Hà Nội · city tour", ["Morning bus from Sa Pa to Hà Nội", "Hồ Chí Minh Mausoleum", "Trấn Quốc Pagoda on West Lake", "Hoàn Kiếm Lake", "Egg coffee at Giảng Café"]],
+      hHLday: ["Hạ Long Bay day cruise", ["Five-star day cruise from Hạ Long International Port", "Dog, Duck and Thumb rocks among thousands of limestone islands", "Big buffet lunch: seafood, Vietnamese and international dishes", "Sửng Sốt Cave, the largest in the bay, and the view from Ti Top island", "Kayak or bamboo boat through Luồn Cave", "Back to Hà Nội in the evening"]],
+      hHLovn: ["A night on Hạ Long Bay", ["Five-star cruise: welcome drink and a word from the captain", "Seafood and vegetarian lunch sailing through Hạ Long and Lan Hạ bays", "Kayaking around Ba Trái Đào and the lagoons of Lan Hạ", "Sunset party or a Vietnamese cooking class", "Dinner on board and squid fishing", "Night in a cabin on the cruise"]],
+      hHLback: ["Morning on the bay · back to Hà Nội", ["Tea or coffee with the morning view of the bay", "Sáng Tối Cave by kayak or bamboo boat", "Lunch on board as the cruise heads back", "Car back to Hà Nội", "Egg coffee at Giảng Café"]],
+      hNB: ["Ninh Bình", ["Hoa Lư, the capital of Vietnam from 968 to 1010", "Boat through the caves of Tràng An, a UNESCO World Heritage Site where Kong: Skull Island was filmed", "Bike ride through the village", "Nearly 500 steps up Múa Cave for the view over Tam Cốc", "Back to Hà Nội in the evening"]]
+    },
+    il: ["VIP fast-track at Nội Bài airport", "4-star hotels with buffet breakfast", "Private car for the whole itinerary", "All entrance tickets, including the Fansipan cable car and mountain train", "Five-star Hạ Long cruise, a day trip or overnight depending on the package", "Sleeper bus with a private cabin or limousine Hà Nội – Sa Pa – Hà Nội", "Lunch every day", "Drinking water in the car", "Chinese- or English-speaking guide", "Travel insurance", "No shopping stops, tips not required", "Pay in any currency, no deposit"]
+  };
+  PKH.zh = {
+    rgN: "河内·沙坝·下龙湾", ovn: "游轮住一晚", nr: "{n}条线路",
+    perks: ["内排机场VIP快速通关", "每天含午餐，第一顿在米其林推荐餐厅", "中文或英文导游", "无需订金，无购物点"],
+    x: {meetH: "内排机场举牌接机，VIP快速通道入境", busUp: "乘带独立包厢的卧铺大巴或豪华商务车去沙坝，下午2点左右到", busDown: "下午乘车回河内，晚上8点半左右到"},
+    d: {
+      hArr: ["抵达 · 河内", ["@meetH", "欢迎午餐：米其林推荐餐厅6B Đường Thành", "河内最古老的教堂圣约瑟夫大教堂（1886年）", "火车街咖啡，火车从一米外驶过", "晚上自由逛老城区"]],
+      hSapa: ["沙坝，云中小镇", ["@busUp", "沙坝午餐", "黑苗族村寨猫猫村（租民族服装自费）", "Viettrekking咖啡馆和红色的Mường Hoa登山小火车", "太阳广场和石头教堂"]],
+      hSapaB: ["沙坝，云中小镇", ["@busUp", "沙坝午餐", "Viettrekking咖啡馆和红色的Mường Hoa登山小火车", "太阳广场和石头教堂", "晚上自由逛沙坝"]],
+      hFansi: ["番西邦，印度支那屋脊", ["乘世界最长的缆车上番西邦", "再乘登山火车到3147米的山顶，印度支那最高点", "Bản Mồng高山滑车", "沙坝市场：纪念品和当地特产"]],
+      hFansiQ: ["番西邦与鬼门关", ["乘世界最长的缆车上番西邦", "再乘登山火车到3147米的山顶，印度支那最高点", "鬼门关（Ô Quy Hồ），西北最美的山口之一", "沙坝天门和“孤独的树”"]],
+      hFansiBack: ["番西邦，再回河内", ["乘世界最长的缆车上番西邦", "再乘登山火车到3147米的山顶，印度支那最高点", "山上午餐", "@busDown"]],
+      hOQuy: ["鬼门关 · 回河内", ["鬼门关（Ô Quy Hồ），西北最美的山口之一", "沙坝天门", "云海之上“孤独的树”", "@busDown"]],
+      hCatCat: ["猫猫村", ["沙坝市场", "巴厘风格的Moana之门，俯瞰山谷", "黑苗族村寨猫猫村", "山坡上的彩虹滑道", "周六晚上可以看沙坝爱情集市"]],
+      hCity: ["河内市区游", ["胡志明陵", "西湖镇国寺", "市区午餐", "还剑湖", "在1946年起就以蛋咖啡出名的Giảng咖啡馆喝蛋咖啡", "城市观光巴士"]],
+      hCityBack: ["回河内 · 市区游", ["早上从沙坝乘车回河内", "胡志明陵", "西湖镇国寺", "还剑湖", "Giảng咖啡馆的蛋咖啡"]],
+      hHLday: ["下龙湾一日游轮", ["从下龙国际港登上五星级一日游轮", "在数千座石灰岩岛之间看狗岛、鸭岛和拇指岛", "大型自助午餐：海鲜、越南菜和西餐", "下龙湾最大最美的惊讶洞，登天堂岛看全景", "在Luồn洞划皮划艇或坐竹筏", "晚上回河内"]],
+      hHLovn: ["夜宿下龙湾", ["登上五星级游轮：欢迎饮品，船长介绍", "游轮穿行下龙湾和兰哈湾，享用海鲜和素食午餐", "在Ba Trái Đào一带和兰哈湾泻湖划皮划艇", "日落派对或越南菜烹饪课", "船上晚餐，夜钓鱿鱼", "夜宿游轮客舱"]],
+      hHLback: ["海湾清晨 · 回河内", ["一杯茶或咖啡，看海湾晨景", "划皮划艇或坐竹筏游明暗洞", "游轮返航途中享用午餐", "专车回河内", "Giảng咖啡馆的蛋咖啡"]],
+      hNB: ["宁平", ["华闾古都，968至1010年越南的都城", "乘船穿过长安的溶洞，世界文化与自然遗产，电影《金刚：骷髅岛》取景地", "骑自行车逛村子", "登近500级台阶上舞洞山顶，俯瞰三谷", "晚上回河内"]]
+    },
+    il: ["内排机场VIP快速通关", "含自助早餐的四星级酒店", "全程专车", "所有门票，含番西邦缆车和登山火车", "五星级下龙湾游轮，按套餐为一日游或住一晚", "河内—沙坝—河内带独立包厢的卧铺大巴或豪华商务车", "每天含午餐", "车上饮用水", "中文或英文导游", "旅游保险", "无购物点，小费不强制", "任何货币付款，无需订金"]
+  };
+  PKH.ko = {
+    rgN: "하노이·사파·하롱베이", ovn: "크루즈 1박", nr: "{n}개 코스",
+    perks: ["노이바이 공항 VIP 패스트트랙", "매일 점심 포함, 첫 점심은 미쉐린 추천 식당", "중국어 또는 영어 가이드", "예약금 없음, 쇼핑 강요 없음"],
+    x: {meetH: "노이바이 공항에서 이름 피켓으로 마중, VIP 패스트트랙으로 입국 심사", busUp: "개별 캐빈 슬리핑 버스나 리무진으로 사파까지, 오후 2시쯤 도착", busDown: "오후에 하노이로 출발, 저녁 8시 반쯤 도착"},
+    d: {
+      hArr: ["도착 · 하노이", ["@meetH", "환영 점심: 미쉐린 추천 식당 6B Đường Thành", "하노이에서 가장 오래된 성 요셉 대성당(1886년)", "기차가 1m 앞을 지나가는 기찻길 카페", "올드 쿼터 자유 저녁"]],
+      hSapa: ["구름 위 마을, 사파", ["@busUp", "사파에서 점심", "블랙 몽족 마을 깟깟(전통 의상 대여 개인 부담)", "비엣트레킹 카페와 빨간 므엉호아 산악열차", "선 플라자와 돌 성당"]],
+      hSapaB: ["구름 위 마을, 사파", ["@busUp", "사파에서 점심", "비엣트레킹 카페와 빨간 므엉호아 산악열차", "선 플라자와 돌 성당", "사파 자유 저녁"]],
+      hFansi: ["인도차이나의 지붕, 판시판", ["세계에서 가장 긴 케이블카로 판시판까지", "산악열차로 인도차이나 최고봉 3,147m 정상까지", "반몽 알파인 코스터", "사파 시장: 기념품과 특산품"]],
+      hFansiQ: ["판시판과 오꾸이호", ["세계에서 가장 긴 케이블카로 판시판까지", "산악열차로 인도차이나 최고봉 3,147m 정상까지", "서북부에서 가장 아름다운 고개 중 하나, 오꾸이호", "사파 천국의 문과 외로운 나무"]],
+      hFansiBack: ["판시판, 그리고 하노이로", ["세계에서 가장 긴 케이블카로 판시판까지", "산악열차로 인도차이나 최고봉 3,147m 정상까지", "산 위에서 점심", "@busDown"]],
+      hOQuy: ["오꾸이호 고개 · 하노이로", ["서북부에서 가장 아름다운 고개 중 하나, 오꾸이호", "사파 천국의 문", "구름 위 사파의 외로운 나무", "@busDown"]],
+      hCatCat: ["깟깟 마을", ["사파 시장", "발리풍 포토 스폿 모아나 게이트", "블랙 몽족 마을 깟깟", "언덕을 따라 내려가는 무지개 슬라이드", "토요일 저녁에는 사파 러브 마켓"]],
+      hCity: ["하노이 시내 투어", ["호찌민 묘소", "서호의 쩐꾸옥 사원", "시내에서 점심", "호안끼엠 호수", "1946년부터 에그 커피로 유명한 지앙 카페", "시티 투어 버스"]],
+      hCityBack: ["하노이로 · 시내 투어", ["아침에 사파에서 하노이로 이동", "호찌민 묘소", "서호의 쩐꾸옥 사원", "호안끼엠 호수", "지앙 카페에서 에그 커피"]],
+      hHLday: ["하롱베이 데이 크루즈", ["하롱 국제항에서 5성급 데이 크루즈 출발", "수천 개 석회암 섬 사이 개 바위, 오리 바위, 엄지 바위", "해산물·베트남·세계 요리 뷔페 점심", "하롱베이 최대 동굴 승솟과 띠똡 섬 전망대", "루온 동굴에서 카약 또는 대나무 배", "저녁에 하노이 복귀"]],
+      hHLovn: ["하롱베이에서 하룻밤", ["5성급 크루즈: 웰컴 드링크와 선장 브리핑", "하롱베이와 란하베이를 지나며 해산물·채식 점심", "바짜이다오 일대와 란하베이 석호에서 카약", "선셋 파티 또는 베트남 요리 교실", "선상 저녁과 오징어 낚시", "크루즈 객실에서 1박"]],
+      hHLback: ["바다 위 아침 · 하노이로", ["차나 커피와 함께 하롱베이의 아침 풍경", "카약이나 대나무 배로 명암 동굴", "항구로 돌아가는 크루즈에서 점심", "전용 차량으로 하노이 복귀", "지앙 카페에서 에그 커피"]],
+      hNB: ["닌빈", ["968~1010년 베트남의 수도였던 호아루", "유네스코 세계유산 짱안의 동굴을 보트로, 영화 〈콩: 스컬 아일랜드〉 촬영지", "자전거로 마을 한 바퀴", "500개 가까운 계단을 올라 무아 동굴 정상에서 땀꼭 전망", "저녁에 하노이 복귀"]]
+    },
+    il: ["노이바이 공항 VIP 패스트트랙", "조식 뷔페 포함 4성급 호텔", "전 일정 전용 차량", "판시판 케이블카와 산악열차 포함 모든 입장권", "5성급 하롱베이 크루즈(패키지에 따라 당일 또는 1박)", "하노이–사파–하노이 개별 캐빈 슬리핑 버스 또는 리무진", "매일 점심 포함", "차량 내 생수", "중국어 또는 영어 가이드", "여행자 보험", "쇼핑 강요 없음, 팁 의무 없음", "모든 통화로 결제, 예약금 없음"]
+  };
+  PKH.ru = {
+    rgN: "Ханой · Сапа · Халонг", ovn: "ночь на круизе", nr: "{n}",
+    perks: ["VIP-коридор в аэропорту Нойбай", "Обед каждый день, первый — в ресторане из гида Michelin", "Гид, говорящий по-китайски или по-английски", "Без предоплаты и без магазинов"],
+    x: {meetH: "Встреча в аэропорту Нойбай с табличкой, VIP-коридор на паспортном контроле", busUp: "Спальный автобус с отдельной кабиной или лимузин до Сапы, прибытие около 14:00", busDown: "Днём автобус обратно в Ханой, прибытие около 20:30"},
+    d: {
+      hArr: ["Прилёт · Ханой", ["@meetH", "Приветственный обед в 6B Đường Thành, ресторане из гида Michelin", "Собор Святого Иосифа, старейшая церковь Ханоя (1886)", "Кофе на Train Street: поезд проходит в метре от столика", "Свободный вечер в Старом квартале"]],
+      hSapa: ["Сапа, город в облаках", ["@busUp", "Обед в Сапе", "Деревня Каткат чёрных хмонгов (прокат костюмов за свой счёт)", "Кафе Viettrekking и красный горный поезд Мыонгхоа", "Sun Plaza и Каменная церковь"]],
+      hSapaB: ["Сапа, город в облаках", ["@busUp", "Обед в Сапе", "Кафе Viettrekking и красный горный поезд Мыонгхоа", "Sun Plaza и Каменная церковь", "Свободный вечер в Сапе"]],
+      hFansi: ["Фансипан, крыша Индокитая", ["Самая длинная в мире канатная дорога на Фансипан", "Горный поезд к вершине 3 147 м, самой высокой точке Индокитая", "Горные санки Банмонг", "Рынок Сапы: сувениры и местные продукты"]],
+      hFansiQ: ["Фансипан и Ôкуихо", ["Самая длинная в мире канатная дорога на Фансипан", "Горный поезд к вершине 3 147 м, самой высокой точке Индокитая", "Перевал Ôкуихо, один из самых красивых на северо-западе", "Небесные врата Сапы и одинокое дерево"]],
+      hFansiBack: ["Фансипан и обратно в Ханой", ["Самая длинная в мире канатная дорога на Фансипан", "Горный поезд к вершине 3 147 м, самой высокой точке Индокитая", "Обед на горе", "@busDown"]],
+      hOQuy: ["Перевал Ôкуихо · обратно в Ханой", ["Перевал Ôкуихо, один из самых красивых на северо-западе", "Небесные врата Сапы", "Одинокое дерево над облаками", "@busDown"]],
+      hCatCat: ["Деревня Каткат", ["Рынок Сапы", "Moana Gate, площадка для фото в балийском стиле над долиной", "Деревня Каткат чёрных хмонгов", "Радужная горка вниз по склону", "В субботу вечером — «рынок любви» Сапы"]],
+      hCity: ["Обзорный Ханой", ["Мавзолей Хо Ши Мина", "Пагода Чанкуок на Западном озере", "Обед в городе", "Озеро Возвращённого меча", "Яичный кофе в Giảng Café, знаменитом им с 1946 года", "Обзорный автобус hop-on hop-off"]],
+      hCityBack: ["Обратно в Ханой · обзорный тур", ["Утром автобус из Сапы в Ханой", "Мавзолей Хо Ши Мина", "Пагода Чанкуок на Западном озере", "Озеро Возвращённого меча", "Яичный кофе в Giảng Café"]],
+      hHLday: ["Круиз по Халонгу на день", ["Пятизвёздочный дневной круиз из международного порта Халонга", "Скалы Собака, Утка и Палец среди тысяч известняковых островов", "Большой обед-буфет: морепродукты, вьетнамская и европейская кухня", "Пещера Сунгшот, самая большая в бухте, и вид с острова Титоп", "Каяк или бамбуковая лодка через пещеру Луон", "Вечером обратно в Ханой"]],
+      hHLovn: ["Ночь в бухте Халонг", ["Пятизвёздочный круиз: приветственный напиток и слово капитана", "Обед из морепродуктов и вегетарианских блюд по пути через бухты Халонг и Ланха", "Каяки у Бачайдао и в лагунах Ланхи", "Вечеринка на закате или урок вьетнамской кухни", "Ужин на борту и ночная ловля кальмаров", "Ночь в каюте на корабле"]],
+      hHLback: ["Утро в бухте · обратно в Ханой", ["Чай или кофе с утренним видом на бухту", "Пещера Тёмная и Светлая на каяке или бамбуковой лодке", "Обед на борту по пути в порт", "Машина обратно в Ханой", "Яичный кофе в Giảng Café"]],
+      hNB: ["Ниньбинь", ["Хоалы, столица Вьетнама с 968 по 1010 год", "Лодка по пещерам Чанга, объекта ЮНЕСКО, где снимали «Конг: Остров черепа»", "Прогулка на велосипеде по деревне", "Почти 500 ступеней на гору Муа с видом на Тамкок", "Вечером обратно в Ханой"]]
+    },
+    il: ["VIP-коридор в аэропорту Нойбай", "Отели 4★ с завтраком-буфетом", "Своя машина на весь маршрут", "Все входные билеты, включая канатную дорогу и поезд на Фансипан", "Пятизвёздочный круиз по Халонгу: на день или с ночёвкой, по пакету", "Спальный автобус с отдельной кабиной или лимузин Ханой – Сапа – Ханой", "Обед каждый день", "Вода в машине", "Гид, говорящий по-китайски или по-английски", "Страховка", "Без магазинов, чаевые не обязательны", "Оплата в любой валюте, без предоплаты"]
+  };
+  PKH.vi = {
+    rgN: "Hà Nội · Sa Pa · Hạ Long", ovn: "ngủ đêm trên du thuyền", nr: "{n} lộ trình",
+    perks: ["Fast track VIP ở sân bay Nội Bài", "Ngày nào cũng có bữa trưa, bữa đầu ở nhà hàng Michelin", "Hướng dẫn viên tiếng Trung hoặc tiếng Anh", "Không cọc, không ép mua sắm"],
+    x: {meetH: "Đón tại sân bay Nội Bài với bảng tên, nhập cảnh qua làn VIP", busUp: "Xe giường nằm cabin riêng hoặc limousine lên Sa Pa, đến khoảng 2 giờ chiều", busDown: "Chiều đi xe về Hà Nội, đến khoảng 8 giờ 30 tối"},
+    d: {
+      hArr: ["Đón khách · Hà Nội", ["@meetH", "Ăn trưa chào mừng ở 6B Đường Thành, nhà hàng Michelin", "Nhà thờ Lớn, nhà thờ cổ nhất Hà Nội (1886)", "Cà phê Phố Đường Tàu, tàu chạy cách bàn một mét", "Buổi tối tự do ở phố cổ"]],
+      hSapa: ["Sa Pa, thị trấn trong mây", ["@busUp", "Ăn trưa ở Sa Pa", "Bản Cát Cát của người H'Mông đen (thuê trang phục tự túc)", "Cà phê Viettrekking và tàu hỏa leo núi Mường Hoa màu đỏ", "Sun Plaza và Nhà thờ Đá"]],
+      hSapaB: ["Sa Pa, thị trấn trong mây", ["@busUp", "Ăn trưa ở Sa Pa", "Cà phê Viettrekking và tàu hỏa leo núi Mường Hoa màu đỏ", "Sun Plaza và Nhà thờ Đá", "Buổi tối tự do ở Sa Pa"]],
+      hFansi: ["Fansipan, nóc nhà Đông Dương", ["Cáp treo dài nhất thế giới lên Fansipan", "Tàu leo núi lên đỉnh 3.147 m, điểm cao nhất Đông Dương", "Máng trượt Bản Mồng", "Chợ Sa Pa: quà lưu niệm và đặc sản"]],
+      hFansiQ: ["Fansipan và Ô Quy Hồ", ["Cáp treo dài nhất thế giới lên Fansipan", "Tàu leo núi lên đỉnh 3.147 m, điểm cao nhất Đông Dương", "Đèo Ô Quy Hồ, một trong những con đèo đẹp nhất Tây Bắc", "Cổng Trời Sa Pa và cây cô đơn"]],
+      hFansiBack: ["Fansipan rồi về Hà Nội", ["Cáp treo dài nhất thế giới lên Fansipan", "Tàu leo núi lên đỉnh 3.147 m, điểm cao nhất Đông Dương", "Ăn trưa trên núi", "@busDown"]],
+      hOQuy: ["Đèo Ô Quy Hồ · về Hà Nội", ["Đèo Ô Quy Hồ, một trong những con đèo đẹp nhất Tây Bắc", "Cổng Trời Sa Pa", "Cây cô đơn giữa biển mây", "@busDown"]],
+      hCatCat: ["Bản Cát Cát", ["Chợ Sa Pa", "Cổng Moana kiểu Bali nhìn xuống thung lũng", "Bản Cát Cát của người H'Mông đen", "Cầu trượt cầu vồng dọc sườn đồi", "Tối thứ Bảy: chợ tình Sa Pa"]],
+      hCity: ["Dạo Hà Nội", ["Lăng Chủ tịch Hồ Chí Minh", "Chùa Trấn Quốc bên Hồ Tây", "Ăn trưa trong phố", "Hồ Hoàn Kiếm", "Cà phê trứng ở Cà phê Giảng, nổi tiếng từ năm 1946", "Xe buýt tham quan thành phố"]],
+      hCityBack: ["Về Hà Nội · dạo phố", ["Sáng đi xe từ Sa Pa về Hà Nội", "Lăng Chủ tịch Hồ Chí Minh", "Chùa Trấn Quốc bên Hồ Tây", "Hồ Hoàn Kiếm", "Cà phê trứng ở Cà phê Giảng"]],
+      hHLday: ["Du thuyền vịnh Hạ Long trong ngày", ["Du thuyền 5 sao từ Cảng quốc tế Hạ Long", "Hòn Chó, hòn Vịt, hòn Ngón Tay giữa hàng nghìn đảo đá vôi", "Buffet trưa lớn: hải sản, món Việt và món Âu", "Hang Sửng Sốt, hang lớn nhất vịnh, và đảo Ti Tốp", "Chèo kayak hoặc đi thuyền nan qua hang Luồn", "Tối về Hà Nội"]],
+      hHLovn: ["Một đêm trên vịnh Hạ Long", ["Du thuyền 5 sao: đồ uống chào mừng, thuyền trưởng giới thiệu", "Ăn trưa hải sản và món chay khi đi qua vịnh Hạ Long và Lan Hạ", "Chèo kayak ở Ba Trái Đào và các vụng của Lan Hạ", "Tiệc hoàng hôn hoặc lớp học nấu món Việt", "Ăn tối trên tàu và câu mực đêm", "Ngủ đêm trong cabin trên du thuyền"]],
+      hHLback: ["Sáng trên vịnh · về Hà Nội", ["Trà hoặc cà phê ngắm vịnh buổi sáng", "Hang Sáng Tối bằng kayak hoặc thuyền nan", "Ăn trưa trên tàu khi quay về cảng", "Xe đưa về Hà Nội", "Cà phê trứng ở Cà phê Giảng"]],
+      hNB: ["Ninh Bình", ["Cố đô Hoa Lư, kinh đô nước Việt từ 968 đến 1010", "Đi thuyền qua các hang ở Tràng An, Di sản Thế giới UNESCO, nơi quay phim Kong: Đảo Đầu Lâu", "Đạp xe quanh làng", "Gần 500 bậc lên Hang Múa ngắm toàn cảnh Tam Cốc", "Tối về Hà Nội"]]
+    },
+    il: ["Fast track VIP ở sân bay Nội Bài", "Khách sạn 4 sao kèm buffet sáng", "Xe riêng suốt lịch trình", "Tất cả vé tham quan, gồm cáp treo và tàu leo núi Fansipan", "Du thuyền 5 sao vịnh Hạ Long, trong ngày hoặc ngủ đêm tùy gói", "Xe giường nằm cabin riêng hoặc limousine Hà Nội – Sa Pa – Hà Nội", "Ngày nào cũng có bữa trưa", "Nước uống trên xe", "Hướng dẫn viên tiếng Trung hoặc tiếng Anh", "Bảo hiểm du lịch", "Không ép mua sắm, không bắt buộc tiền tip", "Thanh toán bằng mọi loại tiền, không cọc"]
+  };
+  function pkNights(l, d, n) {
+    if (l === "zh") return "天" + n + "晚";
+    if (l === "ko") return "일 · " + n + "박";
+    if (l === "vi") return "ngày " + n + " đêm";
+    if (l === "ru") return (d < 5 ? "дня" : "дней") + " · " + n + " " + (n === 1 ? "ночь" : n < 5 ? "ночи" : "ночей");
+    return "days · " + n + " nights";
+  }
+  function pkRoutes(l, k) {
+    if (l === "ru") return k + " " + (k < 5 ? "маршрута" : "маршрутов");
+    return PK[l].nr.replace("{n}", k);
+  }
+  LANGS.forEach(function (l) {
+    var P = PK[l], m = PKH[l];
+    P.rg.north = m.rgN; P.ovn = m.ovn; P.nr = m.nr;
+    P.perks.north = m.perks; P.il.north = m.il; P.kl.north = P.kl.pq;
+    ["x", "d"].forEach(function (f) { Object.keys(m[f]).forEach(function (k) { P[f][k] = m[f][k]; }); });
+    P.d.hNBb = P.d.hNB;
+    P.vr = {en: "Choose the route", zh: "选择线路", ko: "코스 선택", ru: "Выберите маршрут", vi: "Chọn lộ trình"}[l];
+    PKGS.forEach(function (p) {
+      if (p[1] !== "north") return;
+      P.n[p[0]] = pkNights(l, p[2], p[3]);
+      var pl = p[5].split(" · ").map(function (s) { return (PKPL[s] && PKPL[s][l]) || s; }).join(l === "zh" || l === "ko" ? "·" : " · ");
+      P.t[p[0]] = pl + (p[8] === "o" ? (l === "zh" || l === "ko" ? " · " : " · ") + m.ovn : "");
+      T[l][p[0] + "_t"] = P.t[p[0]];
+    });
+  });
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function t(k) { var d = T[lang] || {}; if (d[k] != null) return d[k]; if (T.en[k] != null) return T.en[k]; return EN_TXT[k] != null ? EN_TXT[k] : k; }
@@ -980,10 +1795,66 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
         var msg = bilingual("waTour", {t: [tl(x[0] + "_t", lang), tl(x[0] + "_t", "en")], r: [tl("reg_" + r, lang), tl("reg_" + r, "en")]});
         return '<article class="card rv"><div class="ph">' + pic(x[2], t(x[0] + "_t")) + '<span class="dur">' + dur(x[3]) + '</span></div><div class="meta">' + x[4] + "</div><h4>" + t(x[0] + "_t") + "</h4><p>" + t(x[0] + "_p") + '</p><div class="foot"><span class="price"><b>' + t("pr") + "</b>" + t("prs") + '</span><a class="ask" href="' + waUrl(msg) + '" target="_blank" rel="noopener"><i><svg class="brand-ic"><use href="#b-wa"/></svg></i>' + t("ask") + "</a></div></article>";
       }).join("");
+      cards += '<a class="pk-jump" href="#packages" data-pkr="' + r + '"><span>' + PK[lang].jump + '</span><i>→</i></a>';
       p.innerHTML = '<div class="reg"><div class="ph">' + pic(REGION[r].cover, t("reg_" + r)) + "</div><div><h3>" + t("reg_" + r) + '</h3><div class="places">' + REGION[r].places + "</div><p>" + t("in_" + r) + '</p></div></div><div class="cards">' + cards + "</div>";
       panels.appendChild(p);
     });
+    $$(".pk-jump", panels).forEach(function (a) { a.addEventListener("click", function () { pkSel(a.dataset.pkr); buildPk(); }); });
     selectTab(curTab);
+  }
+  var PKR = ["north", "central", "south", "dl", "pq"], curPk = "pk4";
+  function pkDur(p, l) { l = l || lang; return p[2] + (l === "zh" || l === "ko" ? "" : " ") + PK[l].n[p[0]]; }
+  function pkVar(x, L) { return (L.v && L.v[x[8]]) || (x[5].replace(/^Hà Nội · /, "") + (x[8] === "o" ? " · " + L.ovn : "")); }
+  function pkSel(r) { curPk = PKGS.filter(function (x) { return x[1] === r; })[0][0]; }
+  function buildPk(anim) {
+    var L = PK[lang] || PK.en, p = PKGS.filter(function (x) { return x[0] === curPk; })[0], r = p[1];
+    $("#pkK").textContent = L.k; $("#pkH").innerHTML = L.h; $("#pkL").textContent = L.l;
+    $("#pkReg").innerHTML = PKR.map(function (x) {
+      return '<button type="button" class="pk-r" data-r="' + x + '" aria-pressed="' + (x === r) + '">' + L.rg[x] + "<i>" + PKGS.filter(function (y) { return y[1] === x; }).length + "</i></button>";
+    }).join("");
+    $$("#pkReg .pk-r").forEach(function (b) {
+      b.addEventListener("click", function () { if (b.dataset.r === r) return; pkSel(b.dataset.r); buildPk(true); });
+    });
+    var groups = [], seen = {};
+    PKGS.forEach(function (x) {
+      if (x[1] !== r) return;
+      var g = x[7] || x[0];
+      if (seen[g]) seen[g].push(x); else { seen[g] = [x]; groups.push(g); }
+    });
+    var tb = $("#pkTabs");
+    tb.style.setProperty("--n", groups.length === 6 ? 3 : groups.length);
+    tb.innerHTML = groups.map(function (g) {
+      var list = seen[g], rep = list.indexOf(p) >= 0 ? p : list[0];
+      var same = list.every(function (x) { return x[5] === list[0][5]; });
+      return '<button type="button" class="pk-tab" role="tab" data-pk="' + rep[0] + '" aria-selected="' + (rep === p) + '"><b>' + rep[2] + "</b><span>" + L.n[rep[0]] + "</span><small>" + (same ? rep[5] : pkRoutes(lang, list.length)) + "</small></button>";
+    }).join("");
+    $$("#pkTabs .pk-tab").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.getAttribute("aria-selected") === "true") return;
+        curPk = b.dataset.pk; buildPk(true);
+        var bd = $("#pkBody"); if (bd.getBoundingClientRect().top < 0) window.scrollTo({top: $("#pkTabs").getBoundingClientRect().top + scrollY - 100, behavior: "smooth"});
+      });
+    });
+    var vs = p[7] ? PKGS.filter(function (x) { return x[7] === p[7]; }) : [], pv = $("#pkVar");
+    pv.hidden = vs.length < 2;
+    pv.innerHTML = vs.length < 2 ? "" : "<small>" + (r === "dl" ? L.vs : L.vr) + "</small>" + vs.map(function (x) {
+      return '<button type="button" data-pk="' + x[0] + '" aria-pressed="' + (x === p) + '">' + pkVar(x, L) + "</button>";
+    }).join("");
+    $$("#pkVar button").forEach(function (b) {
+      b.addEventListener("click", function () { if (b.dataset.pk === curPk) return; curPk = b.dataset.pk; buildPk(true); });
+    });
+    var msg = bilingual("waPk_", {t: [L.t[p[0]], PK.en.t[p[0]]], d: [pkDur(p), pkDur(p, "en")]});
+    $("#pkSide").innerHTML = '<div class="ph">' + pic(p[4], L.t[p[0]]) + '<span class="dur">' + pkDur(p) + "</span></div><h3>" + L.t[p[0]] + '</h3>' + (L.t[p[0]] === p[5] ? "" : '<div class="places">' + p[5] + "</div>") + '<ul class="pk-perks">' + L.perks[r].map(function (k) { return "<li>" + k + "</li>"; }).join("") +
+      '</ul><a class="btn btn-ink" href="' + waUrl(msg) + '" target="_blank" rel="noopener"><span class="dot"><svg class="brand-ic"><use href="#b-wa"/></svg></span><span>' + L.ask + '</span></a><p class="pr">' + L.pr + "</p>";
+    $("#pkDays").innerHTML = p[6].map(function (k, i) {
+      var d = L.d[k], m = PKDAY[k][1].split("").map(function (c) { return L[c]; }).join(" · ");
+      var items = d[1].map(function (x) { return "<li>" + (x.charAt(0) === "@" ? L.x[x.slice(1)] : x) + "</li>"; }).join("");
+      return '<li class="rv"><div class="pk-n">' + (i < 9 ? "0" : "") + (i + 1) + '</div><div class="pk-c"><small>' + L.day.replace("{n}", i + 1) + " · " + m + "</small><h4>" + d[0] + "</h4><ul>" + items + '</ul></div><div class="ph">' + pic(k === "sDep" ? ({north: "pk-cathedral", dl: "nhatrang2", pq: "pk-pqbeach"}[r] || PKDAY[k][0]) : PKDAY[k][0], d[0]) + "</div></li>";
+    }).join("");
+    $("#pkInc").innerHTML = "<div><h4>" + L.inc + '</h4><ul class="il">' + L.il[r].map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div><div><h4>" + L.not + "</h4><p>" + L.nl + "</p><h4>" + L.kid + '</h4><ul class="kl">' + L.kl[r].map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>";
+    var bd = $("#pkBody");
+    if (anim) { bd.classList.remove("show"); void bd.offsetWidth; bd.classList.add("show"); }
+    $$(".rv", bd).forEach(function (e) { observe(e); });
   }
   function selectTab(r, user) {
     curTab = r;
@@ -1020,6 +1891,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
   function fillTours() {
     var r = $("#fReg").value, sel = $("#fExp"), keep = sel.value;
     var opts = TOURS.filter(function (x) { return r === "any" || x[1] === r; }).map(function (x) { return '<option value="' + x[0] + '">' + t(x[0] + "_t") + "</option>"; });
+    PKGS.forEach(function (x) { if (r === "any" || (x[1] === "dl" ? "south" : x[1]) === r) opts.push('<option value="' + x[0] + '">' + t(x[0] + "_t") + " · " + pkDur(x) + "</option>"); });
     opts.push('<option value="other">' + t("other") + "</option>");
     sel.innerHTML = opts.join("");
     if ($('option[value="' + keep + '"]', sel)) sel.value = keep;
@@ -1056,7 +1928,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
     });
     $("#langCur").textContent = NAMES[lang][1];
     $$("#langList button").forEach(function (b) { b.setAttribute("aria-current", b.dataset.l === lang ? "true" : "false"); });
-    buildRoute(); buildTours(); buildStrip(); buildReviews(); buildForm(); splitH1();
+    buildRoute(); buildTours(); buildPk(); buildStrip(); buildReviews(); buildForm(); splitH1();
     var hi = waUrl(bilingual("waHi"));
     $$("a.wa-link").forEach(function (a) { a.href = hi; });
     $$(".rv").forEach(function (e) { observe(e); });
