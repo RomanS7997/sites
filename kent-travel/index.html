@@ -78,7 +78,7 @@ a:hover .ar,button:hover .ar{transform:translateX(5px)}
 .nav-wa{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:3px;background:var(--wa);color:#063;font-weight:600;font-size:14px;transition:transform .3s var(--ease)}
 .nav-wa:hover{transform:translateY(-1px)}
 .nav-wa svg{width:18px;height:18px}
-@media (max-width:1080px){.links{display:none}}
+@media (max-width:1180px){.links{display:none}}
 @media (max-width:520px){.nav-wa span{display:none}.nav-wa{padding:0 11px}.brand small{display:none}.brand b{font-size:19px}.brand svg{width:40px;height:40px}}
 
 /* обложка с видео */
@@ -245,6 +245,29 @@ html:lang(zh) .band blockquote,html:lang(ko) .band blockquote{font-weight:400;le
 @media (max-width:1000px){.reasons{grid-template-columns:1fr 1fr}.reasons>div:nth-child(2){border-right:0}.reasons>div:nth-child(3){padding-left:0}.reasons>div:nth-child(-n+2){padding-bottom:36px;border-bottom:1px solid var(--dline)}}
 @media (max-width:560px){.reasons{grid-template-columns:1fr}.reasons>div{border-right:0!important;padding:30px 0!important;border-bottom:1px solid var(--dline)}}
 
+/* о компании (15.12, по просьбе Kent: с 2016, 10+ лет, законная фирма, соцсети) */
+#about{padding-bottom:calc(var(--sec) * .4)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px 96px;align-items:start}
+.about-grid .label{display:block;margin-bottom:22px}
+.about-grid .lead{max-width:600px}
+.astats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-2);margin-top:40px}
+.astats div{padding:28px 24px 0 0}
+.astats div+div{padding-left:24px;border-left:1px solid var(--line)}
+.astats b{display:block;font:300 clamp(54px,5.4vw,84px)/1 var(--serif);letter-spacing:-.02em}
+.astats span{display:block;margin-top:10px;color:var(--muted);font-size:15px}
+.legal{display:flex;align-items:center;gap:14px;margin-top:36px;padding:18px 20px;border:1px solid var(--line-2);border-radius:2px;max-width:560px;font-size:16px}
+.legal i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-style:normal;font-size:18px}
+.social{margin-top:30px}
+.social[hidden]{display:none}
+.social small{display:block;font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+html:lang(zh) .social small,html:lang(ko) .social small{letter-spacing:.08em}
+.social div{display:flex;flex-wrap:wrap;gap:10px}
+.social a{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 12px;border:1px solid var(--line-2);border-radius:3px;font-size:15px;font-weight:500;transition:background .3s,border-color .3s}
+.social a:hover{background:var(--white);border-color:var(--ink)}
+.social a[hidden]{display:none}
+.social a i{display:grid;place-items:center;width:24px;height:24px;border-radius:5px;color:#fff;font:600 13px/1 var(--sans);font-style:normal}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:28px}}
+
 /* как это работает */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
 .steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:var(--line-2);transform:scaleX(var(--sx,0));transform-origin:0 50%;transition:transform 1.6s var(--ease)}
@@ -357,7 +380,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="Kent Travel Agency"><svg viewBox="0 0 64 64"><use href="#klogo"/></svg><span class="nm"><b>Kent Travel</b><small data-t="brandSub">Agency · Vietnam</small></span></a>
-    <nav class="links" aria-label="Menu"><a href="#regions" data-t="n1">Regions</a><a href="#tours" data-t="n2">Tours</a><a href="#why" data-t="n3">Why Kent</a><a href="#reviews" data-t="n4">Reviews</a><a href="#plan" data-t="n5">Plan a trip</a></nav>
+    <nav class="links" aria-label="Menu"><a href="#regions" data-t="n1">Regions</a><a href="#tours" data-t="n2">Tours</a><a href="#why" data-t="n3">Why Kent</a><a href="#about" data-t="n6">About us</a><a href="#reviews" data-t="n4">Reviews</a><a href="#plan" data-t="n5">Plan a trip</a></nav>
     <div class="nav-end">
       <div class="lang"><button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><span id="langCur">EN</span></button><ul id="langList" hidden></ul></div>
       <a class="nav-wa wa-link" href="https://wa.me/84905955395" target="_blank" rel="noopener"><svg class="brand-ic"><use href="#b-wa"/></svg><span>WhatsApp</span></a>
@@ -440,6 +463,31 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
       <div class="rv" style="--d:.08s"><b>— 02</b><h3 data-t="r2t">Grandparents and children looked after</h3><p data-t="r2p">Guides help elders in and out of the car and keep an eye on the little ones all day.</p></div>
       <div class="rv" style="--d:.16s"><b>— 03</b><h3 data-t="r3t">The small things</h3><p data-t="r3p">Coffee every morning, a souvenir on the last day, a surprise on your birthday.</p></div>
       <div class="rv" style="--d:.24s"><b>— 04</b><h3 data-t="r4t">When plans change</h3><p data-t="r4p">A missed flight or a sudden change of plan: Kent finds a hotel and transport the same day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="label rv" data-t="ak">About us</span>
+      <h2 class="h2 rv" data-t="ah">Ten years of <em>showing Vietnam</em></h2>
+      <div class="astats">
+        <div class="rv"><b>2016</b><span data-t="as1">founded</span></div>
+        <div class="rv" style="--d:.1s"><b>10+</b><span data-t="as2">years of experience</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="lead rv" data-t="al">Kent Travel was founded in 2016. For more than ten years the team has planned private trips for families and groups from all over the world.</p>
+      <p class="legal rv"><i>✓</i><span data-t="alg">A legally registered company in Vietnam</span></p>
+      <div class="social rv" id="social" hidden>
+        <small data-t="afl">Follow Kent Travel</small>
+        <div>
+          <a id="soFb" href="#" target="_blank" rel="noopener" hidden><i style="background:#1877f2">f</i>Facebook</a>
+          <a id="soXhs" href="#" target="_blank" rel="noopener" hidden><i style="background:#ff2442;font-size:10px">小红书</i>Xiaohongshu</a>
+          <a id="soIg" href="#" target="_blank" rel="noopener" hidden><i style="background:#d62976">IG</i>Instagram</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -567,6 +615,8 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
   /* обложка: 8 кусков ролика, секунда начала каждого (с учётом перехода 0,8 с) */
   var REEL = [[0, "north", "Hạ Long"], [3.2, "north", "Sa Pa"], [6.4, "north", ""], [9.6, "central", "Bà Nà Hills"], [12.8, "central", "Đà Nẵng"], [16, "south", "Sài Gòn"], [19.2, "south", "Mekong"], [22.4, "", ""]];
   var REEL_LEN = 27.4;
+  /* соцсети Kent: вписать ссылки, когда пришлют (15.12 спросил в группе); пустая ссылка — кнопки нет */
+  var SOCIAL = {soFb: "", soXhs: "", soIg: ""};
 
   /* отзывы с Google, как написаны гостями */
   var REVIEWS = [
@@ -622,6 +672,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
   };
 
   T.zh = {
+    n6: "关于我们", ak: "关于我们", ah: "十年来，<em>带您看越南</em>", as1: "成立", as2: "年经验", al: "Kent Travel成立于2016年。十多年来，团队为来自世界各地的家庭和团体安排私人旅行。", alg: "在越南合法注册的公司", afl: "关注Kent Travel",
     name: "中文", brandSub: "旅行社 · 越南", n1: "地区", n2: "行程", n3: "为什么选Kent", n4: "评价", n5: "规划行程",
     eyebrow: "私人定制游 · 越南四大地区", h1a: "越南，从北到南，", h1b: "按您的心意安排。",
     lead: "专车、司机和会说中文或英文的导游，从沙坝的群山到富国岛的海滩。告诉Kent您想去哪里：他会在几分钟内用WhatsApp回复，其余的都交给他。",
@@ -685,6 +736,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
   };
 
   T.ko = {
+    n6: "회사 소개", ak: "회사 소개", ah: "10년 동안 <em>베트남을 안내해 왔습니다</em>", as1: "설립", as2: "년 경력", al: "Kent Travel은 2016년에 설립되었습니다. 10년 넘게 전 세계에서 온 가족과 단체를 위해 프라이빗 여행을 계획해 왔습니다.", alg: "베트남에 정식 등록된 회사", afl: "Kent Travel 팔로우",
     name: "한국어", brandSub: "여행사 · 베트남", n1: "지역", n2: "투어", n3: "Kent를 고르는 이유", n4: "후기", n5: "여행 계획",
     eyebrow: "프라이빗 투어 · 베트남 4개 지역", h1a: "베트남, 북부에서 남부까지,", h1b: "당신에게 맞춘 여행.",
     lead: "전용 차량과 기사, 중국어 또는 영어를 하는 가이드와 함께, 사파의 산부터 푸꾸옥의 해변까지. 가고 싶은 곳을 Kent에게 알려 주세요. 몇 분 안에 WhatsApp으로 답하고 나머지는 모두 준비합니다.",
@@ -748,6 +800,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
   };
 
   T.ru = {
+    n6: "О нас", ak: "О нас", ah: "Десять лет <em>показываем Вьетнам</em>", as1: "год основания", as2: "лет опыта", al: "Kent Travel основана в 2016 году. Больше десяти лет команда планирует частные поездки для семей и групп со всего мира.", alg: "Официально зарегистрированная компания во Вьетнаме", afl: "Kent Travel в соцсетях",
     name: "Русский", brandSub: "Агентство · Вьетнам", n1: "Регионы", n2: "Туры", n3: "Почему Kent", n4: "Отзывы", n5: "Спланировать",
     eyebrow: "Частные туры · четыре региона Вьетнама", h1a: "Вьетнам с севера на юг,", h1b: "по вашему плану.",
     lead: "Своя машина, водитель и гид, говорящий по-китайски или по-английски, от гор Сапы до пляжей Фукуока. Напишите Kent, куда хотите поехать: он отвечает в WhatsApp за несколько минут и берёт всё остальное на себя.",
@@ -811,6 +864,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
   };
 
   T.vi = {
+    n6: "Về chúng tôi", ak: "Về chúng tôi", ah: "Mười năm <em>đưa khách khám phá Việt Nam</em>", as1: "năm thành lập", as2: "năm kinh nghiệm", al: "Kent Travel thành lập từ năm 2016. Hơn 10 năm qua, đội ngũ tổ chức tour riêng cho các gia đình và đoàn khách từ khắp nơi trên thế giới.", alg: "Doanh nghiệp hoạt động hợp pháp tại Việt Nam", afl: "Theo dõi Kent Travel",
     name: "Tiếng Việt", brandSub: "Du lịch · Việt Nam", n1: "Các vùng", n2: "Tour", n3: "Vì sao chọn Kent", n4: "Đánh giá", n5: "Lên kế hoạch",
     eyebrow: "Tour riêng · bốn vùng Việt Nam", h1a: "Việt Nam từ Bắc vào Nam,", h1b: "theo ý của bạn.",
     lead: "Xe riêng, tài xế và hướng dẫn viên nói tiếng Trung hoặc tiếng Anh, từ núi rừng Sa Pa đến bãi biển Phú Quốc. Nhắn cho Kent nơi bạn muốn đến: anh trả lời qua WhatsApp trong vài phút và lo hết phần còn lại.",
@@ -1143,6 +1197,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
     T2.forEach(function (x) { V.set(x, true); o.observe(x); });
   }
 
+  (function () { var any = false; Object.keys(SOCIAL).forEach(function (id) { var u = SOCIAL[id], el = $("#" + id); if (u && el) { el.href = u; el.hidden = false; any = true; } }); if (any) $("#social").hidden = false; })();
   buildMarq();
   initLang();
   $$("[data-count]").forEach(function (e) { observe(e); });
