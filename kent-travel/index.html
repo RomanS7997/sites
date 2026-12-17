@@ -398,12 +398,13 @@ html:lang(zh) .rv-card p,html:lang(ko) .rv-card p{font-size:17px}
 .qr span{font-size:14px;color:var(--muted)}
 .meet{margin-top:26px;font:300 italic 22px/1.45 var(--serif);max-width:440px}
 html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-size:19px}
-.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 18px;padding:40px;background:var(--white);border:1px solid var(--line);border-radius:2px}
+.form{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 18px;padding:40px;background:var(--white);border:1px solid var(--line);border-radius:2px}
 .form label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted)}
 .form .full{grid-column:1/-1}
 .form input,.form select,.form textarea{width:100%;min-width:0;height:52px;padding:0 14px;border:1px solid var(--line-2);border-radius:2px;background:var(--paper);color:var(--ink);font-size:16px;outline:none;transition:border-color .25s,background .25s}
 .form textarea{height:110px;padding:12px 14px;resize:vertical}
 .form input:focus,.form select:focus,.form textarea:focus{border-color:var(--ink);background:#fff}
+.form input.bad{border-color:#b3261e;background:#fff6f5}
 .form .btn{grid-column:1/-1;justify-content:center;margin-top:6px}
 .form .alt{grid-column:1/-1;text-align:center;font-size:14px;color:var(--muted)}
 .form .alt a{border-bottom:1px solid currentColor}
@@ -641,7 +642,9 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
       <p class="meet rv" data-t="noo">No need to look for our office. We meet you at your hotel or at the airport.</p>
     </div>
     <form class="form rv" id="form" novalidate>
-      <label class="full"><span data-t="fn">Your name</span><input id="fName" autocomplete="name"></label>
+      <label class="span2m"><span data-t="fn">Your name</span><input id="fName" autocomplete="name"></label>
+      <label class="span2m"><span data-t="fwa">Your WhatsApp or email</span><input id="fContact" autocomplete="tel" inputmode="text" required></label>
+      <input id="fWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label><span data-t="fr">Region</span><select id="fReg"></select></label>
       <label><span data-t="fx">Tour</span><select id="fExp"></select></label>
       <label><span data-t="fd">Arrival</span><input id="fDate" type="date"></label>
@@ -760,7 +763,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
     d1: "One day", dN: "{a}–{b} days", capPagoda: "A pagoda garden", capMist: "Morning mist in the mountains", other: "Something else / not sure yet", several: "Several regions",
     gEn: "English", gZh: "中文 Mandarin", gAny: "No guide needed",
     waHi: "Hi Kent! I'd like to plan a trip in Vietnam.", waTour: "Hi Kent! I'm interested in: {t} ({r}). Dates: … People: …",
-    waForm: "Hi Kent! I'd like to plan a trip:", wName: "Name", wReg: "Region", wTour: "Tour", wDate: "Arrival", wDays: "Days", wPpl: "People", wGuide: "Guide", wNote: "Notes",
+    fwa: "Your WhatsApp or email", waForm: "Hi Kent! I'd like to plan a trip:", wName: "Name", wReg: "Region", wTour: "Tour", wDate: "Arrival", wDays: "Days", wPpl: "People", wGuide: "Guide", wNote: "Notes",
     n1_t: "Hanoi, Sapa & Hạ Long Bay", n1_p: "The classic north in one trip: Hanoi's old quarter, the rice terraces of Sapa and a cruise on Hạ Long Bay. Flights, hotels, transfers and tours arranged for you.",
     n2_t: "Hạ Long Bay cruise", n2_p: "Limestone islands rising out of green water. A day on the bay, or a night on board with sunset from the deck.",
     n3_t: "Ninh Bình: Tràng An by boat", n3_p: "A rowing boat through caves and rice fields between karst peaks, pagodas on the water and the view from the top of Hang Múa.",
@@ -805,7 +808,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
     s104: "Google上104条评价", rall: "查看全部",
     pk: "规划行程", ph: "告诉Kent<em>您的旅行计划</em>", pl: "填写您已经知道的信息。WhatsApp会打开并写好消息，Kent会回复行程和价格。",
     qrt: "在电脑上？用手机扫码", noo: "不用找我们的办公室，我们在酒店或机场接您。",
-    fn: "您的名字", fr: "地区", fx: "行程", fd: "到达日期", fdays: "天数", fp: "人数", fg: "导游语言", fno: "想去的地方、酒店或其他要求", send: "通过WhatsApp发给Kent", or: "更喜欢Zalo？",
+    fn: "您的名字", fwa: "您的WhatsApp或邮箱", fr: "地区", fx: "行程", fd: "到达日期", fdays: "天数", fp: "人数", fg: "导游语言", fno: "想去的地方、酒店或其他要求", send: "通过WhatsApp发给Kent", or: "更喜欢Zalo？",
     qk: "常见问题", qh: "<em>须知</em>",
     a1q: "一次旅行要多少钱？", a1: "取决于日期、人数和您想住的酒店。在WhatsApp上联系Kent，就能得到清楚的全包报价。",
     a2q: "你们能安排越南哪些地方？", a2: "越南全境都可以：北部（河内、沙坝、下龙湾、宁平），中部（岘港、会安、顺化、巴拿山），南部（西贡、湄公河三角洲、芽庄、大叻）和富国岛。一次旅行可以去好几个地区。",
@@ -869,7 +872,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
     s104: "Google 후기 104개", rall: "모두 보기",
     pk: "여행 계획", ph: "Kent에게 <em>여행을 알려 주세요</em>", pl: "알고 있는 것만 적어 주세요. 메시지가 작성된 채로 WhatsApp이 열리고, Kent가 일정과 가격으로 답합니다.",
     qrt: "컴퓨터인가요? 휴대폰으로 스캔하세요", noo: "사무실을 찾을 필요 없습니다. 호텔이나 공항으로 마중 나갑니다.",
-    fn: "이름", fr: "지역", fx: "투어", fd: "도착일", fdays: "일수", fp: "인원", fg: "가이드 언어", fno: "가고 싶은 곳, 호텔, 기타 요청", send: "WhatsApp으로 Kent에게 보내기", or: "Zalo가 편하신가요?",
+    fn: "이름", fwa: "WhatsApp 번호 또는 이메일", fr: "지역", fx: "투어", fd: "도착일", fdays: "일수", fp: "인원", fg: "가이드 언어", fno: "가고 싶은 곳, 호텔, 기타 요청", send: "WhatsApp으로 Kent에게 보내기", or: "Zalo가 편하신가요?",
     qk: "자주 묻는 질문", qh: "<em>알아 두면 좋은 것</em>",
     a1q: "여행 비용은 얼마인가요?", a1: "날짜, 인원, 원하는 호텔에 따라 다릅니다. WhatsApp으로 Kent에게 문의하시면 모든 것이 포함된 명확한 견적을 받을 수 있습니다.",
     a2q: "베트남 어느 지역을 다니나요?", a2: "베트남 전역입니다. 북부(하노이, 사파, 하롱, 닌빈), 중부(다낭, 호이안, 후에, 바나힐), 남부(사이공, 메콩 델타, 나트랑, 달랏)와 푸꾸옥섬. 여러 지역을 한 번에 묶을 수 있습니다.",
@@ -933,7 +936,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
     s104: "104 отзыва в Google", rall: "Читать все",
     pk: "Спланировать поездку", ph: "Расскажите Kent <em>о поездке</em>", pl: "Заполните то, что уже знаете. Откроется WhatsApp с готовым сообщением, а Kent ответит планом и ценой.",
     qrt: "С компьютера? Отсканируйте телефоном", noo: "Офис искать не нужно. Мы встретим вас у отеля или в аэропорту.",
-    fn: "Ваше имя", fr: "Регион", fx: "Тур", fd: "Прилёт", fdays: "Дней", fp: "Человек", fg: "Язык гида", fno: "Что хотите увидеть, отели, пожелания", send: "Отправить Kent в WhatsApp", or: "Удобнее Zalo?",
+    fn: "Ваше имя", fwa: "Ваш WhatsApp или email", fr: "Регион", fx: "Тур", fd: "Прилёт", fdays: "Дней", fp: "Человек", fg: "Язык гида", fno: "Что хотите увидеть, отели, пожелания", send: "Отправить Kent в WhatsApp", or: "Удобнее Zalo?",
     qk: "Вопросы", qh: "Полезно <em>знать</em>",
     a1q: "Сколько стоит поездка?", a1: "Зависит от дат, размера группы и отелей. Напишите Kent в WhatsApp, и он пришлёт понятный расчёт со всем включённым.",
     a2q: "По каким регионам вы возите?", a2: "По всему Вьетнаму: север (Ханой, Сапа, Халонг, Ниньбинь), центр (Дананг, Хойан, Хюэ, Бана Хиллс), юг (Сайгон, дельта Меконга, Нячанг, Далат) и остров Фукуок. В одной поездке можно соединить несколько регионов.",
@@ -997,7 +1000,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
     s104: "104 đánh giá trên Google", rall: "Xem tất cả",
     pk: "Lên kế hoạch", ph: "Kể cho Kent <em>về chuyến đi</em>", pl: "Điền những gì bạn đã biết. WhatsApp mở ra với tin nhắn viết sẵn, Kent trả lời bằng lịch trình và giá.",
     qrt: "Đang dùng máy tính? Quét bằng điện thoại", noo: "Không cần tìm văn phòng. Chúng tôi đón bạn ở khách sạn hoặc sân bay.",
-    fn: "Tên của bạn", fr: "Vùng", fx: "Tour", fd: "Ngày đến", fdays: "Số ngày", fp: "Số người", fg: "Ngôn ngữ hướng dẫn", fno: "Nơi muốn đến, khách sạn, yêu cầu khác", send: "Gửi Kent qua WhatsApp", or: "Thích Zalo hơn?",
+    fn: "Tên của bạn", fwa: "WhatsApp hoặc email của bạn", fr: "Vùng", fx: "Tour", fd: "Ngày đến", fdays: "Số ngày", fp: "Số người", fg: "Ngôn ngữ hướng dẫn", fno: "Nơi muốn đến, khách sạn, yêu cầu khác", send: "Gửi Kent qua WhatsApp", or: "Thích Zalo hơn?",
     qk: "Câu hỏi", qh: "Điều <em>nên biết</em>",
     a1q: "Một chuyến đi giá bao nhiêu?", a1: "Tùy ngày đi, số người và khách sạn bạn chọn. Nhắn Kent qua WhatsApp để nhận báo giá rõ ràng, trọn gói.",
     a2q: "Bên Kent đi những vùng nào?", a2: "Cả ba miền: miền Bắc (Hà Nội, Sa Pa, Hạ Long, Ninh Bình), miền Trung (Đà Nẵng, Hội An, Huế, Bà Nà), miền Nam (Sài Gòn, miền Tây, Nha Trang, Đà Lạt) và đảo Phú Quốc. Một chuyến có thể đi nhiều miền.",
@@ -2119,6 +2122,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
       upd();
     });
   }
+  var T0 = Date.now();
   function initForm() {
     $("#fReg").addEventListener("change", fillTours);
     var d = $("#fDate"); if (d) { var n = new Date(); n.setDate(n.getDate() + 14); d.min = new Date().toISOString().slice(0, 10); }
@@ -2138,7 +2142,16 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
         if (g("fNote")) out.push(tl("wNote", l) + ": " + g("fNote"));
         return out.join("\n");
       }
+      var c = $("#fContact"); if (!g("fContact")) { c.classList.add("bad"); c.focus(); return; } c.classList.remove("bad");
       var msg = lines(lang); if (lang !== "en" && lang !== "vi") msg += "\n\n(EN)\n" + lines("en");
+      // 17.12: на kentvn.com копия заявки уходит Kent в Zalo через бота (воркер /api/book), гость пишет в WhatsApp как раньше
+      if (/(^|\.)kentvn\.com$/.test(location.hostname) && navigator.sendBeacon) try {
+        var ex = g("fExp"), reg = g("fReg");
+        navigator.sendBeacon("/api/book", new Blob([JSON.stringify({kind: "tour", name: g("fName"), contact: g("fContact"),
+          region_vi: reg === "any" ? tl("several", "vi") : tl("reg_" + reg, "vi"), tour_vi: ex === "other" ? tl("other", "vi") : tl(ex + "_t", "vi"),
+          date: g("fDate"), days: g("fDays"), people: g("fPeople"), guide_vi: tl(g("fGuide"), "vi"), note: g("fNote"), lang: lang,
+          website: g("fWeb"), elapsed: Date.now() - T0})], {type: "application/json"}));
+      } catch (e2) {}
       window.open(waUrl(msg), "_blank", "noopener");
     });
   }
