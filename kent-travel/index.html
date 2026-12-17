@@ -60,6 +60,8 @@ a:hover .ar,button:hover .ar{transform:translateX(5px)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
 .brand{display:flex;align-items:center;gap:12px}
 .brand svg{width:46px;height:46px;flex:none}
+.brand img.mk{height:46px;width:auto;flex:none;display:block}
+.brand b{white-space:nowrap}
 .brand .nm{display:flex;flex-direction:column;line-height:1.05}
 .brand b{font:500 21px/1 var(--serif);letter-spacing:.01em}
 .brand small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-top:5px}
@@ -79,7 +81,8 @@ a:hover .ar,button:hover .ar{transform:translateX(5px)}
 .nav-wa:hover{transform:translateY(-1px)}
 .nav-wa svg{width:18px;height:18px}
 @media (max-width:1180px){.links{display:none}}
-@media (max-width:520px){.nav-wa span{display:none}.nav-wa{padding:0 11px}.brand small{display:none}.brand b{font-size:19px}.brand svg{width:40px;height:40px}}
+@media (max-width:520px){.nav-wa span{display:none}.nav-wa{padding:0 11px}.brand small{display:none}.brand b{font-size:15px}.brand svg{width:40px;height:40px}.brand img.mk{height:32px}.brand{gap:7px}}
+@media (max-width:360px){.brand b{font-size:14px}.brand img.mk{height:29px}}
 
 /* обложка с видео */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--on);overflow:hidden;background:#0e141a}
@@ -473,7 +476,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Kent Travel Agency"><svg viewBox="0 0 64 64"><use href="#klogo"/></svg><span class="nm"><b>Kent Travel</b><small data-t="brandSub">Agency · Vietnam</small></span></a>
+    <a class="brand" href="#top" aria-label="Kent Travel Agency"><img class="mk" src="img/kent-mark.webp" width="58" height="46" alt=""><span class="nm"><b>Kent Travel Agency</b></span></a>
     <nav class="links" aria-label="Menu"><a href="#regions" data-t="n1">Regions</a><a href="#tours" data-t="n2">Tours</a><a href="#why" data-t="n3">Why Kent</a><a href="#about" data-t="n6">About us</a><a href="#reviews" data-t="n4">Reviews</a><a href="#plan" data-t="n5">Plan a trip</a></nav>
     <div class="nav-end">
       <div class="lang"><button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><span id="langCur">EN</span></button><ul id="langList" hidden></ul></div>
@@ -670,7 +673,7 @@ html:lang(zh) .meet,html:lang(ko) .meet{font-style:normal;font-weight:400;font-s
 <footer class="site">
   <div class="wrap foot">
     <div class="big rv"><span data-t="fbig1">See Vietnam</span> <em data-t="fbig2">with Kent.</em></div>
-    <div><a class="brand" href="#top"><svg viewBox="0 0 64 64"><use href="#klogo"/></svg><span class="nm"><b>Kent Travel</b><small data-t="brandSub">Agency · Vietnam</small></span></a><p style="margin-top:20px;max-width:360px" data-t="ftp">Private tours in the north, the centre, the south and on Phú Quốc, planned with you on WhatsApp.</p></div>
+    <div><a class="brand" href="#top"><img class="mk" src="img/kent-mark.webp" width="58" height="46" alt="" loading="lazy"><span class="nm"><b>Kent Travel Agency</b></span></a><p style="margin-top:20px;max-width:360px" data-t="ftp">Private tours in the north, the centre, the south and on Phú Quốc, planned with you on WhatsApp.</p></div>
     <div><h4 data-t="fc">Contact</h4>
       <a class="wa-link" href="https://wa.me/84905955395" target="_blank" rel="noopener"><span class="fi fi-wa"><svg><use href="#b-wa"/></svg></span>WhatsApp · +84 905 955 395</a>
       <a href="https://zalo.me/0905955395" target="_blank" rel="noopener"><span class="fi fi-zalo"><svg><use href="#b-zalo"/></svg></span>Zalo</a>
