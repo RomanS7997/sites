@@ -123,6 +123,10 @@
 /* ==== /Cong Spa ==== */
 
 .logo-main{white-space:nowrap;font-size:1.15rem;}
+/* mono_logo: высота монограммы в шапке */
+html.v3 .nav .logo-img{height:56px;width:auto}
+html.v3 .nav.scrolled .logo-img{height:50px;width:auto}
+@media (max-width:599px){html.v3 .nav .logo-img{height:46px;width:auto;max-width:calc(100vw - 146px);object-fit:contain;object-position:left center}html.v3 .nav.scrolled .logo-img{height:42px;width:auto}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" as="image" href="img/hero-1600.webp?v=c52341f7" imagesrcset="img/hero-800.webp?v=d019c726 800w, img/hero-1600.webp?v=c52341f7 1600w" imagesizes="(min-width: 960px) 40vw, 100vw">
