@@ -172,6 +172,15 @@
     var lead = 30; // нельзя записаться ближе чем за 30 минут
 
     var branchEl = $("#f-branch");
+    // сайты с управлением (Sen Biển, 20.12): галочка «время согласую с администратором» снимает обязательность даты и времени
+    var recEl = $("#f-reception"), zaloEl = $("#f-haszalo"), consentEl = $("#f-consent");
+    function byReception() { return !!(recEl && recEl.checked); }
+    if (recEl) recEl.addEventListener("change", function () {
+      var on = recEl.checked;
+      dateEl.disabled = on; timeEl.disabled = on || timeEl.options.length < 2;
+      $("#when-row").classList.toggle("is-off", on);
+      if (on) { setInvalid(dateEl, false); setInvalid(timeEl, false); }
+    });
     // если выбран салон со своими часами, время записи считаем по нему
     function bookHoursOn(wd) {
       var bh = branchEl && branchEl.value && D.branch_hours && D.branch_hours[branchEl.value];
@@ -220,12 +229,15 @@
         branch: bOpt && bOpt.value ? bOpt.textContent.trim() : "", branch_vi: bOpt && bOpt.value ? bOpt.dataset.vi || "" : "",
         name: F.name.value.trim(), contact: F.contact.value.trim(),
         service: opt && opt.value ? opt.textContent.trim() : "", service_vi: opt ? opt.dataset.vi || "" : "",
-        date: dateEl.value, time: timeEl.value, people: people ? +people.value : 1,
+        date: byReception() ? "" : dateEl.value, time: byReception() ? "" : timeEl.value, people: people ? +people.value : 1,
+        reception: byReception(), has_zalo: !!(zaloEl && zaloEl.checked), consent: !!(consentEl && consentEl.checked),
         note: F.note.value.trim(), lang: D.lang, website: F.website.value, elapsed: Date.now() - t0
       };
     }
     function waLink(p) {
       if (!D.wa) return null;
+      if (p.reception) return "https://wa.me/" + D.wa + "?text=" + encodeURIComponent("Xin chào " + D.name + "! Tôi muốn đặt lịch" +
+        (p.service_vi ? ": " + p.service_vi : "") + ". Tên: " + p.name + ".\n\nHi! I'd like to book" + (p.service ? " " + p.service : "") + ".");
       var d = p.date.split("-"), wd = weekdayOf(p.date);
       var text = "Xin chào " + D.name + "! Tôi muốn đặt lịch:\n" +
         (p.branch_vi ? "- Cơ sở: " + p.branch_vi + "\n" : "") +
@@ -237,8 +249,12 @@
     }
     function showDone(p) {
       var d = p.date.split("-");
-      $("#done-summary").textContent = [p.branch ? p.branch.split(" · ")[0] : "", p.service, D.days[weekdayOf(p.date)] + " " + d[2] + "/" + d[1], p.time].filter(Boolean).join(" · ");
+      $("#done-summary").textContent = p.reception
+        ? [p.service, form.dataset.reception || ""].filter(Boolean).join(" · ")
+        : [p.branch ? p.branch.split(" · ")[0] : "", p.service, D.days[weekdayOf(p.date)] + " " + d[2] + "/" + d[1], p.time].filter(Boolean).join(" · ");
       form.hidden = true; done.hidden = false; done.focus();
+      // длинная форма по шагам схлопнулась: экран «принято» держим на виду
+      if (form.classList.contains("book-steps") && done.scrollIntoView) done.scrollIntoView({ block: "center" });
     }
     function showError(p) {
       var wa = waLink(p), btn = $("#err-wa");
@@ -252,7 +268,7 @@
       errBox.hidden = true;
       var p = payload(), firstBad = null;
       [["name", p.name.length > 0], ["contact", /\d{6,}/.test(p.contact.replace(/\D/g, "")) || /@/.test(p.contact)],
-       ["date", !!p.date], ["time", !!p.time]].concat($("#f-branch") ? [["branch", !!p.branch]] : []).forEach(function (pair) {
+       ["date", p.reception || !!p.date], ["time", p.reception || !!p.time]].concat($("#f-branch") ? [["branch", !!p.branch]] : []).forEach(function (pair) {
         var el = F[pair[0]]; setInvalid(el, !pair[1]);
         if (!pair[1] && !firstBad) firstBad = el;
       });
@@ -281,9 +297,66 @@
     });
 
     $("#book-again").addEventListener("click", function () {
-      form.reset(); dateEl.value = firstDay; fillTimes(); done.hidden = true; form.hidden = false; t0 = Date.now();
+      form.reset(); dateEl.disabled = false; dateEl.value = firstDay; fillTimes(); done.hidden = true; form.hidden = false; t0 = Date.now();
+      var wr = $("#when-row"); if (wr) wr.classList.remove("is-off");
     });
   }
+
+  /* ---------- акции месяца: слайды с сервера, листаются пальцем, сами меняются каждые 6 секунд ---------- */
+  (function promos() {
+    var box = $("#promos"), track = $("#pr-track"), dots = $("#pr-dots");
+    if (!box || !track || !D.promos || !window.fetch) return;
+    fetch(D.promos + "?lang=" + D.lang).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }).then(function (list) {
+      if (!list || !list.length) return;
+      var n = list.length, cur = 0, timer = null, hold = false;
+      list.forEach(function (sl, i) {
+        var kind = sl.kind === "url" && sl.url ? "url" : sl.kind === "none" ? "none" : "book";
+        var el = document.createElement(kind === "none" ? "div" : "a");
+        el.className = "pr-slide";
+        if (kind === "book") { el.href = "#book"; }
+        if (kind === "url") { el.href = sl.url; if (!/^#|^\//.test(sl.url)) { el.target = "_blank"; el.rel = "noopener"; } }
+        var fr = document.createElement("span"); fr.className = "pr-frame";
+        fr.style.backgroundImage = "url('" + sl.img + "')";
+        var im = document.createElement("img");
+        im.src = sl.img; im.alt = sl.title || ""; im.decoding = "async"; if (i) im.loading = "lazy";
+        if (sl.w && sl.h) { im.width = sl.w; im.height = sl.h; }
+        fr.appendChild(im); el.appendChild(fr);
+        if (sl.title || kind !== "none") {
+          var cap = document.createElement("span"); cap.className = "pr-cap";
+          var tt = document.createElement("strong"); tt.textContent = sl.title || ""; cap.appendChild(tt);
+          if (kind !== "none") { var b = document.createElement("span"); b.className = "btn btn-gold btn-sm"; b.textContent = kind === "book" ? box.dataset.book : box.dataset.more; cap.appendChild(b); }
+          el.appendChild(cap);
+        }
+        track.appendChild(el);
+        var dot = document.createElement("button"); dot.type = "button"; dot.setAttribute("aria-label", (i + 1) + " / " + n);
+        dot.addEventListener("click", function () { go(i, true); });
+        dots.appendChild(dot);
+      });
+      box.classList.toggle("is-single", n < 2);
+      box.hidden = false;
+      function mark() { $all("button", dots).forEach(function (d, i) { d.classList.toggle("on", i === cur); }); }
+      function go(i, user) {
+        cur = (i + n) % n;
+        track.scrollTo({ left: track.clientWidth * cur, behavior: "smooth" });
+        mark(); if (user) restart();
+      }
+      var st = null;
+      track.addEventListener("scroll", function () {
+        clearTimeout(st);
+        st = setTimeout(function () { var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); if (i !== cur) { cur = Math.min(n - 1, Math.max(0, i)); mark(); } }, 80);
+      }, { passive: true });
+      $all("[data-pr]", box).forEach(function (b) { b.addEventListener("click", function () { go(cur + +b.dataset.pr, true); }); });
+      track.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") go(cur + 1, true); if (e.key === "ArrowLeft") go(cur - 1, true); });
+      ["touchstart", "pointerdown", "mouseenter", "focusin"].forEach(function (ev) { box.addEventListener(ev, function () { hold = true; }, { passive: true }); });
+      ["touchend", "mouseleave", "focusout"].forEach(function (ev) { box.addEventListener(ev, function () { hold = false; restart(); }, { passive: true }); });
+      function restart() {
+        clearInterval(timer);
+        if (n < 2 || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+        timer = setInterval(function () { if (!hold && !document.hidden) go(cur + 1); }, 6000);
+      }
+      mark(); restart();
+    });
+  })();
 
   /* ---------- вкладки меню услуг (шаблон v3) ---------- */
   var tabs = $all('[role="tab"]');
