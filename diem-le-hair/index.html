@@ -63,7 +63,7 @@ h2{font-family:var(--f-d);font-weight:800;font-size:clamp(32px,4.6vw,56px);line-
 :lang(ko) .where,:lang(zh) .where{letter-spacing:.05em}
 .hero h1{font-family:var(--f-d);font-weight:900;font-size:clamp(38px,7.2vw,100px);line-height:.94;letter-spacing:-.03em;text-transform:uppercase}
 .hero h1 span{display:block}
-.hero h1 span:nth-child(2){color:var(--wine)}
+.hero h1 span:nth-child(2){color:var(--ink)}
 :lang(ko) .hero h1,:lang(zh) .hero h1{letter-spacing:-.01em;line-height:1.08}
 .hero .sub{font-size:18px;color:var(--mut);max-width:40ch;margin:28px 0 24px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14.5px;color:var(--mut);margin-bottom:32px}
@@ -113,18 +113,18 @@ h2{font-family:var(--f-d);font-weight:800;font-size:clamp(32px,4.6vw,56px);line-
 .about .info a{color:var(--mut);text-decoration:none}
 .tagl{font-family:var(--f-d);font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine)!important}
 /* pickup */
-.pickup{background:var(--wine);color:var(--cream)}
+.pickup{background:var(--paper);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pickup .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.pickup .lab{border-color:var(--cream)}
+.pickup .lab{border-color:var(--ink)}
 .pickup .big{font-size:40px;display:block;margin-bottom:24px;font-variation-settings:'FILL' 1}
-.pickup p{color:rgba(242,237,230,.82);font-size:17px;max-width:46ch}
+.pickup p{color:var(--ink);font-size:17px;max-width:46ch}
 .chk{list-style:none;margin-bottom:24px}
-.chk li{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(242,237,230,.25);font-size:17px;font-weight:500}
+.chk li{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:500}
 .chk .ms{font-size:20px}
 .pickup .pkn{font-size:14.5px;margin-bottom:12px}
 .pickup h2 + p + p{margin-top:12px}
 .pickup .pkn + .btn{margin-top:12px}
-.pickup .pktag{font-family:var(--f-d);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);margin-top:28px;max-width:none}
+.pickup .pktag{font-family:var(--f-d);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-top:28px;max-width:none}
 .about .ctl{font-family:var(--f-d);font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:28px 0 -8px}
 .btn.light{background:var(--cream);color:var(--ink);border-color:var(--cream)}
 .btn.light:hover{background:transparent;color:var(--cream)}
@@ -388,7 +388,7 @@ footer a{text-decoration:none}
     </ul>
     <p class="pkn" data-t="pk_note"></p>
     <p class="pkn" data-t="pk_note2"></p>
-    <a class="btn light" href="#book" data-t="book">Đặt lịch</a>
+    <a class="btn" href="#book" data-t="book">Đặt lịch</a>
     <p class="pktag">DIEMLE HAIR SALON – Your beauty journey begins with&nbsp;us.</p>
   </div>
 </div></section>
