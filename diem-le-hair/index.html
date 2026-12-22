@@ -13,11 +13,11 @@
 <meta name="theme-color" content="#141414">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23141414'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='21' fill='%23f2ede6'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=calendar_month,call,chat,check,close,content_cut,coffee,directions_car,location_on,schedule,star,translate,waves&display=block" rel="stylesheet">
 <style>
 :root{--cream:#f2ede6;--paper:#faf7f2;--ink:#141414;--mut:#5d5750;--dim:#8a837a;--line:rgba(20,20,20,.16);--wine:#7a2231;--r:4px;
---f-d:'Archivo','Arial Black',system-ui,sans-serif;--f-b:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI','Noto Sans KR','Malgun Gothic','Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif}
+--f-d:'Archivo','Arial Black',system-ui,sans-serif;--f-s:'Cormorant Garamond',Georgia,'Times New Roman',serif;--f-logo:'Cinzel','Cormorant Garamond',Georgia,serif;--f-b:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI','Noto Sans KR','Malgun Gothic','Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--cream);color:var(--ink);font:400 16px/1.6 var(--f-b);overflow-x:hidden}
@@ -30,7 +30,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 section{padding:96px 0}
 .lab{font-family:var(--f-d);font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;display:inline-block;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:24px}
 :lang(ko) .lab,:lang(zh) .lab{letter-spacing:.06em}
-h2{font-family:var(--f-d);font-weight:800;font-size:clamp(32px,4.6vw,56px);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:16px}
+h2{font-family:var(--f-s);font-weight:600;font-size:clamp(34px,4.8vw,60px);line-height:1.04;letter-spacing:.005em;text-transform:uppercase;margin-bottom:16px}
 :lang(ko) h2,:lang(zh) h2{letter-spacing:0;line-height:1.15}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:var(--r);border:2px solid var(--ink);background:var(--ink);color:var(--cream);text-decoration:none;font-family:var(--f-d);font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
 :lang(ko) .btn,:lang(zh) .btn{letter-spacing:.02em;font-size:15px}
@@ -42,7 +42,7 @@ h2{font-family:var(--f-d);font-weight:800;font-size:clamp(32px,4.6vw,56px);line-
 .hd.solid{background:rgba(242,237,230,.96);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px)}
 .hd .wrap{display:flex;align-items:center;gap:24px;height:76px}
 .logo{text-decoration:none;line-height:1;flex-shrink:0}
-.logo b{display:block;font-family:var(--f-d);font-weight:900;font-size:24px;letter-spacing:.03em}
+.logo b{display:block;font-family:var(--f-logo);font-weight:600;font-size:23px;letter-spacing:.12em}
 .logo small{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-top:6px;font-weight:500}
 .nav{display:flex;gap:28px;margin-left:auto}
 .nav a{text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
@@ -61,10 +61,11 @@ h2{font-family:var(--f-d);font-weight:800;font-size:clamp(32px,4.6vw,56px);line-
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
 .where{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:24px}
 :lang(ko) .where,:lang(zh) .where{letter-spacing:.05em}
-.hero h1{font-family:var(--f-d);font-weight:900;font-size:clamp(38px,7.2vw,100px);line-height:.94;letter-spacing:-.03em;text-transform:uppercase}
+.hero h1{font-family:var(--f-s);font-weight:600;font-size:clamp(42px,7.6vw,106px);line-height:.98;letter-spacing:.01em;text-transform:uppercase}
 .hero h1 span{display:block}
 .hero h1 span:nth-child(2){color:var(--ink)}
 :lang(ko) .hero h1,:lang(zh) .hero h1{letter-spacing:-.01em;line-height:1.08}
+:lang(ko) h2,:lang(zh) h2,:lang(ko) .hero h1,:lang(zh) .hero h1,:lang(ko) .ba-head h3,:lang(zh) .ba-head h3,:lang(ko) .cat h3,:lang(zh) .cat h3,:lang(ko) .big-q,:lang(zh) .big-q,:lang(ko) .mdl h3,:lang(zh) .mdl h3{font-family:var(--f-d);font-weight:800}
 .hero .sub{font-size:18px;color:var(--mut);max-width:40ch;margin:28px 0 24px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14.5px;color:var(--mut);margin-bottom:32px}
 .meta>span{display:flex;align-items:center;gap:6px}
@@ -93,7 +94,7 @@ h2{font-family:var(--f-d);font-weight:800;font-size:clamp(32px,4.6vw,56px);line-
 .gal img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform .6s ease}
 .gal figure:hover img{transform:scale(1.03)}
 .ba-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin:72px 0 24px;padding-top:24px;border-top:2px solid var(--ink)}
-.ba-head h3{font-family:var(--f-d);font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.05;letter-spacing:-.01em;text-transform:uppercase}
+.ba-head h3{font-family:var(--f-s);font-weight:600;font-size:clamp(26px,2.8vw,36px);line-height:1.08;letter-spacing:.01em;text-transform:uppercase}
 :lang(ko) .ba-head h3,:lang(zh) .ba-head h3{letter-spacing:0;line-height:1.2}
 .ba-head p{color:var(--mut);font-size:15px;max-width:44ch}
 .ba{columns:3;column-gap:16px}
@@ -157,7 +158,7 @@ h2{font-family:var(--f-d);font-weight:800;font-size:clamp(32px,4.6vw,56px);line-
 .phead p{color:var(--mut);font-size:15px;max-width:38ch}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
 .col>div+div{margin-top:48px}
-.cat h3{font-family:var(--f-d);font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase;line-height:1.25;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:8px}
+.cat h3{font-family:var(--f-s);font-weight:700;font-size:21px;letter-spacing:.06em;text-transform:uppercase;line-height:1.25;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:8px}
 :lang(ko) .cat h3,:lang(zh) .cat h3{letter-spacing:.02em}
 .cat .note{font-size:13.5px;color:var(--mut);margin:12px 0 8px}
 .row{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;text-decoration:none}
@@ -189,11 +190,11 @@ table.sz tr:hover td:first-child{color:var(--wine)}
 /* reviews */
 .rgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
 .score{display:flex;align-items:center;gap:16px;margin:8px 0 32px}
-.score b{font-family:var(--f-d);font-weight:900;font-size:80px;line-height:.9;letter-spacing:-.03em}
+.score b{font-family:var(--f-s);font-weight:600;font-size:88px;line-height:.9;letter-spacing:-.03em}
 .stars{display:flex;font-variation-settings:'FILL' 1}
 .stars .ms{font-size:20px}
 .score small{display:block;font-size:13.5px;color:var(--mut);margin-top:4px}
-.big-q{font-family:var(--f-d);font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.25;letter-spacing:-.01em;quotes:"“" "”";display:block}
+.big-q{font-family:var(--f-s);font-weight:500;font-size:clamp(25px,2.7vw,34px);line-height:1.25;letter-spacing:-.01em;quotes:"“" "”";display:block}
 .big-q+cite{display:block;font-style:normal;font-size:14px;color:var(--mut);margin-top:16px}
 .revs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .rev{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column}
@@ -242,7 +243,7 @@ footer a{text-decoration:none}
 .mdl.on{display:flex}
 .mdl .box{background:var(--paper);border-radius:var(--r);max-width:460px;width:100%;padding:32px 28px 28px;position:relative;max-height:92vh;overflow:auto}
 .mdl .x{position:absolute;right:12px;top:12px;border:0;background:none;cursor:pointer;width:40px;height:40px}
-.mdl h3{font-family:var(--f-d);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:8px;padding-right:36px}
+.mdl h3{font-family:var(--f-s);font-weight:700;font-size:25px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:8px;padding-right:36px}
 .mdl p{color:var(--mut);font-size:15px;margin-bottom:16px}
 .mdl pre{white-space:pre-wrap;font:13.5px/1.55 var(--f-b);background:var(--cream);border-radius:var(--r);padding:16px;margin-bottom:16px;max-height:220px;overflow:auto}
 .mdl .btns{display:grid;gap:8px}
@@ -276,7 +277,7 @@ footer a{text-decoration:none}
 @media (max-width:640px){
  .wrap{padding:0 16px}
  .hd .wrap{height:64px;gap:8px}
- .logo b{font-size:20px}.logo small{font-size:9px;letter-spacing:.22em}
+ .logo b{font-size:17px;letter-spacing:.08em}.logo small{font-size:9px;letter-spacing:.22em}
  .hd .btn{padding:0 14px}
  .hbook .l{display:none}.hbook .s{display:inline}
  .lang>button{padding:0 10px}
