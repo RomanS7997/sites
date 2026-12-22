@@ -178,6 +178,12 @@ table.sz tr:hover td:first-child{color:var(--wine)}
 .sizes figcaption b{display:block;font-family:var(--f-d);font-weight:800;font-size:13px;letter-spacing:.1em;color:var(--ink);margin-bottom:2px}
 .pnote{margin-top:40px;font-size:13.5px;color:var(--mut)}
 .pnote.vat{margin-top:6px;color:var(--ink);font-weight:500}
+.pnl{margin-top:14px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.pnol{margin:4px 0 0;padding-left:20px;font-size:13.5px;color:var(--ink);font-weight:500}
+.pnol li{margin:3px 0}
+.visit .vp{color:var(--mut);font-size:16px;max-width:58ch;margin-bottom:14px}
+.visit .vq{margin:22px 0 4px;font-size:13px;line-height:1.5}
+.visit .vtag{margin-top:22px;font-family:var(--f-d);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 /* reviews */
 .rgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
 .score{display:flex;align-items:center;gap:16px;margin:8px 0 32px}
@@ -416,7 +422,12 @@ footer a{text-decoration:none}
   <div class="phead rv-in"><div><div class="lab" data-t="p_lab">Bảng giá</div><h2 data-t="p_h">Dịch vụ & giá</h2></div><p data-t="p_note"></p></div>
   <div class="cols" id="cols"></div>
   <p class="pnote" data-t="p_foot"></p>
-  <p class="pnote vat" data-t="p_vat"></p>
+  <p class="pnl" data-t="p_ln">Xin lưu ý</p>
+  <ol class="pnol">
+    <li data-t="p_n1"></li>
+    <li data-t="p_n2"></li>
+    <li data-t="p_vat"></li>
+  </ol>
 </div></section>
 
 <section class="reasons" id="reasons"><div class="wrap">
@@ -486,7 +497,12 @@ footer a{text-decoration:none}
   <iframe class="map rv-in" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=16.0666302,108.2161549&amp;z=17&amp;output=embed"></iframe>
   <div class="rv-in">
     <div class="lab" data-t="v_lab">Địa chỉ</div>
-    <h2>23 Triệu Nữ Vương</h2>
+    <h2 data-t="v_h">A Beauty Destination in the Heart of Da&nbsp;Nang</h2>
+    <p class="vp" data-t="v_p1"></p>
+    <p class="vp" data-t="v_p2"></p>
+    <p class="vp" data-t="v_p3"></p>
+    <p class="vp" data-t="v_p4"></p>
+    <p class="tagl vq">Your journey in Da&nbsp;Nang deserves a beautiful hair experience.</p>
     <ul class="info">
       <li><span class="ms">location_on</span><div><b>23 Triệu Nữ Vương, Hải Châu, Đà Nẵng</b><span data-t="v_near"></span></div></li>
       <li><span class="ms">schedule</span><div><b data-t="hours_t">Giờ mở cửa</b><span data-t="hours_v">Mỗi ngày 8:00–20:00</span></div></li>
@@ -494,6 +510,7 @@ footer a{text-decoration:none}
       <li><svg class="fb" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg><div><b>Facebook</b><a href="https://www.facebook.com/iemle.900625" target="_blank" rel="noopener">Diemle Hair Salon</a></div></li>
     </ul>
     <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Diem%20Le%20Hair%20Salon&amp;query_place_id=ChIJBaSiOQAZQjERnmEOteo7jnM" target="_blank" rel="noopener"><span class="ms">location_on</span><span data-t="map_b">Chỉ đường</span></a>
+    <p class="vtag">DIEMLE HAIR SALON – Discover your beauty in the heart of Da&nbsp;Nang.</p>
   </div>
 </div></section>
 </main>
@@ -563,20 +580,20 @@ footer a{text-decoration:none}
       nav_work: "Tác phẩm", g_lab: "Tác phẩm", g_h: "Tóc làm tại Diemle", g_p: "Tóc khách làm tại tiệm: nhuộm, balayage, highlight, uốn và cắt.", ba_h: "Trước và sau", ba_p: "Tóc khô xơ, xoăn rối trước và sau khi phục hồi, duỗi keratin tại tiệm.", bef: "Trước", aft: "Sau",
       nav_prices: "Bảng giá", nav_reviews: "Đánh giá", nav_visit: "Địa chỉ", book: "Đặt lịch", book_s: "Đặt lịch",
       h1a: "Nhuộm", h1b: "Balayage", h1c: "Keratin",
-      sub: "Salon tóc ở Hải Châu, Đà Nẵng: nhuộm màu, uốn, cắt và phục hồi keratin. Nhận cả tóc xoăn, tóc Afro.",
+      sub: "DIEMLE HAIR SALON – Điểm đến làm đẹp giữa lòng thành phố Đà Nẵng.",
       rev_n: "99 đánh giá Google", open: "Đang mở cửa", until: "đến 20:00", closed: "Đã đóng cửa", opens: "mở lúc 8:00", cta_prices: "Xem bảng giá",
       w1t: "Tóc xoăn, tóc Afro", w1d: "Khách từ Mỹ giao mái tóc xoăn, tóc Afro khô xơ cho tiệm và hài lòng.",
       w2t: "Cắt đúng ảnh mẫu", w2d: "Mang ảnh kiểu tóc mình thích, thợ cắt đúng như vậy.",
       w3t: "Nước, bánh khi chờ", w3d: "Nhuộm, uốn lâu thì tiệm mời nước, bánh kẹo suốt lúc chờ.",
       w4t: "Mở cửa mỗi ngày", w4d: "8:00–20:00, cả cuối tuần. Đặt lịch online, tiệm xác nhận qua Zalo.",
       p_lab: "Bảng giá", p_h: "Dịch vụ & giá", p_note: "Giá bằng VNĐ. Uốn, duỗi, nhuộm tính theo độ dài tóc, xem bảng size. Bấm vào dịch vụ để đặt lịch.",
-      p_vat: "Tất cả dịch vụ tại Diemle chịu thuế VAT 5%.", p_foot: "Dịch vụ có khoảng giá: tiệm báo giá chính xác khi xem tóc.",
+      p_vat: "Tất cả dịch vụ tại Diemle đều chịu thuế VAT 5%.", p_ln: "Xin lưu ý", p_n1: "Giá niêm yết tính bằng VND.", p_n2: "Phụ phí 3% sẽ được áp dụng cho các khoản thanh toán bằng thẻ.", p_foot: "Dịch vụ có khoảng giá: tiệm báo giá chính xác khi xem tóc.",
       size_h: "Bảng size", sM: "Đến vai", sL: "Qua vai", sXL: "Tóc dài",
       r_lab: "Đánh giá", r_all: "Xem tất cả đánh giá trên Google",
       b_lab: "Đặt lịch", b_h: "Đặt lịch làm tóc", b_p: "Chọn dịch vụ và giờ, tiệm xác nhận lại qua Zalo hoặc WhatsApp. Muốn hỏi trước thì nhắn thẳng cho tiệm.",
       f_svc: "Dịch vụ", f_size: "Độ dài tóc", f_date: "Ngày", f_time: "Giờ", f_name: "Tên", f_tel: "Điện thoại / Zalo", f_note: "Ghi chú",
       f_note_ph: "Ví dụ: muốn nhuộm màu đỏ, tóc từng tẩy; cần đón tại khách sạn …", f_send: "Gửi yêu cầu", f_any: "Chưa chọn, tư vấn tại tiệm",
-      v_lab: "Địa chỉ", v_near: "Quận Hải Châu, trung tâm Đà Nẵng", hours_t: "Giờ mở cửa", hours_v: "Mỗi ngày 8:00–20:00", call_t: "Điện thoại", map_b: "Chỉ đường",
+      v_lab: "Địa chỉ", v_h: "A Beauty Destination in the Heart of Da Nang", v_p1: "Tọa lạc tại 23 Triệu Nữ Vương, quận Hải Châu – khu vực trung tâm sôi động của Đà Nẵng, DIEMLE HAIR SALON sở hữu vị trí thuận tiện, dễ dàng kết nối với những địa danh nổi tiếng như Chợ Cồn, Cầu Rồng và Cầu Sông Hàn.", v_p2: "Từ salon, khách hàng có thể thuận tiện di chuyển đến các khu mua sắm, khách sạn, nhà hàng, quán cà phê và nhiều điểm tham quan đặc sắc của thành phố.", v_p3: "Không chỉ thuận tiện về vị trí, DIEMLE còn mong muốn trở thành một điểm dừng chân làm đẹp đáng nhớ trong hành trình khám phá Việt Nam của bạn.", v_p4: "Dù bạn đang sinh sống tại Đà Nẵng hay đến từ bất kỳ quốc gia nào, DIEMLE luôn sẵn sàng chào đón bạn bằng sự tận tâm, phong cách phục vụ chuyên nghiệp và những trải nghiệm làm đẹp được thiết kế phù hợp với cá tính riêng của mỗi khách hàng.", v_near: "Quận Hải Châu, trung tâm Đà Nẵng", hours_t: "Giờ mở cửa", hours_v: "Mỗi ngày 8:00–20:00", call_t: "Điện thoại", map_b: "Chỉ đường",
       foot: "Salon tóc ở Hải Châu, Đà Nẵng: nhuộm, balayage, keratin, uốn và cắt tóc.", demo: "Bản xem trước trang web",
       m_h: "Gửi cho tiệm", m_p: "Tin nhắn đã soạn sẵn. Gửi qua Zalo (đã sao chép, chỉ cần dán) hoặc WhatsApp, tiệm sẽ xác nhận giờ.", m_zl: "Zalo", m_wa: "WhatsApp",
       need: "Vui lòng nhập ngày, tên và số điện thoại.",
@@ -585,20 +602,20 @@ footer a{text-decoration:none}
       nav_work: "Our work", g_lab: "Our work", g_h: "Done at Diemle", g_p: "Guests' hair done at the salon: colour, balayage, highlights, perms and cuts.", ba_h: "Before and after", ba_p: "Dry, frizzy hair before and after recovery treatment and keratin at the salon.", bef: "Before", aft: "After",
       nav_prices: "Prices", nav_reviews: "Reviews", nav_visit: "Find us", book: "Book now", book_s: "Book",
       h1a: "Colour", h1b: "Balayage", h1c: "Keratin",
-      sub: "Hair salon in Hải Châu, Da Nang: colour, perms, cuts and keratin. Curly and Afro-textured hair welcome.",
+      sub: "DIEMLE HAIR SALON – a beauty destination in the heart of Da Nang.",
       rev_n: "99 Google reviews", open: "Open now", until: "until 20:00", closed: "Closed now", opens: "opens at 8:00", cta_prices: "See prices",
       w1t: "Curly & Afro-textured hair", w1d: "Guests from the US trusted the team with dry curls and Afro-textured hair, and left happy.",
       w2t: "Cut to your photo", w2d: "Bring a photo of the look you want, and your stylist cuts it exactly.",
       w3t: "Drinks & snacks", w3d: "Colour and perms take time: staff bring drinks, sweets and snacks while you wait.",
       w4t: "Open every day", w4d: "8:00–20:00, weekends too. Book online, confirmed on WhatsApp or Zalo.",
       p_lab: "Prices", p_h: "Services & prices", p_note: "Prices in Vietnamese dong (VND), 1 USD ≈ 26,000 VND. Perm, straightening and dye are priced by hair length, see the size chart. Tap a service to book it.",
-      p_vat: "All services at Diemle are subject to 5% VAT.", p_foot: "Where a range is shown, the salon confirms the exact price after seeing your hair.",
+      p_vat: "All services at Diemle are subject to 5% VAT.", p_ln: "Please note", p_n1: "Listed prices are in Vietnamese dong (VND).", p_n2: "A 3% surcharge applies to card payments.", p_foot: "Where a range is shown, the salon confirms the exact price after seeing your hair.",
       size_h: "Size chart", sM: "Up to the shoulders", sL: "Past the shoulders", sXL: "Long hair",
       r_lab: "Reviews", r_all: "Read all reviews on Google",
       b_lab: "Booking", b_h: "Book your visit", b_p: "Pick a service and a time, and the salon confirms on WhatsApp or Zalo. Want to ask first? Message the salon directly.",
       f_svc: "Service", f_size: "Hair length", f_date: "Date", f_time: "Time", f_name: "Name", f_tel: "Phone / WhatsApp", f_note: "Note",
       f_note_ph: "E.g. I'd like red colour, my hair was bleached before; please pick me up at hotel …", f_send: "Send request", f_any: "Not sure yet, advise me at the salon",
-      v_lab: "Find us", v_near: "Hải Châu district, central Da Nang", hours_t: "Opening hours", hours_v: "Daily 8:00–20:00", call_t: "Phone", map_b: "Directions",
+      v_lab: "Find us", v_h: "A Beauty Destination in the Heart of Da Nang", v_p1: "Located at 23 Trieu Nu Vuong in Hai Chau, the lively centre of Da Nang, DIEMLE HAIR SALON is easy to reach and close to famous landmarks such as Con Market, the Dragon Bridge and the Han River Bridge.", v_p2: "From the salon you can easily get to shopping streets, hotels, restaurants, cafés and many of the city's best sights.", v_p3: "Beyond the convenient location, DIEMLE hopes to be a memorable beauty stop on your journey through Vietnam.", v_p4: "Whether you live in Da Nang or come from any other country, DIEMLE is always ready to welcome you with care, professional service and a beauty experience designed around your own style.", v_near: "Hải Châu district, central Da Nang", hours_t: "Opening hours", hours_v: "Daily 8:00–20:00", call_t: "Phone", map_b: "Directions",
       foot: "Hair salon in Hải Châu, Da Nang: colour, balayage, keratin, perms and cuts.", demo: "Website preview",
       m_h: "Send to the salon", m_p: "Your message is ready. Send it on WhatsApp, or on Zalo (the text is copied, just paste it). The salon will confirm the time.", m_zl: "Zalo", m_wa: "WhatsApp",
       need: "Please enter a date, your name and phone number.",
@@ -607,20 +624,20 @@ footer a{text-decoration:none}
       nav_work: "작품", g_lab: "작품", g_h: "Diemle에서 완성한 헤어", g_p: "살롱에서 시술한 고객 헤어: 염색, 발레아쥬, 하이라이트, 펌, 커트.", ba_h: "시술 전과 후", ba_p: "푸석하고 엉킨 머리를 살롱에서 복구 케어와 케라틴으로 시술한 전후 모습입니다.", bef: "시술 전", aft: "시술 후",
       nav_prices: "가격표", nav_reviews: "후기", nav_visit: "위치", book: "예약하기", book_s: "예약",
       h1a: "염색", h1b: "발레아쥬", h1c: "케라틴",
-      sub: "다낭 하이쩌우의 헤어 살롱: 염색, 펌, 커트, 케라틴 케어. 곱슬머리와 아프로 헤어도 맡겨 주세요.",
+      sub: "DIEMLE HAIR SALON – 다낭 도심 한가운데의 뷰티 명소.",
       rev_n: "Google 리뷰 99개", open: "영업 중", until: "20:00까지", closed: "영업 종료", opens: "8:00 오픈", cta_prices: "가격 보기",
       w1t: "곱슬머리·아프로 헤어", w1d: "미국에서 온 손님들이 건조한 곱슬머리와 아프로 헤어를 맡기고 만족했습니다.",
       w2t: "사진 그대로 커트", w2d: "원하는 스타일 사진을 가져오면 그대로 잘라 드립니다.",
       w3t: "음료와 간식", w3d: "염색이나 펌으로 오래 기다릴 때 음료와 간식을 챙겨 드립니다.",
       w4t: "매일 영업", w4d: "8:00–20:00, 주말 포함. 온라인 예약 후 WhatsApp 또는 Zalo로 확인해 드립니다.",
       p_lab: "가격표", p_h: "서비스 & 가격", p_note: "가격은 베트남 동(VND)입니다. 1 USD ≈ 26,000 VND. 펌·매직·염색은 머리 길이별 가격이니 사이즈표를 참고하세요. 서비스를 누르면 바로 예약할 수 있습니다.",
-      p_vat: "Diemle의 모든 서비스에는 VAT 5%가 적용됩니다.", p_foot: "가격이 범위로 표시된 서비스는 모발을 확인한 후 정확한 가격을 안내해 드립니다.",
+      p_vat: "Diemle의 모든 서비스에는 VAT 5%가 적용됩니다.", p_ln: "참고해 주세요", p_n1: "표시된 가격은 베트남 동(VND) 기준입니다.", p_n2: "카드 결제 시 3%의 수수료가 추가됩니다.", p_foot: "가격이 범위로 표시된 서비스는 모발을 확인한 후 정확한 가격을 안내해 드립니다.",
       size_h: "사이즈표", sM: "어깨 길이까지", sL: "어깨 아래", sXL: "긴 머리",
       r_lab: "후기", r_all: "Google에서 모든 후기 보기",
       b_lab: "예약", b_h: "헤어 예약", b_p: "서비스와 시간을 고르면 살롱이 WhatsApp 또는 Zalo로 확인해 드립니다. 먼저 문의하고 싶다면 바로 메시지를 보내세요.",
       f_svc: "서비스", f_size: "머리 길이", f_date: "날짜", f_time: "시간", f_name: "이름", f_tel: "전화 / WhatsApp", f_note: "메모",
       f_note_ph: "예: 레드 컬러 원함, 이전에 탈색함 / ○○호텔에서 픽업 요청", f_send: "예약 요청 보내기", f_any: "아직 모름, 살롱에서 상담",
-      v_lab: "위치", v_near: "다낭 중심, 하이쩌우 군", hours_t: "영업시간", hours_v: "매일 8:00–20:00", call_t: "전화", map_b: "길찾기",
+      v_lab: "위치", v_h: "다낭 도심 속 뷰티 명소", v_p1: "다낭의 활기찬 중심가, 하이쩌우 23 Triệu Nữ Vương에 자리한 DIEMLE HAIR SALON은 꼰 시장, 용다리, 한강 다리 같은 명소와 가까워 찾아오기 편합니다.", v_p2: "살롱에서 쇼핑가, 호텔, 레스토랑, 카페와 도시의 다양한 관광지로 편하게 이동할 수 있습니다.", v_p3: "편리한 위치뿐 아니라, DIEMLE는 여러분의 베트남 여행에서 기억에 남는 뷰티 스폿이 되고 싶습니다.", v_p4: "다낭에 살고 계시든 어느 나라에서 오셨든, DIEMLE는 정성과 전문적인 서비스, 각자의 개성에 맞춘 뷰티 경험으로 언제나 여러분을 환영합니다.", v_near: "다낭 중심, 하이쩌우 군", hours_t: "영업시간", hours_v: "매일 8:00–20:00", call_t: "전화", map_b: "길찾기",
       foot: "다낭 하이쩌우의 헤어 살롱: 염색, 발레아쥬, 케라틴, 펌, 커트.", demo: "웹사이트 미리보기",
       m_h: "살롱에 보내기", m_p: "메시지가 준비되었습니다. WhatsApp 또는 Zalo(텍스트 복사됨, 붙여넣기만 하세요)로 보내면 살롱이 시간을 확인해 드립니다.", m_zl: "Zalo", m_wa: "WhatsApp",
       need: "날짜, 이름, 전화번호를 입력해 주세요.",
@@ -629,20 +646,20 @@ footer a{text-decoration:none}
       nav_work: "作品", g_lab: "作品", g_h: "Diemle 的作品", g_p: "顾客在店里完成的发型：染发、Balayage、挑染、烫发和剪发。", ba_h: "前后对比", ba_p: "干枯毛躁的头发，在店里做修复护理和角蛋白前后的样子。", bef: "之前", aft: "之后",
       nav_prices: "价目表", nav_reviews: "评价", nav_visit: "地址", book: "预约", book_s: "预约",
       h1a: "染发", h1b: "Balayage", h1c: "角蛋白护理",
-      sub: "岘港海州郡的美发沙龙：染发、烫发、剪发和角蛋白护理。卷发、非洲卷发也可以放心交给我们。",
+      sub: "DIEMLE HAIR SALON – 岘港市中心的美发胜地。",
       rev_n: "99 条 Google 评价", open: "营业中", until: "至 20:00", closed: "已打烊", opens: "8:00 开门", cta_prices: "查看价格",
       w1t: "卷发与非洲卷发", w1d: "来自美国的客人把干燥的卷发、非洲卷发交给我们，效果超出期待。",
       w2t: "照着照片剪", w2d: "带上喜欢的发型照片，发型师照样剪出来。",
       w3t: "等候有饮料点心", w3d: "染发、烫发等待时间长，店里会准备饮料、糖果和小零食。",
       w4t: "每天营业", w4d: "8:00–20:00，周末也营业。在线预约，店家通过 WhatsApp 或 Zalo 确认。",
       p_lab: "价目表", p_h: "服务与价格", p_note: "价格单位为越南盾（VND），1 美元 ≈ 26,000 越南盾。烫发、拉直、染发按头发长度计价，见尺寸表。点击服务即可预约。",
-      p_vat: "Diemle 所有服务均需缴纳 5% 增值税（VAT）。", p_foot: "显示价格区间的服务，店家看过头发后会报准确价格。",
+      p_vat: "Diemle 所有服务均需缴纳 5% 增值税（VAT）。", p_ln: "请注意", p_n1: "所列价格以越南盾（VND）计。", p_n2: "刷卡付款需加收 3% 手续费。", p_foot: "显示价格区间的服务，店家看过头发后会报准确价格。",
       size_h: "尺寸表", sM: "齐肩及以上", sL: "过肩", sXL: "长发",
       r_lab: "评价", r_all: "在 Google 查看全部评价",
       b_lab: "预约", b_h: "预约美发", b_p: "选好服务和时间，店家会通过 WhatsApp 或 Zalo 确认。想先咨询也可以直接发消息。",
       f_svc: "服务", f_size: "头发长度", f_date: "日期", f_time: "时间", f_name: "姓名", f_tel: "电话 / WhatsApp", f_note: "备注",
       f_note_ph: "例如：想染红色，以前漂过；请到 … 酒店接我", f_send: "发送预约", f_any: "还没决定，到店咨询",
-      v_lab: "地址", v_near: "岘港市中心，海州郡", hours_t: "营业时间", hours_v: "每天 8:00–20:00", call_t: "电话", map_b: "导航",
+      v_lab: "地址", v_h: "岘港市中心的美发胜地", v_p1: "DIEMLE HAIR SALON 位于海州郡 23 Triệu Nữ Vương，地处岘港热闹的市中心，交通便利，靠近昆市场（Chợ Cồn）、龙桥和韩江桥等著名地标。", v_p2: "从沙龙出发，可轻松前往购物区、酒店、餐厅、咖啡馆和城市的众多景点。", v_p3: "除了便利的位置，DIEMLE 更希望成为您越南之旅中难忘的美丽驿站。", v_p4: "无论您住在岘港还是来自任何国家，DIEMLE 都会以用心、专业的服务和契合您个性的美发体验欢迎您。", v_near: "岘港市中心，海州郡", hours_t: "营业时间", hours_v: "每天 8:00–20:00", call_t: "电话", map_b: "导航",
       foot: "岘港海州郡的美发沙龙：染发、Balayage、角蛋白、烫发和剪发。", demo: "网站预览",
       m_h: "发送给店家", m_p: "消息已准备好。通过 WhatsApp 或 Zalo（文字已复制，粘贴即可）发送，店家会确认时间。", m_zl: "Zalo", m_wa: "WhatsApp",
       need: "请填写日期、姓名和电话。",
@@ -651,20 +668,20 @@ footer a{text-decoration:none}
       nav_work: "Работы", g_lab: "Работы", g_h: "Сделано в Diemle", g_p: "Волосы гостей, сделанные в салоне: окрашивание, балаяж, мелирование, завивка и стрижки.", ba_h: "До и после", ba_p: "Сухие, спутанные волосы до и после восстановления и кератина в салоне.", bef: "До", aft: "После",
       nav_prices: "Цены", nav_reviews: "Отзывы", nav_visit: "Адрес", book: "Записаться", book_s: "Запись",
       h1a: "Цвет", h1b: "Балаяж", h1c: "Кератин",
-      sub: "Салон в районе Хайчау, Дананг: окрашивание, завивка, стрижки и кератин. Работают и с кудрявыми, афро-волосами.",
+      sub: "DIEMLE HAIR SALON – место красоты в самом центре Дананга.",
       rev_n: "99 отзывов в Google", open: "Открыто", until: "до 20:00", closed: "Закрыто", opens: "откроется в 8:00", cta_prices: "Смотреть цены",
       w1t: "Кудри и афро-волосы", w1d: "Гостьи из США доверили салону сухие кудри и афро-волосы и остались довольны.",
       w2t: "Стрижка по фото", w2d: "Принесите фото стрижки, которую хотите, и мастер сделает именно так.",
       w3t: "Напитки и сладости", w3d: "Пока идёт окрашивание или завивка, гостям приносят напитки, сладости и перекус.",
       w4t: "Каждый день", w4d: "8:00–20:00, без выходных. Запись онлайн, подтверждение в WhatsApp или Zalo.",
       p_lab: "Цены", p_h: "Услуги и цены", p_note: "Цены во вьетнамских донгах (VND), 1 $ ≈ 26 000 VND. Завивка, выпрямление и окрашивание зависят от длины волос, смотрите таблицу размеров. Нажмите на услугу, чтобы записаться.",
-      p_vat: "На все услуги Diemle начисляется НДС (VAT) 5%.", p_foot: "Где указан диапазон, точную цену назовут в салоне, посмотрев волосы.",
+      p_vat: "На все услуги Diemle начисляется НДС (VAT) 5%.", p_ln: "Обратите внимание", p_n1: "Цены указаны во вьетнамских донгах (VND).", p_n2: "При оплате картой взимается сбор 3%.", p_foot: "Где указан диапазон, точную цену назовут в салоне, посмотрев волосы.",
       size_h: "Таблица размеров", sM: "До плеч", sL: "Ниже плеч", sXL: "Длинные",
       r_lab: "Отзывы", r_all: "Все отзывы в Google",
       b_lab: "Запись", b_h: "Записаться в салон", b_p: "Выберите услугу и время, салон подтвердит в WhatsApp или Zalo. Хотите сначала спросить? Напишите напрямую.",
       f_svc: "Услуга", f_size: "Длина волос", f_date: "Дата", f_time: "Время", f_name: "Имя", f_tel: "Телефон / WhatsApp", f_note: "Комментарий",
       f_note_ph: "Например: хочу красный цвет, волосы раньше осветляла; заберите из отеля …", f_send: "Отправить заявку", f_any: "Пока не знаю, посоветуйте в салоне",
-      v_lab: "Адрес", v_near: "Район Хайчау, центр Дананга", hours_t: "Часы работы", hours_v: "Каждый день 8:00–20:00", call_t: "Телефон", map_b: "Маршрут",
+      v_lab: "Адрес", v_h: "Место красоты в центре Дананга", v_p1: "DIEMLE HAIR SALON находится по адресу 23 Triệu Nữ Vương, район Хайчау, в оживлённом центре Дананга. Отсюда рукой подать до рынка Кон, Моста Дракона и моста через реку Хан.", v_p2: "От салона удобно добираться до торговых улиц, отелей, ресторанов, кафе и главных достопримечательностей города.", v_p3: "Но дело не только в удобном месте: DIEMLE хочет стать запоминающейся остановкой в вашем путешествии по Вьетнаму.", v_p4: "Живёте вы в Дананге или приехали из другой страны, DIEMLE всегда встретит вас с заботой, профессиональным сервисом и образом, подобранным под ваш характер.", v_near: "Район Хайчау, центр Дананга", hours_t: "Часы работы", hours_v: "Каждый день 8:00–20:00", call_t: "Телефон", map_b: "Маршрут",
       foot: "Салон в Хайчау, Дананг: окрашивание, балаяж, кератин, завивка и стрижки.", demo: "Предпросмотр сайта",
       m_h: "Отправить в салон", m_p: "Сообщение готово. Отправьте его в WhatsApp или в Zalo (текст скопирован, просто вставьте). Салон подтвердит время.", m_zl: "Zalo", m_wa: "WhatsApp",
       need: "Укажите дату, имя и телефон.",
