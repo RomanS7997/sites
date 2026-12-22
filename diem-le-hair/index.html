@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23141414'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='21' fill='%23f2ede6'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=calendar_month,call,chat,close,content_cut,coffee,location_on,schedule,star,translate,waves&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=calendar_month,call,chat,check,close,content_cut,coffee,directions_car,location_on,schedule,star,translate,waves&display=block" rel="stylesheet">
 <style>
 :root{--cream:#f2ede6;--paper:#faf7f2;--ink:#141414;--mut:#5d5750;--dim:#8a837a;--line:rgba(20,20,20,.16);--wine:#7a2231;--r:4px;
 --f-d:'Archivo','Arial Black',system-ui,sans-serif;--f-b:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI','Noto Sans KR','Malgun Gothic','Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif}
@@ -96,14 +96,52 @@ h2{font-family:var(--f-d);font-weight:800;font-size:clamp(32px,4.6vw,56px);line-
 .ba-head h3{font-family:var(--f-d);font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.05;letter-spacing:-.01em;text-transform:uppercase}
 :lang(ko) .ba-head h3,:lang(zh) .ba-head h3{letter-spacing:0;line-height:1.2}
 .ba-head p{color:var(--mut);font-size:15px;max-width:44ch}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ba{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ba-more{display:none}
 .ba figure{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:var(--r);background:var(--paper)}
 .ba img{width:100%;height:100%;object-fit:cover}
 .ba span{position:absolute;bottom:12px;background:var(--cream);font-family:var(--f-d);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;border-radius:var(--r)}
 :lang(ko) .ba span,:lang(zh) .ba span{letter-spacing:.04em}
 .ba .b{left:12px}.ba .a{left:calc(50% + 12px);background:var(--ink);color:var(--cream)}
+/* about */
+.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:var(--r)}
+.about p{color:var(--mut);font-size:16.5px;max-width:58ch;margin-bottom:16px}
+.about .info{margin:24px 0 24px}
+.about .info a{color:var(--mut);text-decoration:none}
+.tagl{font-family:var(--f-d);font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine)!important}
+/* pickup */
+.pickup{background:var(--wine);color:var(--cream)}
+.pickup .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.pickup .lab{border-color:var(--cream)}
+.pickup .big{font-size:40px;display:block;margin-bottom:24px;font-variation-settings:'FILL' 1}
+.pickup p{color:rgba(242,237,230,.82);font-size:17px;max-width:46ch}
+.chk{list-style:none;margin-bottom:24px}
+.chk li{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(242,237,230,.25);font-size:17px;font-weight:500}
+.chk .ms{font-size:20px}
+.pickup .pkn{font-size:14.5px;margin-bottom:24px}
+.btn.light{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.btn.light:hover{background:transparent;color:var(--cream)}
+.meta a.pkm{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.meta a.pkm b{font-weight:600}
+/* reasons */
+.reasons{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rs{list-style:none;counter-reset:r;display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px;margin-top:24px}
+.rs li{counter-increment:r;padding:28px 0;border-top:2px solid var(--ink)}
+.rs li::before{content:"0" counter(r);display:block;font-family:var(--f-d);font-weight:800;font-size:13px;letter-spacing:.14em;color:var(--wine);margin-bottom:12px}
+.rs b{display:block;font-weight:600;font-size:18px;line-height:1.3;margin-bottom:8px}
+.rs p{color:var(--mut);font-size:15px;line-height:1.55}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.qa details{border-bottom:1px solid var(--line)}
+.qa details:first-child{border-top:2px solid var(--ink)}
+.qa summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:600;font-size:17px;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:4px;top:14px;font-family:var(--f-d);font-size:26px;font-weight:400;transition:transform .2s}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa p{color:var(--mut);font-size:15.5px;padding:0 40px 20px 0;max-width:62ch}
 /* salon photos */
-.salon{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-bottom:24px}
+.salon{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:24px}
 .salon img{width:100%;height:340px;object-fit:cover;border-radius:var(--r)}
 .salon .s2{object-position:50% 30%}
 /* prices */
@@ -135,6 +173,7 @@ table.sz tr:hover td:first-child{color:var(--wine)}
 .sizes figcaption{font-size:12.5px;color:var(--mut);line-height:1.35}
 .sizes figcaption b{display:block;font-family:var(--f-d);font-weight:800;font-size:13px;letter-spacing:.1em;color:var(--ink);margin-bottom:2px}
 .pnote{margin-top:40px;font-size:13.5px;color:var(--mut)}
+.pnote.vat{margin-top:6px;color:var(--ink);font-weight:500}
 /* reviews */
 .rgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
 .score{display:flex;align-items:center;gap:16px;margin:8px 0 32px}
@@ -173,7 +212,9 @@ form .btn{grid-column:1/-1;margin-top:8px}
 .map{width:100%;aspect-ratio:4/3;border:0;border-radius:var(--r);background:var(--paper);filter:grayscale(.35)}
 .info{list-style:none;margin:8px 0 32px}
 .info li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.info .ms{color:var(--wine);margin-top:2px}
+.info .ms,.info .fb{color:var(--wine);margin-top:2px}
+.fb{width:22px;height:22px;flex:none;display:inline-block}
+.info .fb{width:15px;height:15px;margin-top:4px}
 .info b{display:block;font-weight:600;font-size:15px}
 .info span,.info a{color:var(--mut);font-size:15px;text-decoration:none}
 /* footer */
@@ -212,10 +253,13 @@ footer a{text-decoration:none}
  .why li:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
  .why li:nth-child(n+3){border-top:1px solid var(--line)}
  .gal{grid-template-columns:repeat(3,1fr)}
- .gal figure:nth-child(n+7){display:none}
- .salon{grid-template-columns:1fr 1fr;margin-bottom:0}
- .salon .s1{grid-column:1/-1;height:280px}
- .salon .s2,.salon .s3{height:220px}
+ .ba{grid-template-columns:1fr 1fr}
+ .ba figure:nth-child(9){display:none}
+ .salon{grid-template-columns:1fr;margin-bottom:0}
+ .salon .s1,.salon .s3{height:240px}
+ .about .wrap,.pickup .wrap,.faq .wrap{grid-template-columns:1fr;gap:40px}
+ .about img{aspect-ratio:4/3;max-height:420px}
+ .rs{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
  .wrap{padding:0 16px}
@@ -236,12 +280,17 @@ footer a{text-decoration:none}
  .why li+li{border-top:1px solid var(--line)}
  .revs{grid-template-columns:1fr}
  .gal{grid-template-columns:1fr 1fr;gap:8px}
- .gal figure:nth-child(n+7){display:block}
  .ba{grid-template-columns:1fr;gap:12px}
+ .ba figure:nth-child(9){display:block}
+ .ba:not(.open) figure:nth-child(n+5){display:none}
+ .ba-more{display:flex;width:100%;margin-top:12px}
+ .ba.open + .ba-more{display:none}
  .ba-head{margin-top:48px}
  .salon{gap:8px}
- .salon .s1{height:200px}
- .salon .s2,.salon .s3{height:170px}
+ .salon .s1,.salon .s3{height:190px}
+ .rs{grid-template-columns:1fr}
+ .rs li{padding:20px 0}
+ .qa summary{font-size:16px}
  .score b{font-size:64px}
  form.card{grid-template-columns:1fr;padding:20px}
  .sizes{gap:8px;padding:16px 8px 12px}
@@ -269,6 +318,7 @@ footer a{text-decoration:none}
     <div class="meta">
       <span><span class="ms">star</span><b>5,0</b>&nbsp;·&nbsp;<span data-t="rev_n">99 đánh giá Google</span></span>
       <span><i class="dot" id="dot"></i><b id="open-t"></b>&nbsp;<span id="open-s"></span></span>
+      <a class="pkm" href="#pickup"><span class="ms">directions_car</span><b data-t="pk_meta">Đưa đón miễn phí</b></a>
     </div>
     <div class="cta"><a class="btn" href="#book" data-t="book">Đặt lịch</a><a class="btn ghost" href="#prices" data-t="cta_prices">Xem bảng giá</a></div>
   </div>
@@ -286,6 +336,41 @@ footer a{text-decoration:none}
   <li><span class="ms">schedule</span><div><b data-t="w4t"></b><p data-t="w4d"></p></div></li>
 </ul></div></section>
 
+<section class="about" id="about"><div class="wrap">
+  <img class="rv-in" src="img/salon-2.jpg" alt="Bảng hiệu Diemle Hair Salon tại quầy lễ tân" width="900" height="1200" loading="lazy">
+  <div class="rv-in">
+    <div class="lab" data-t="a_lab">Về tiệm</div>
+    <h2 data-t="a_h">Chào mừng đến với Diemle</h2>
+    <p data-t="a_p1"></p>
+    <p data-t="a_p2"></p>
+    <ul class="info">
+      <li><span class="ms">location_on</span><div><b>23 Triệu Nữ Vương, Hải Châu, Đà Nẵng</b></div></li>
+      <li><span class="ms">call</span><div><b data-t="a_ph">Điện thoại / WhatsApp</b><a href="https://wa.me/84395251456" target="_blank" rel="noopener">+84 395 251 456</a></div></li>
+      <li><svg class="fb" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg><div><b>Facebook</b><a href="https://www.facebook.com/iemle.900625" target="_blank" rel="noopener">Diemle Hair Salon</a></div></li>
+    </ul>
+    <p class="tagl">Your Hair, Your Style, Your Beauty.</p>
+  </div>
+</div></section>
+
+<section class="pickup" id="pickup"><div class="wrap">
+  <div class="rv-in">
+    <span class="ms big">directions_car</span>
+    <div class="lab" data-t="pk_lab">Đưa đón miễn phí</div>
+    <h2 data-t="pk_h">Đưa đón một chiều Đà Nẵng & Hội An</h2>
+    <p data-t="pk_p"></p>
+  </div>
+  <div class="rv-in">
+    <ul class="chk">
+      <li><span class="ms">check</span><span data-t="pk_1"></span></li>
+      <li><span class="ms">check</span><span data-t="pk_2"></span></li>
+      <li><span class="ms">check</span><span data-t="pk_3"></span></li>
+      <li><span class="ms">check</span><span data-t="pk_4"></span></li>
+    </ul>
+    <p class="pkn" data-t="pk_note"></p>
+    <a class="btn light" href="#book" data-t="book">Đặt lịch</a>
+  </div>
+</div></section>
+
 <section class="work" id="work"><div class="wrap">
   <div class="phead rv-in"><div><div class="lab" data-t="g_lab">Tác phẩm</div><h2 data-t="g_h">Tóc làm tại Diemle</h2></div><p data-t="g_p"></p></div>
   <div class="gal rv-in">
@@ -297,6 +382,10 @@ footer a{text-decoration:none}
     <figure><img src="img/work-6.jpg" alt="Highlight nâu mật ong" width="480" height="640" loading="lazy"></figure>
     <figure><img src="img/work-7.jpg" alt="Balayage tóc ngang vai" width="800" height="1000" loading="lazy"></figure>
     <figure><img src="img/work-8.jpg" alt="Highlight khói tại Diemle Hair Salon" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-9.jpg" alt="Highlight nâu sáng tóc dài" width="480" height="640" loading="lazy"></figure>
+    <figure><img src="img/work-10.jpg" alt="Uốn xoăn sóng nước tóc đen" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-11.jpg" alt="Highlight bạch kim tóc ngang vai" width="800" height="876" loading="lazy"></figure>
+    <figure><img src="img/work-12.jpg" alt="Highlight xanh dương ẩn" width="564" height="564" loading="lazy"></figure>
   </div>
   <div class="ba-head rv-in"><h3 data-t="ba_h">Trước và sau</h3><p data-t="ba_p"></p></div>
   <div class="ba rv-in">
@@ -304,13 +393,32 @@ footer a{text-decoration:none}
     <figure><img src="img/ba-2.jpg" alt="Tóc uốn hư trước và sau khi duỗi phục hồi" width="1200" height="1200" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
     <figure><img src="img/ba-3.jpg" alt="Tóc xoăn rối trước và sau keratin, nhuộm nâu lạnh" width="1200" height="1168" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
     <figure><img src="img/ba-4.jpg" alt="Tóc uốn khô trước và sau khi duỗi keratin" width="1199" height="1150" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-5.jpg" alt="Tóc Afro trước và sau khi duỗi, cắt" width="1200" height="1076" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-6.jpg" alt="Tóc xoăn tự nhiên trước và sau khi duỗi" width="736" height="736" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-7.jpg" alt="Tóc xoăn 4C trước và sau khi duỗi keratin" width="960" height="960" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-8.jpg" alt="Tóc uốn xoăn trước và sau khi duỗi, nhuộm xám khói" width="1080" height="1080" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-9.jpg" alt="Tóc xoăn khô trước và sau khi duỗi phục hồi" width="1073" height="1001" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
   </div>
+  <button class="btn ghost ba-more" type="button" id="ba-more" data-t="more">Xem thêm</button>
 </div></section>
 
 <section class="prices" id="prices"><div class="wrap">
   <div class="phead rv-in"><div><div class="lab" data-t="p_lab">Bảng giá</div><h2 data-t="p_h">Dịch vụ & giá</h2></div><p data-t="p_note"></p></div>
   <div class="cols" id="cols"></div>
   <p class="pnote" data-t="p_foot"></p>
+  <p class="pnote vat" data-t="p_vat"></p>
+</div></section>
+
+<section class="reasons" id="reasons"><div class="wrap">
+  <div class="rv-in"><div class="lab" data-t="r6_lab">Vì sao chọn Diemle</div><h2 data-t="r6_h">Vì sao khách luôn quay lại</h2></div>
+  <ol class="rs rv-in">
+    <li><b data-t="r1t"></b><p data-t="r1d"></p></li>
+    <li><b data-t="r2t"></b><p data-t="r2d"></p></li>
+    <li><b data-t="r3t"></b><p data-t="r3d"></p></li>
+    <li><b data-t="r4t"></b><p data-t="r4d"></p></li>
+    <li><b data-t="r5t"></b><p data-t="r5d"></p></li>
+    <li><b data-t="r6t"></b><p data-t="r6d"></p></li>
+  </ol>
 </div></section>
 
 <section id="reviews"><div class="wrap rgrid">
@@ -323,6 +431,19 @@ footer a{text-decoration:none}
   <div class="revs rv-in" id="revs"></div>
 </div></section>
 
+<section class="faq" id="faq"><div class="wrap">
+  <div class="rv-in"><div class="lab" data-t="q_lab">Hỏi đáp</div><h2 data-t="q_h">Câu hỏi thường gặp</h2></div>
+  <div class="qa rv-in">
+    <details><summary data-t="q1q"></summary><p data-t="q1a"></p></details>
+    <details><summary data-t="q2q"></summary><p data-t="q2a"></p></details>
+    <details><summary data-t="q3q"></summary><p data-t="q3a"></p></details>
+    <details><summary data-t="q4q"></summary><p data-t="q4a"></p></details>
+    <details><summary data-t="q5q"></summary><p data-t="q5a"></p></details>
+    <details><summary data-t="q6q"></summary><p data-t="q6a"></p></details>
+    <details><summary data-t="q7q"></summary><p data-t="q7a"></p></details>
+  </div>
+</div></section>
+
 <section class="book" id="book"><div class="wrap">
   <div class="rv-in">
     <div class="lab" data-t="b_lab">Đặt lịch</div>
@@ -332,6 +453,7 @@ footer a{text-decoration:none}
       <a href="https://zalo.me/0395251456" target="_blank" rel="noopener"><span class="ms">chat</span>Zalo · 039 525 1456</a>
       <a href="https://wa.me/84395251456" target="_blank" rel="noopener"><span class="ms">chat</span>WhatsApp · +84 395 251 456</a>
       <a href="tel:+84395251456"><span class="ms">call</span>039 525 1456</a>
+      <a href="https://www.facebook.com/iemle.900625" target="_blank" rel="noopener"><svg class="fb" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg>Facebook</a>
     </div>
   </div>
   <form class="card rv-in" id="bform" novalidate>
@@ -349,7 +471,6 @@ footer a{text-decoration:none}
 <section class="visit" id="visit"><div class="wrap">
   <div class="salon rv-in">
     <img class="s1" src="img/salon-1.jpg" alt="Không gian Diemle Hair Salon" width="1600" height="768" loading="lazy">
-    <img class="s2" src="img/salon-2.jpg" alt="Quầy lễ tân Diemle Hair Salon" width="900" height="1200" loading="lazy">
     <img class="s3" src="img/salon-3.jpg" alt="Sản phẩm chăm sóc tóc K18 tại tiệm" width="1200" height="675" loading="lazy">
   </div>
   <iframe class="map rv-in" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=16.0666302,108.2161549&amp;z=17&amp;output=embed"></iframe>
@@ -360,6 +481,7 @@ footer a{text-decoration:none}
       <li><span class="ms">location_on</span><div><b>23 Triệu Nữ Vương, Hải Châu, Đà Nẵng</b><span data-t="v_near"></span></div></li>
       <li><span class="ms">schedule</span><div><b data-t="hours_t">Giờ mở cửa</b><span data-t="hours_v">Mỗi ngày 8:00–20:00</span></div></li>
       <li><span class="ms">call</span><div><b data-t="call_t">Điện thoại</b><a href="tel:+84395251456">039 525 1456</a></div></li>
+      <li><svg class="fb" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg><div><b>Facebook</b><a href="https://www.facebook.com/iemle.900625" target="_blank" rel="noopener">Diemle Hair Salon</a></div></li>
     </ul>
     <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Diem%20Le%20Hair%20Salon&amp;query_place_id=ChIJBaSiOQAZQjERnmEOteo7jnM" target="_blank" rel="noopener"><span class="ms">location_on</span><span data-t="map_b">Chỉ đường</span></a>
   </div>
@@ -368,7 +490,7 @@ footer a{text-decoration:none}
 
 <footer><div class="wrap">
   <div><a class="logo" href="#top"><b>DIEMLE HAIR</b><small>Hair salon · Đà Nẵng</small></a><p style="margin-top:16px;max-width:36ch" data-t="foot"></p></div>
-  <p>23 Triệu Nữ Vương, Hải Châu, Đà Nẵng<br><a href="tel:+84395251456">039 525 1456</a><br><span data-t="hours_v">Mỗi ngày 8:00–20:00</span></p>
+  <p>23 Triệu Nữ Vương, Hải Châu, Đà Nẵng<br><a href="tel:+84395251456">039 525 1456</a> · <a href="https://www.facebook.com/iemle.900625" target="_blank" rel="noopener">Facebook</a><br><span data-t="hours_v">Mỗi ngày 8:00–20:00</span></p>
   <p class="demo" data-t="demo">Bản xem trước của trang web</p>
 </div></footer>
 
@@ -405,7 +527,8 @@ footer a{text-decoration:none}
       it: [[["Cắt tóc Diemle", "Diemle haircut", "Diemle 커트", "Diemle 剪发", "Стрижка Diemle"], 350],
            [["Cắt tóc nữ", "Women's haircut", "여성 커트", "女士剪发", "Женская стрижка"], 250],
            [["Cắt tóc nam", "Men's haircut", "남성 커트", "男士剪发", "Мужская стрижка"], 100],
-           [["Gội đầu", "Hair wash", "샴푸", "洗发", "Мытьё головы"], 100, 200]]},
+           [["Gội đầu", "Hair wash", "샴푸", "洗发", "Мытьё головы"], 150, 250],
+           [["Gội & chăm sóc tóc xoăn", "Curly hair wash & care", "곱슬머리 샴푸 & 케어", "卷发洗护", "Мытьё и уход для кудрей"], 500, 1200]]},
     {id: "hl", col: 1,
       n: ["Highlight", "Highlights", "하이라이트", "挑染", "Мелирование"],
       it: [[["Baby light 1/3", "Babylights 1/3", "베이비라이트 1/3", "Babylights 1/3", "Бэбилайтс 1/3"], 900],
@@ -426,7 +549,8 @@ footer a{text-decoration:none}
     ["Just had the best perm today. The staff kept checking whether I needed a drink or food… I’m absolutely impressed with how the hippie perm turned out.", "G"]
   ];
   var T = {
-    vi: {nav_work: "Tác phẩm", g_lab: "Tác phẩm", g_h: "Tóc làm tại Diemle", g_p: "Tóc khách làm tại tiệm: nhuộm, balayage, highlight, uốn và cắt.", ba_h: "Trước và sau", ba_p: "Tóc khô xơ, xoăn rối trước và sau khi phục hồi, duỗi keratin tại tiệm.", bef: "Trước", aft: "Sau",
+    vi: {more: "Xem thêm", pk_meta: "Đưa đón miễn phí", a_lab: "Về tiệm", a_h: "Chào mừng đến với Diemle", a_p1: "Nơi mái tóc được chăm chút bằng sự tận tâm, sáng tạo và đam mê. Mỗi mái tóc có vẻ đẹp riêng, nên tiệm tư vấn và thiết kế kiểu tóc hợp với cá tính, phong cách và chất tóc của bạn.", a_p2: "Cắt tạo kiểu, uốn, duỗi, nhuộm, Balayage, Highlights, phục hồi Keratin thuần chay và nối tóc. Dù bạn đến từ Việt Nam hay bất kỳ nơi nào trên thế giới, Diemle luôn sẵn sàng chào đón bạn tại Đà Nẵng.", a_ph: "Điện thoại / WhatsApp", pk_lab: "Đưa đón miễn phí", pk_h: "Đưa đón một chiều Đà Nẵng & Hội An", pk_p: "Diemle đưa đón miễn phí một chiều trong khu vực Đà Nẵng và Hội An cho khách làm các dịch vụ:", pk_1: "Keratin thuần chay", pk_2: "Uốn và duỗi tóc", pk_3: "Nhuộm tóc", pk_4: "Balayage & Highlights", pk_note: "Đưa đón một chiều, không phải hai chiều. Đặt lịch trước để tiệm tư vấn và sắp xếp xe.", r6_lab: "Vì sao chọn Diemle", r6_h: "Vì sao khách luôn quay lại", r1t: "Kiểu tóc theo cá tính", r1d: "Tiệm lắng nghe, tư vấn và chọn kiểu hợp với gương mặt, chất tóc và mong muốn của từng người.", r2t: "Chăm sóc sức khỏe mái tóc", r2d: "Không chỉ đẹp bên ngoài: tiệm chú trọng tình trạng tóc, nhất là tóc khô xơ, hư tổn và đã qua nhiều lần hóa chất.", r3t: "Cho mọi chất tóc", r3d: "Tóc thẳng, tóc mỏng, tóc xoăn tự nhiên đến tóc xoăn 4C, mỗi mái tóc đều có cách làm phù hợp.", r4t: "Chăm chút từng chi tiết", r4d: "Màu nhuộm, kiểu uốn, phần mái đến nối tóc Nano đều làm tỉ mỉ và có trách nhiệm.", r5t: "Thân thiện với khách quốc tế", r5d: "Khách từ khắp nơi trên thế giới đến Đà Nẵng đều được đón tiếp thoải mái và có trải nghiệm đáng nhớ.", r6t: "Niềm tin qua thời gian", r6d: "Nhiều khách quay lại và giới thiệu Diemle cho bạn bè, người thân.", q_lab: "Hỏi đáp", q_h: "Câu hỏi thường gặp", q1q: "Tiệm mở cửa lúc nào?", q1a: "Mỗi ngày 8:00–20:00, cả cuối tuần.", q2q: "Tiệm có đưa đón không?", q2a: "Có. Tiệm đưa đón miễn phí một chiều trong Đà Nẵng và Hội An cho khách làm Keratin thuần chay, uốn, duỗi, nhuộm, Balayage và Highlights. Đặt lịch trước và ghi địa chỉ đón vào phần ghi chú.", q3q: "Tiệm có làm tóc xoăn tự nhiên, tóc Afro, 4C không?", q3a: "Có. Tiệm làm cho nhiều chất tóc, từ tóc thẳng, tóc mỏng đến tóc xoăn tự nhiên và 4C, và tư vấn cách làm hợp với từng mái tóc.", q4q: "Giá uốn, duỗi, nhuộm tính thế nào?", q4a: "Theo độ dài tóc: Size M đến vai, Size L qua vai, Size XL tóc dài. Dịch vụ có khoảng giá thì tiệm báo giá chính xác khi xem tóc. Tất cả dịch vụ chịu thuế VAT 5%.", q5q: "Mang ảnh kiểu tóc mẫu được không?", q5a: "Được. Mang ảnh kiểu bạn thích, thợ tư vấn và làm theo ảnh.", q6q: "Tiệm có nối tóc không?", q6a: "Có, tiệm nối tóc Nano. Nhắn tiệm qua Zalo hoặc WhatsApp để được tư vấn và báo giá.", q7q: "Đặt lịch thế nào?", q7a: "Chọn dịch vụ và giờ ở phần Đặt lịch, hoặc nhắn Zalo, WhatsApp +84 395 251 456. Tiệm xác nhận lại giờ cho bạn.",
+      nav_work: "Tác phẩm", g_lab: "Tác phẩm", g_h: "Tóc làm tại Diemle", g_p: "Tóc khách làm tại tiệm: nhuộm, balayage, highlight, uốn và cắt.", ba_h: "Trước và sau", ba_p: "Tóc khô xơ, xoăn rối trước và sau khi phục hồi, duỗi keratin tại tiệm.", bef: "Trước", aft: "Sau",
       nav_prices: "Bảng giá", nav_reviews: "Đánh giá", nav_visit: "Địa chỉ", book: "Đặt lịch", book_s: "Đặt lịch",
       h1a: "Nhuộm", h1b: "Balayage", h1c: "Keratin",
       sub: "Salon tóc ở Hải Châu, Đà Nẵng: nhuộm màu, uốn, cắt và phục hồi keratin. Nhận cả tóc xoăn, tóc Afro.",
@@ -436,18 +560,19 @@ footer a{text-decoration:none}
       w3t: "Nước, bánh khi chờ", w3d: "Nhuộm, uốn lâu thì tiệm mời nước, bánh kẹo suốt lúc chờ.",
       w4t: "Mở cửa mỗi ngày", w4d: "8:00–20:00, cả cuối tuần. Đặt lịch online, tiệm xác nhận qua Zalo.",
       p_lab: "Bảng giá", p_h: "Dịch vụ & giá", p_note: "Giá bằng VNĐ. Uốn, duỗi, nhuộm tính theo độ dài tóc, xem bảng size. Bấm vào dịch vụ để đặt lịch.",
-      p_foot: "Dịch vụ có khoảng giá: tiệm báo giá chính xác khi xem tóc.",
+      p_vat: "Tất cả dịch vụ tại Diemle chịu thuế VAT 5%.", p_foot: "Dịch vụ có khoảng giá: tiệm báo giá chính xác khi xem tóc.",
       size_h: "Bảng size", sM: "Đến vai", sL: "Qua vai", sXL: "Tóc dài",
       r_lab: "Đánh giá", r_all: "Xem tất cả đánh giá trên Google",
       b_lab: "Đặt lịch", b_h: "Đặt lịch làm tóc", b_p: "Chọn dịch vụ và giờ, tiệm xác nhận lại qua Zalo hoặc WhatsApp. Muốn hỏi trước thì nhắn thẳng cho tiệm.",
       f_svc: "Dịch vụ", f_size: "Độ dài tóc", f_date: "Ngày", f_time: "Giờ", f_name: "Tên", f_tel: "Điện thoại / Zalo", f_note: "Ghi chú",
-      f_note_ph: "Ví dụ: muốn nhuộm màu đỏ, tóc từng tẩy", f_send: "Gửi yêu cầu", f_any: "Chưa chọn, tư vấn tại tiệm",
+      f_note_ph: "Ví dụ: muốn nhuộm màu đỏ, tóc từng tẩy; cần đón tại khách sạn …", f_send: "Gửi yêu cầu", f_any: "Chưa chọn, tư vấn tại tiệm",
       v_lab: "Địa chỉ", v_near: "Quận Hải Châu, trung tâm Đà Nẵng", hours_t: "Giờ mở cửa", hours_v: "Mỗi ngày 8:00–20:00", call_t: "Điện thoại", map_b: "Chỉ đường",
       foot: "Salon tóc ở Hải Châu, Đà Nẵng: nhuộm, balayage, keratin, uốn và cắt tóc.", demo: "Bản xem trước trang web",
       m_h: "Gửi cho tiệm", m_p: "Tin nhắn đã soạn sẵn. Gửi qua Zalo (đã sao chép, chỉ cần dán) hoặc WhatsApp, tiệm sẽ xác nhận giờ.", m_zl: "Zalo", m_wa: "WhatsApp",
       need: "Vui lòng nhập ngày, tên và số điện thoại.",
       mHi: "Xin chào Diemle Hair, tôi muốn đặt lịch:", mS: "Dịch vụ", mSz: "Độ dài tóc", mD: "Ngày giờ", mN: "Tên", mC: "Liên hệ", mNote: "Ghi chú"},
-    en: {nav_work: "Our work", g_lab: "Our work", g_h: "Done at Diemle", g_p: "Guests' hair done at the salon: colour, balayage, highlights, perms and cuts.", ba_h: "Before and after", ba_p: "Dry, frizzy hair before and after recovery treatment and keratin at the salon.", bef: "Before", aft: "After",
+    en: {more: "Show more", pk_meta: "Free pick-up", a_lab: "About", a_h: "Welcome to Diemle", a_p1: "A place where hair is cared for with dedication, creativity and passion. Every head of hair has its own beauty, so the salon advises and designs a style that fits your personality, look and hair type.", a_p2: "Cuts and styling, perms, straightening, colour, balayage, highlights, vegan keratin recovery and hair extensions. Whether you come from Vietnam or anywhere else in the world, Diemle is ready to welcome you in Da Nang.", a_ph: "Phone / WhatsApp", pk_lab: "Free transfer", pk_h: "Complimentary one-way transfer, Da Nang & Hoi An", pk_p: "Diemle offers a free one-way transfer within Da Nang and Hoi An for guests booking:", pk_1: "Vegan keratin treatment", pk_2: "Perm and straightening", pk_3: "Hair colour", pk_4: "Balayage & highlights", pk_note: "One way only, not a return trip. Book ahead so the salon can advise you and arrange the car.", r6_lab: "Why Diemle", r6_h: "Why guests keep coming back", r1t: "Hair designed for you", r1d: "The team listens, advises and picks a style that suits your face, hair type and what you want.", r2t: "Healthy hair first", r2d: "Not just the look: the salon cares about the condition of your hair, especially dry, damaged or chemically treated hair.", r3t: "Every hair type", r3d: "From straight and fine hair to natural curls and 4C hair, there is a right approach for each.", r4t: "Care in every detail", r4d: "Colour, perms, fringes and Nano hair extensions are all done with patience and precision.", r5t: "Welcoming to international guests", r5d: "Guests come to Da Nang from all over the world, and each one is made to feel at ease and leaves with a good memory.", r6t: "Trust built over time", r6d: "Many guests come back and recommend Diemle to friends and family.", q_lab: "FAQ", q_h: "Frequently asked questions", q1q: "When are you open?", q1a: "Every day 8:00–20:00, weekends too.", q2q: "Do you offer pick-up?", q2a: "Yes. Free one-way transfer within Da Nang and Hoi An for vegan keratin, perms, straightening, colour, balayage and highlights. Book ahead and write your pick-up address in the note.", q3q: "Do you work with natural curls, Afro and 4C hair?", q3a: "Yes. The salon works with many hair types, from straight and fine to natural curls and 4C, and advises what suits your hair.", q4q: "How are perms, straightening and colour priced?", q4a: "By hair length: Size M to the shoulders, Size L past the shoulders, Size XL long hair. Where a range is shown, the salon confirms the exact price after seeing your hair. All services are subject to 5% VAT.", q5q: "Can I bring a photo of the style I want?", q5a: "Yes. Bring a photo of the look you like, and the stylist will advise and match it.", q6q: "Do you do hair extensions?", q6a: "Yes, Nano hair extensions. Message the salon on Zalo or WhatsApp for advice and a quote.", q7q: "How do I book?", q7a: "Pick a service and time in the booking form, or message +84 395 251 456 on Zalo or WhatsApp. The salon will confirm your time.",
+      nav_work: "Our work", g_lab: "Our work", g_h: "Done at Diemle", g_p: "Guests' hair done at the salon: colour, balayage, highlights, perms and cuts.", ba_h: "Before and after", ba_p: "Dry, frizzy hair before and after recovery treatment and keratin at the salon.", bef: "Before", aft: "After",
       nav_prices: "Prices", nav_reviews: "Reviews", nav_visit: "Find us", book: "Book now", book_s: "Book",
       h1a: "Colour", h1b: "Balayage", h1c: "Keratin",
       sub: "Hair salon in Hải Châu, Da Nang: colour, perms, cuts and keratin. Curly and Afro-textured hair welcome.",
@@ -457,18 +582,19 @@ footer a{text-decoration:none}
       w3t: "Drinks & snacks", w3d: "Colour and perms take time: staff bring drinks, sweets and snacks while you wait.",
       w4t: "Open every day", w4d: "8:00–20:00, weekends too. Book online, confirmed on WhatsApp or Zalo.",
       p_lab: "Prices", p_h: "Services & prices", p_note: "Prices in Vietnamese dong (VND), 1 USD ≈ 26,000 VND. Perm, straightening and dye are priced by hair length, see the size chart. Tap a service to book it.",
-      p_foot: "Where a range is shown, the salon confirms the exact price after seeing your hair.",
+      p_vat: "All services at Diemle are subject to 5% VAT.", p_foot: "Where a range is shown, the salon confirms the exact price after seeing your hair.",
       size_h: "Size chart", sM: "Up to the shoulders", sL: "Past the shoulders", sXL: "Long hair",
       r_lab: "Reviews", r_all: "Read all reviews on Google",
       b_lab: "Booking", b_h: "Book your visit", b_p: "Pick a service and a time, and the salon confirms on WhatsApp or Zalo. Want to ask first? Message the salon directly.",
       f_svc: "Service", f_size: "Hair length", f_date: "Date", f_time: "Time", f_name: "Name", f_tel: "Phone / WhatsApp", f_note: "Note",
-      f_note_ph: "E.g. I'd like red colour, my hair was bleached before", f_send: "Send request", f_any: "Not sure yet, advise me at the salon",
+      f_note_ph: "E.g. I'd like red colour, my hair was bleached before; please pick me up at hotel …", f_send: "Send request", f_any: "Not sure yet, advise me at the salon",
       v_lab: "Find us", v_near: "Hải Châu district, central Da Nang", hours_t: "Opening hours", hours_v: "Daily 8:00–20:00", call_t: "Phone", map_b: "Directions",
       foot: "Hair salon in Hải Châu, Da Nang: colour, balayage, keratin, perms and cuts.", demo: "Website preview",
       m_h: "Send to the salon", m_p: "Your message is ready. Send it on WhatsApp, or on Zalo (the text is copied, just paste it). The salon will confirm the time.", m_zl: "Zalo", m_wa: "WhatsApp",
       need: "Please enter a date, your name and phone number.",
       mHi: "Hello Diemle Hair, I'd like to book:", mS: "Service", mSz: "Hair length", mD: "Date & time", mN: "Name", mC: "Contact", mNote: "Note"},
-    ko: {nav_work: "작품", g_lab: "작품", g_h: "Diemle에서 완성한 헤어", g_p: "살롱에서 시술한 고객 헤어: 염색, 발레아쥬, 하이라이트, 펌, 커트.", ba_h: "시술 전과 후", ba_p: "푸석하고 엉킨 머리를 살롱에서 복구 케어와 케라틴으로 시술한 전후 모습입니다.", bef: "시술 전", aft: "시술 후",
+    ko: {more: "더 보기", pk_meta: "무료 픽업", a_lab: "살롱 소개", a_h: "Diemle에 오신 것을 환영합니다", a_p1: "정성과 창의성, 열정으로 머리를 가꾸는 곳입니다. 모든 머리에는 저마다의 아름다움이 있기에 개성과 스타일, 모발 타입에 맞는 헤어를 상담하고 디자인합니다.", a_p2: "커트와 스타일링, 펌, 매직, 염색, 발레아쥬, 하이라이트, 비건 케라틴 케어, 붙임머리까지. 베트남에서 오셨든 세계 어디에서 오셨든 Diemle는 다낭에서 언제나 여러분을 환영합니다.", a_ph: "전화 / WhatsApp", pk_lab: "무료 픽업", pk_h: "다낭·호이안 무료 편도 픽업", pk_p: "다낭과 호이안 지역 안에서 아래 서비스를 예약한 고객께 무료 편도 픽업을 제공합니다:", pk_1: "비건 케라틴", pk_2: "펌·매직", pk_3: "염색", pk_4: "발레아쥬 & 하이라이트", pk_note: "편도만 제공되며 왕복은 아닙니다. 상담과 차량 준비를 위해 미리 예약해 주세요.", r6_lab: "Diemle를 찾는 이유", r6_h: "고객이 다시 찾는 이유", r1t: "나에게 맞는 스타일", r1d: "고객의 이야기를 듣고 얼굴형, 모발 상태, 원하는 느낌에 맞는 스타일을 제안합니다.", r2t: "모발 건강 우선", r2d: "겉모습뿐 아니라 모발 상태를 꼼꼼히 살핍니다. 특히 건조하고 손상된 모발, 시술을 여러 번 한 모발에 신경 씁니다.", r3t: "모든 모발 타입", r3d: "직모, 가는 모발부터 자연 곱슬, 4C 모발까지 각 모발에 맞는 방법을 찾습니다.", r4t: "디테일까지 섬세하게", r4d: "염색, 펌, 앞머리부터 나노 붙임머리까지 하나하나 정성껏 시술합니다.", r5t: "외국인 고객 환영", r5d: "세계 각지에서 다낭을 찾은 고객 모두가 편안하게 기억에 남는 시간을 보내도록 합니다.", r6t: "시간이 쌓은 신뢰", r6d: "많은 고객이 다시 찾고 친구와 가족에게 Diemle를 추천합니다.", q_lab: "자주 묻는 질문", q_h: "자주 묻는 질문", q1q: "영업시간은 어떻게 되나요?", q1a: "매일 8:00–20:00, 주말에도 영업합니다.", q2q: "픽업 서비스가 있나요?", q2a: "네. 비건 케라틴, 펌, 매직, 염색, 발레아쥬, 하이라이트 고객께 다낭·호이안 안에서 무료 편도 픽업을 제공합니다. 미리 예약하시고 메모란에 픽업 주소를 적어 주세요.", q3q: "자연 곱슬, 아프로, 4C 모발도 시술하나요?", q3a: "네. 직모, 가는 모발부터 자연 곱슬과 4C 모발까지 다양한 모발을 시술하며 모발에 맞는 방법을 상담해 드립니다.", q4q: "펌, 매직, 염색 가격은 어떻게 정해지나요?", q4a: "모발 길이에 따라 다릅니다: Size M 어깨 길이, Size L 어깨 아래, Size XL 긴 머리. 가격이 범위로 표시된 서비스는 모발을 본 후 정확한 가격을 안내합니다. 모든 서비스에 VAT 5%가 적용됩니다.", q5q: "원하는 스타일 사진을 가져가도 되나요?", q5a: "네. 원하는 스타일 사진을 보여 주시면 디자이너가 상담 후 사진처럼 시술해 드립니다.", q6q: "붙임머리도 하나요?", q6a: "네, 나노 붙임머리를 합니다. Zalo나 WhatsApp으로 문의하시면 상담과 견적을 안내해 드립니다.", q7q: "예약은 어떻게 하나요?", q7a: "예약 양식에서 서비스와 시간을 선택하거나 Zalo, WhatsApp +84 395 251 456으로 메시지를 보내 주세요. 살롱에서 시간을 확인해 드립니다.",
+      nav_work: "작품", g_lab: "작품", g_h: "Diemle에서 완성한 헤어", g_p: "살롱에서 시술한 고객 헤어: 염색, 발레아쥬, 하이라이트, 펌, 커트.", ba_h: "시술 전과 후", ba_p: "푸석하고 엉킨 머리를 살롱에서 복구 케어와 케라틴으로 시술한 전후 모습입니다.", bef: "시술 전", aft: "시술 후",
       nav_prices: "가격표", nav_reviews: "후기", nav_visit: "위치", book: "예약하기", book_s: "예약",
       h1a: "염색", h1b: "발레아쥬", h1c: "케라틴",
       sub: "다낭 하이쩌우의 헤어 살롱: 염색, 펌, 커트, 케라틴 케어. 곱슬머리와 아프로 헤어도 맡겨 주세요.",
@@ -478,18 +604,19 @@ footer a{text-decoration:none}
       w3t: "음료와 간식", w3d: "염색이나 펌으로 오래 기다릴 때 음료와 간식을 챙겨 드립니다.",
       w4t: "매일 영업", w4d: "8:00–20:00, 주말 포함. 온라인 예약 후 WhatsApp 또는 Zalo로 확인해 드립니다.",
       p_lab: "가격표", p_h: "서비스 & 가격", p_note: "가격은 베트남 동(VND)입니다. 1 USD ≈ 26,000 VND. 펌·매직·염색은 머리 길이별 가격이니 사이즈표를 참고하세요. 서비스를 누르면 바로 예약할 수 있습니다.",
-      p_foot: "가격이 범위로 표시된 서비스는 모발을 확인한 후 정확한 가격을 안내해 드립니다.",
+      p_vat: "Diemle의 모든 서비스에는 VAT 5%가 적용됩니다.", p_foot: "가격이 범위로 표시된 서비스는 모발을 확인한 후 정확한 가격을 안내해 드립니다.",
       size_h: "사이즈표", sM: "어깨 길이까지", sL: "어깨 아래", sXL: "긴 머리",
       r_lab: "후기", r_all: "Google에서 모든 후기 보기",
       b_lab: "예약", b_h: "헤어 예약", b_p: "서비스와 시간을 고르면 살롱이 WhatsApp 또는 Zalo로 확인해 드립니다. 먼저 문의하고 싶다면 바로 메시지를 보내세요.",
       f_svc: "서비스", f_size: "머리 길이", f_date: "날짜", f_time: "시간", f_name: "이름", f_tel: "전화 / WhatsApp", f_note: "메모",
-      f_note_ph: "예: 레드 컬러 원함, 이전에 탈색함", f_send: "예약 요청 보내기", f_any: "아직 모름, 살롱에서 상담",
+      f_note_ph: "예: 레드 컬러 원함, 이전에 탈색함 / ○○호텔에서 픽업 요청", f_send: "예약 요청 보내기", f_any: "아직 모름, 살롱에서 상담",
       v_lab: "위치", v_near: "다낭 중심, 하이쩌우 군", hours_t: "영업시간", hours_v: "매일 8:00–20:00", call_t: "전화", map_b: "길찾기",
       foot: "다낭 하이쩌우의 헤어 살롱: 염색, 발레아쥬, 케라틴, 펌, 커트.", demo: "웹사이트 미리보기",
       m_h: "살롱에 보내기", m_p: "메시지가 준비되었습니다. WhatsApp 또는 Zalo(텍스트 복사됨, 붙여넣기만 하세요)로 보내면 살롱이 시간을 확인해 드립니다.", m_zl: "Zalo", m_wa: "WhatsApp",
       need: "날짜, 이름, 전화번호를 입력해 주세요.",
       mHi: "안녕하세요 Diemle Hair, 예약하고 싶습니다:", mS: "서비스", mSz: "머리 길이", mD: "날짜/시간", mN: "이름", mC: "연락처", mNote: "메모"},
-    zh: {nav_work: "作品", g_lab: "作品", g_h: "Diemle 的作品", g_p: "顾客在店里完成的发型：染发、Balayage、挑染、烫发和剪发。", ba_h: "前后对比", ba_p: "干枯毛躁的头发，在店里做修复护理和角蛋白前后的样子。", bef: "之前", aft: "之后",
+    zh: {more: "查看更多", pk_meta: "免费接送", a_lab: "关于我们", a_h: "欢迎来到 Diemle", a_p1: "在这里，每一头秀发都被用心、创意和热情呵护。每个人的头发都有独特之美，我们根据您的个性、风格和发质为您建议并设计发型。", a_p2: "剪发造型、烫发、拉直、染发、Balayage、挑染、纯素角蛋白修护和接发。无论您来自越南还是世界任何地方，Diemle 都在岘港欢迎您。", a_ph: "电话 / WhatsApp", pk_lab: "免费接送", pk_h: "岘港和会安免费单程接送", pk_p: "在岘港和会安范围内，预约以下服务的顾客可享受免费单程接送：", pk_1: "纯素角蛋白护理", pk_2: "烫发和拉直", pk_3: "染发", pk_4: "Balayage 和挑染", pk_note: "仅限单程，不含返程。请提前预约，以便店里为您咨询并安排车辆。", r6_lab: "为什么选择 Diemle", r6_h: "为什么顾客总会回来", r1t: "按个性设计发型", r1d: "认真倾听、给出建议，选择适合您脸型、发质和需求的发型。", r2t: "重视头发健康", r2d: "不只看外观，更关注发质状况，尤其是干枯、受损和多次烫染的头发。", r3t: "适合各种发质", r3d: "从直发、细软发到天然卷和 4C 卷发，都有合适的做法。", r4t: "注重每个细节", r4d: "染色、烫发、刘海到 Nano 接发，每一步都细致认真。", r5t: "欢迎国际游客", r5d: "来自世界各地的游客来到岘港，都能在这里轻松自在，留下美好回忆。", r6t: "时间积累的信任", r6d: "很多顾客一再回来，并把 Diemle 推荐给朋友和家人。", q_lab: "常见问题", q_h: "常见问题", q1q: "营业时间是几点？", q1a: "每天 8:00–20:00，周末照常营业。", q2q: "有接送服务吗？", q2a: "有。预约纯素角蛋白、烫发、拉直、染发、Balayage 和挑染的顾客，可享受岘港和会安范围内免费单程接送。请提前预约，并在备注中写上接送地址。", q3q: "能做天然卷、非洲卷和 4C 发质吗？", q3a: "可以。从直发、细软发到天然卷和 4C 卷发都能做，店里会根据您的发质给出建议。", q4q: "烫发、拉直、染发怎么计价？", q4a: "按头发长度：Size M 齐肩，Size L 过肩，Size XL 长发。显示价格区间的服务，店家看过头发后报准确价格。所有服务均需缴纳 5% 增值税。", q5q: "可以带发型参考图吗？", q5a: "可以。带上您喜欢的发型照片，发型师会给出建议并按照片来做。", q6q: "可以接发吗？", q6a: "可以，店里做 Nano 接发。通过 Zalo 或 WhatsApp 联系店里咨询和报价。", q7q: "怎么预约？", q7a: "在预约表中选择服务和时间，或通过 Zalo、WhatsApp +84 395 251 456 联系。店里会确认时间。",
+      nav_work: "作品", g_lab: "作品", g_h: "Diemle 的作品", g_p: "顾客在店里完成的发型：染发、Balayage、挑染、烫发和剪发。", ba_h: "前后对比", ba_p: "干枯毛躁的头发，在店里做修复护理和角蛋白前后的样子。", bef: "之前", aft: "之后",
       nav_prices: "价目表", nav_reviews: "评价", nav_visit: "地址", book: "预约", book_s: "预约",
       h1a: "染发", h1b: "Balayage", h1c: "角蛋白护理",
       sub: "岘港海州郡的美发沙龙：染发、烫发、剪发和角蛋白护理。卷发、非洲卷发也可以放心交给我们。",
@@ -499,18 +626,19 @@ footer a{text-decoration:none}
       w3t: "等候有饮料点心", w3d: "染发、烫发等待时间长，店里会准备饮料、糖果和小零食。",
       w4t: "每天营业", w4d: "8:00–20:00，周末也营业。在线预约，店家通过 WhatsApp 或 Zalo 确认。",
       p_lab: "价目表", p_h: "服务与价格", p_note: "价格单位为越南盾（VND），1 美元 ≈ 26,000 越南盾。烫发、拉直、染发按头发长度计价，见尺寸表。点击服务即可预约。",
-      p_foot: "显示价格区间的服务，店家看过头发后会报准确价格。",
+      p_vat: "Diemle 所有服务均需缴纳 5% 增值税（VAT）。", p_foot: "显示价格区间的服务，店家看过头发后会报准确价格。",
       size_h: "尺寸表", sM: "齐肩及以上", sL: "过肩", sXL: "长发",
       r_lab: "评价", r_all: "在 Google 查看全部评价",
       b_lab: "预约", b_h: "预约美发", b_p: "选好服务和时间，店家会通过 WhatsApp 或 Zalo 确认。想先咨询也可以直接发消息。",
       f_svc: "服务", f_size: "头发长度", f_date: "日期", f_time: "时间", f_name: "姓名", f_tel: "电话 / WhatsApp", f_note: "备注",
-      f_note_ph: "例如：想染红色，以前漂过", f_send: "发送预约", f_any: "还没决定，到店咨询",
+      f_note_ph: "例如：想染红色，以前漂过；请到 … 酒店接我", f_send: "发送预约", f_any: "还没决定，到店咨询",
       v_lab: "地址", v_near: "岘港市中心，海州郡", hours_t: "营业时间", hours_v: "每天 8:00–20:00", call_t: "电话", map_b: "导航",
       foot: "岘港海州郡的美发沙龙：染发、Balayage、角蛋白、烫发和剪发。", demo: "网站预览",
       m_h: "发送给店家", m_p: "消息已准备好。通过 WhatsApp 或 Zalo（文字已复制，粘贴即可）发送，店家会确认时间。", m_zl: "Zalo", m_wa: "WhatsApp",
       need: "请填写日期、姓名和电话。",
       mHi: "您好 Diemle Hair，我想预约：", mS: "服务", mSz: "头发长度", mD: "日期时间", mN: "姓名", mC: "联系方式", mNote: "备注"},
-    ru: {nav_work: "Работы", g_lab: "Работы", g_h: "Сделано в Diemle", g_p: "Волосы гостей, сделанные в салоне: окрашивание, балаяж, мелирование, завивка и стрижки.", ba_h: "До и после", ba_p: "Сухие, спутанные волосы до и после восстановления и кератина в салоне.", bef: "До", aft: "После",
+    ru: {more: "Показать ещё", pk_meta: "Бесплатный трансфер", a_lab: "О салоне", a_h: "Добро пожаловать в Diemle", a_p1: "Здесь о волосах заботятся с вниманием, фантазией и любовью к делу. У каждого свои волосы и своя красота, поэтому салон советует и подбирает образ под ваш характер, стиль и тип волос.", a_p2: "Стрижки и укладки, завивка, выпрямление, окрашивание, балаяж, мелирование, восстановление веганским кератином и наращивание. Откуда бы вы ни приехали, Diemle ждёт вас в Дананге.", a_ph: "Телефон / WhatsApp", pk_lab: "Бесплатный трансфер", pk_h: "Трансфер в одну сторону: Дананг и Хойан", pk_p: "Diemle бесплатно привезёт вас в одну сторону в пределах Дананга и Хойана, если вы записаны на:", pk_1: "Веганский кератин", pk_2: "Завивку или выпрямление", pk_3: "Окрашивание", pk_4: "Балаяж и мелирование", pk_note: "Только в одну сторону, не туда и обратно. Запишитесь заранее, чтобы салон успел всё обсудить и найти машину.", r6_lab: "Почему Diemle", r6_h: "Почему гости возвращаются", r1t: "Стрижка под вас", r1d: "Мастера слушают, советуют и подбирают форму под лицо, тип волос и ваши пожелания.", r2t: "Сначала здоровье волос", r2d: "Важна не только картинка: салон следит за состоянием волос, особенно сухих, повреждённых и после частой химии.", r3t: "Любой тип волос", r3d: "Прямые и тонкие, естественные кудри и волосы 4C: для каждых есть свой подход.", r4t: "Внимание к мелочам", r4d: "Цвет, завивка, чёлка и наращивание Nano делаются тщательно и аккуратно.", r5t: "Рады иностранным гостям", r5d: "В Дананг приезжают со всего мира, и каждому гостю здесь спокойно и приятно.", r6t: "Доверие со временем", r6d: "Многие возвращаются и советуют Diemle друзьям и близким.", q_lab: "Вопросы", q_h: "Частые вопросы", q1q: "Когда вы работаете?", q1a: "Каждый день с 8:00 до 20:00, в выходные тоже.", q2q: "Есть ли трансфер?", q2a: "Да. Бесплатно в одну сторону по Данангу и Хойану для веганского кератина, завивки, выпрямления, окрашивания, балаяжа и мелирования. Запишитесь заранее и укажите адрес в примечании.", q3q: "Работаете с кудрявыми, афро и 4C волосами?", q3a: "Да. Салон работает с разными волосами, от прямых и тонких до естественных кудрей и 4C, и подскажет, что подойдёт вашим.", q4q: "Как считается цена завивки, выпрямления и окрашивания?", q4a: "По длине волос: Size M до плеч, Size L ниже плеч, Size XL длинные. Где указан диапазон, точную цену назовут в салоне, посмотрев волосы. На все услуги начисляется НДС 5%.", q5q: "Можно прийти с фото желаемой стрижки?", q5a: "Да. Покажите фото, мастер посоветует и сделает так же.", q6q: "Делаете наращивание?", q6a: "Да, наращивание Nano. Напишите салону в Zalo или WhatsApp, подскажут и назовут цену.", q7q: "Как записаться?", q7a: "Выберите услугу и время в форме записи или напишите в Zalo или WhatsApp +84 395 251 456. Салон подтвердит время.",
+      nav_work: "Работы", g_lab: "Работы", g_h: "Сделано в Diemle", g_p: "Волосы гостей, сделанные в салоне: окрашивание, балаяж, мелирование, завивка и стрижки.", ba_h: "До и после", ba_p: "Сухие, спутанные волосы до и после восстановления и кератина в салоне.", bef: "До", aft: "После",
       nav_prices: "Цены", nav_reviews: "Отзывы", nav_visit: "Адрес", book: "Записаться", book_s: "Запись",
       h1a: "Цвет", h1b: "Балаяж", h1c: "Кератин",
       sub: "Салон в районе Хайчау, Дананг: окрашивание, завивка, стрижки и кератин. Работают и с кудрявыми, афро-волосами.",
@@ -520,12 +648,12 @@ footer a{text-decoration:none}
       w3t: "Напитки и сладости", w3d: "Пока идёт окрашивание или завивка, гостям приносят напитки, сладости и перекус.",
       w4t: "Каждый день", w4d: "8:00–20:00, без выходных. Запись онлайн, подтверждение в WhatsApp или Zalo.",
       p_lab: "Цены", p_h: "Услуги и цены", p_note: "Цены во вьетнамских донгах (VND), 1 $ ≈ 26 000 VND. Завивка, выпрямление и окрашивание зависят от длины волос, смотрите таблицу размеров. Нажмите на услугу, чтобы записаться.",
-      p_foot: "Где указан диапазон, точную цену назовут в салоне, посмотрев волосы.",
+      p_vat: "На все услуги Diemle начисляется НДС (VAT) 5%.", p_foot: "Где указан диапазон, точную цену назовут в салоне, посмотрев волосы.",
       size_h: "Таблица размеров", sM: "До плеч", sL: "Ниже плеч", sXL: "Длинные",
       r_lab: "Отзывы", r_all: "Все отзывы в Google",
       b_lab: "Запись", b_h: "Записаться в салон", b_p: "Выберите услугу и время, салон подтвердит в WhatsApp или Zalo. Хотите сначала спросить? Напишите напрямую.",
       f_svc: "Услуга", f_size: "Длина волос", f_date: "Дата", f_time: "Время", f_name: "Имя", f_tel: "Телефон / WhatsApp", f_note: "Комментарий",
-      f_note_ph: "Например: хочу красный цвет, волосы раньше осветляла", f_send: "Отправить заявку", f_any: "Пока не знаю, посоветуйте в салоне",
+      f_note_ph: "Например: хочу красный цвет, волосы раньше осветляла; заберите из отеля …", f_send: "Отправить заявку", f_any: "Пока не знаю, посоветуйте в салоне",
       v_lab: "Адрес", v_near: "Район Хайчау, центр Дананга", hours_t: "Часы работы", hours_v: "Каждый день 8:00–20:00", call_t: "Телефон", map_b: "Маршрут",
       foot: "Салон в Хайчау, Дананг: окрашивание, балаяж, кератин, завивка и стрижки.", demo: "Предпросмотр сайта",
       m_h: "Отправить в салон", m_p: "Сообщение готово. Отправьте его в WhatsApp или в Zalo (текст скопирован, просто вставьте). Салон подтвердит время.", m_zl: "Zalo", m_wa: "WhatsApp",
@@ -619,6 +747,7 @@ footer a{text-decoration:none}
     if ($("#f-note").value.trim()) lines.push("• " + t("mNote", L) + ": " + $("#f-note").value.trim());
     return lines.join("\n");
   }
+  $("#ba-more").addEventListener("click", function () { $(".ba").classList.add("open"); });
   $("#f-svc").addEventListener("change", sizeVis);
   $("#bform").addEventListener("submit", function (e) {
     e.preventDefault();
