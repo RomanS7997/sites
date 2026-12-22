@@ -76,7 +76,7 @@ h2{font-family:var(--f-d);font-weight:800;font-size:clamp(32px,4.6vw,56px);line-
 .pics{position:relative;padding:0 0 64px 72px}
 .pics .big{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%;border-radius:var(--r)}
 .pics .small{position:absolute;left:0;bottom:0;width:42%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:var(--r);border:8px solid var(--cream)}
-.pics .tag{position:absolute;right:16px;top:16px;background:var(--cream);font-family:var(--f-d);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 12px;border-radius:var(--r);display:flex;align-items:center;gap:6px}
+.pics .tag{position:absolute;right:16px;bottom:80px;background:var(--cream);font-family:var(--f-d);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 12px;border-radius:var(--r);display:flex;align-items:center;gap:6px}
 .pics .tag .ms{font-size:16px;font-variation-settings:'FILL' 1}
 /* why */
 .why{padding:0 0 32px}
@@ -86,6 +86,26 @@ h2{font-family:var(--f-d);font-weight:800;font-size:clamp(32px,4.6vw,56px);line-
 .why .ms{font-size:24px;margin-bottom:12px;color:var(--wine)}
 .why b{display:block;font-weight:600;font-size:16px;margin-bottom:4px}
 .why p{font-size:14px;color:var(--mut);line-height:1.5}
+/* work */
+.work{padding-top:64px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gal figure{aspect-ratio:3/4;overflow:hidden;border-radius:var(--r);background:var(--paper)}
+.gal img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform .6s ease}
+.gal figure:hover img{transform:scale(1.03)}
+.ba-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin:72px 0 24px;padding-top:24px;border-top:2px solid var(--ink)}
+.ba-head h3{font-family:var(--f-d);font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.05;letter-spacing:-.01em;text-transform:uppercase}
+:lang(ko) .ba-head h3,:lang(zh) .ba-head h3{letter-spacing:0;line-height:1.2}
+.ba-head p{color:var(--mut);font-size:15px;max-width:44ch}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ba figure{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:var(--r);background:var(--paper)}
+.ba img{width:100%;height:100%;object-fit:cover}
+.ba span{position:absolute;bottom:12px;background:var(--cream);font-family:var(--f-d);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;border-radius:var(--r)}
+:lang(ko) .ba span,:lang(zh) .ba span{letter-spacing:.04em}
+.ba .b{left:12px}.ba .a{left:calc(50% + 12px);background:var(--ink);color:var(--cream)}
+/* salon photos */
+.salon{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-bottom:24px}
+.salon img{width:100%;height:340px;object-fit:cover;border-radius:var(--r)}
+.salon .s2{object-position:50% 30%}
 /* prices */
 .prices{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .phead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
@@ -183,6 +203,7 @@ footer a{text-decoration:none}
  .hero{padding:100px 0 48px}
  .hero .wrap,.book .wrap,.visit .wrap,.rgrid{grid-template-columns:1fr;gap:40px}
  .pics{order:-1;padding:0 0 48px 48px}
+ .pics .tag{bottom:64px}
  .cols{grid-template-columns:1fr}
  .col+.col{margin-top:48px}
  .why ul{grid-template-columns:1fr 1fr}
@@ -190,6 +211,11 @@ footer a{text-decoration:none}
  .why li+li{padding-left:0;border-left:0}
  .why li:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
  .why li:nth-child(n+3){border-top:1px solid var(--line)}
+ .gal{grid-template-columns:repeat(3,1fr)}
+ .gal figure:nth-child(n+7){display:none}
+ .salon{grid-template-columns:1fr 1fr;margin-bottom:0}
+ .salon .s1{grid-column:1/-1;height:280px}
+ .salon .s2,.salon .s3{height:220px}
 }
 @media (max-width:640px){
  .wrap{padding:0 16px}
@@ -203,11 +229,19 @@ footer a{text-decoration:none}
  .hero .sub{font-size:16.5px}
  .cta .btn{flex:1 1 100%}
  .pics{padding:0 0 40px 32px}
+ .pics .tag{bottom:52px;right:12px}
  .why ul{grid-template-columns:1fr}
  .why li,.why li:nth-child(even){padding:16px 0;border-left:0;display:grid;grid-template-columns:32px 1fr;gap:0 8px}
  .why li .ms{margin:0}
  .why li+li{border-top:1px solid var(--line)}
  .revs{grid-template-columns:1fr}
+ .gal{grid-template-columns:1fr 1fr;gap:8px}
+ .gal figure:nth-child(n+7){display:block}
+ .ba{grid-template-columns:1fr;gap:12px}
+ .ba-head{margin-top:48px}
+ .salon{gap:8px}
+ .salon .s1{height:200px}
+ .salon .s2,.salon .s3{height:170px}
  .score b{font-size:64px}
  form.card{grid-template-columns:1fr;padding:20px}
  .sizes{gap:8px;padding:16px 8px 12px}
@@ -220,7 +254,7 @@ footer a{text-decoration:none}
 <body>
 <header class="hd" id="hd"><div class="wrap">
   <a class="logo" href="#top" aria-label="Diemle Hair"><b>DIEMLE HAIR</b><small>Hair salon · Đà Nẵng</small></a>
-  <nav class="nav"><a href="#prices" data-t="nav_prices">Bảng giá</a><a href="#reviews" data-t="nav_reviews">Đánh giá</a><a href="#visit" data-t="nav_visit">Địa chỉ</a></nav>
+  <nav class="nav"><a href="#work" data-t="nav_work">Tác phẩm</a><a href="#prices" data-t="nav_prices">Bảng giá</a><a href="#reviews" data-t="nav_reviews">Đánh giá</a><a href="#visit" data-t="nav_visit">Địa chỉ</a></nav>
   <div class="lang" id="lang"><button type="button" aria-haspopup="true"><span class="ms">translate</span><span id="lang-cur">VI</span></button>
     <ul><li><button type="button" data-l="vi">Tiếng Việt</button></li><li><button type="button" data-l="en">English</button></li><li><button type="button" data-l="ko">한국어</button></li><li><button type="button" data-l="zh">中文</button></li><li><button type="button" data-l="ru">Русский</button></li></ul></div>
   <a class="btn hbook" href="#book"><span class="l" data-t="book">Đặt lịch</span><span class="s" data-t="book_s">Đặt lịch</span></a>
@@ -239,8 +273,8 @@ footer a{text-decoration:none}
     <div class="cta"><a class="btn" href="#book" data-t="book">Đặt lịch</a><a class="btn ghost" href="#prices" data-t="cta_prices">Xem bảng giá</a></div>
   </div>
   <div class="pics rv-in">
-    <img class="big" src="img/hero.jpg" alt="Màu nhuộm đỏ tại Diemle Hair" width="1000" height="1778">
-    <img class="small" src="img/curls.jpg" alt="Tóc uốn xoăn tại Diemle Hair" width="414" height="686" loading="lazy">
+    <img class="big" src="img/hero.jpg" alt="Tóc dài nhuộm highlight tại Diemle Hair Salon" width="1200" height="1600">
+    <img class="small" src="img/hero-2.jpg" alt="Balayage khói tại Diemle Hair" width="736" height="920" loading="lazy">
     <div class="tag"><span class="ms">star</span>5,0 Google</div>
   </div>
 </div></section>
@@ -251,6 +285,27 @@ footer a{text-decoration:none}
   <li><span class="ms">coffee</span><div><b data-t="w3t"></b><p data-t="w3d"></p></div></li>
   <li><span class="ms">schedule</span><div><b data-t="w4t"></b><p data-t="w4d"></p></div></li>
 </ul></div></section>
+
+<section class="work" id="work"><div class="wrap">
+  <div class="phead rv-in"><div><div class="lab" data-t="g_lab">Tác phẩm</div><h2 data-t="g_h">Tóc làm tại Diemle</h2></div><p data-t="g_p"></p></div>
+  <div class="gal rv-in">
+    <figure><img src="img/work-1.jpg" alt="Balayage nâu khói" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-2.jpg" alt="Highlight bạch kim" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-3.jpg" alt="Nhuộm đỏ rượu vang, uốn sóng" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/work-4.jpg" alt="Uốn sóng lơi nâu lạnh" width="735" height="1050" loading="lazy"></figure>
+    <figure><img src="img/work-5.jpg" alt="Cắt tóc layer dài" width="728" height="960" loading="lazy"></figure>
+    <figure><img src="img/work-6.jpg" alt="Highlight nâu mật ong" width="480" height="640" loading="lazy"></figure>
+    <figure><img src="img/work-7.jpg" alt="Balayage tóc ngang vai" width="800" height="1000" loading="lazy"></figure>
+    <figure><img src="img/work-8.jpg" alt="Highlight khói tại Diemle Hair Salon" width="800" height="1067" loading="lazy"></figure>
+  </div>
+  <div class="ba-head rv-in"><h3 data-t="ba_h">Trước và sau</h3><p data-t="ba_p"></p></div>
+  <div class="ba rv-in">
+    <figure><img src="img/ba-1.jpg" alt="Tóc vàng xơ trước và sau khi phục hồi" width="1080" height="1080" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-2.jpg" alt="Tóc uốn hư trước và sau khi duỗi phục hồi" width="1200" height="1200" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-3.jpg" alt="Tóc xoăn rối trước và sau keratin, nhuộm nâu lạnh" width="1200" height="1168" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-4.jpg" alt="Tóc uốn khô trước và sau khi duỗi keratin" width="1199" height="1150" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+  </div>
+</div></section>
 
 <section class="prices" id="prices"><div class="wrap">
   <div class="phead rv-in"><div><div class="lab" data-t="p_lab">Bảng giá</div><h2 data-t="p_h">Dịch vụ & giá</h2></div><p data-t="p_note"></p></div>
@@ -292,6 +347,11 @@ footer a{text-decoration:none}
 </div></section>
 
 <section class="visit" id="visit"><div class="wrap">
+  <div class="salon rv-in">
+    <img class="s1" src="img/salon-1.jpg" alt="Không gian Diemle Hair Salon" width="1600" height="768" loading="lazy">
+    <img class="s2" src="img/salon-2.jpg" alt="Quầy lễ tân Diemle Hair Salon" width="900" height="1200" loading="lazy">
+    <img class="s3" src="img/salon-3.jpg" alt="Sản phẩm chăm sóc tóc K18 tại tiệm" width="1200" height="675" loading="lazy">
+  </div>
   <iframe class="map rv-in" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=16.0666302,108.2161549&amp;z=17&amp;output=embed"></iframe>
   <div class="rv-in">
     <div class="lab" data-t="v_lab">Địa chỉ</div>
@@ -366,7 +426,8 @@ footer a{text-decoration:none}
     ["Just had the best perm today. The staff kept checking whether I needed a drink or food… I’m absolutely impressed with how the hippie perm turned out.", "G"]
   ];
   var T = {
-    vi: {nav_prices: "Bảng giá", nav_reviews: "Đánh giá", nav_visit: "Địa chỉ", book: "Đặt lịch", book_s: "Đặt lịch",
+    vi: {nav_work: "Tác phẩm", g_lab: "Tác phẩm", g_h: "Tóc làm tại Diemle", g_p: "Tóc khách làm tại tiệm: nhuộm, balayage, highlight, uốn và cắt.", ba_h: "Trước và sau", ba_p: "Tóc khô xơ, xoăn rối trước và sau khi phục hồi, duỗi keratin tại tiệm.", bef: "Trước", aft: "Sau",
+      nav_prices: "Bảng giá", nav_reviews: "Đánh giá", nav_visit: "Địa chỉ", book: "Đặt lịch", book_s: "Đặt lịch",
       h1a: "Nhuộm", h1b: "Balayage", h1c: "Keratin",
       sub: "Salon tóc ở Hải Châu, Đà Nẵng: nhuộm màu, uốn, cắt và phục hồi keratin. Nhận cả tóc xoăn, tóc Afro.",
       rev_n: "99 đánh giá Google", open: "Đang mở cửa", until: "đến 20:00", closed: "Đã đóng cửa", opens: "mở lúc 8:00", cta_prices: "Xem bảng giá",
@@ -386,7 +447,8 @@ footer a{text-decoration:none}
       m_h: "Gửi cho tiệm", m_p: "Tin nhắn đã soạn sẵn. Gửi qua Zalo (đã sao chép, chỉ cần dán) hoặc WhatsApp, tiệm sẽ xác nhận giờ.", m_zl: "Zalo", m_wa: "WhatsApp",
       need: "Vui lòng nhập ngày, tên và số điện thoại.",
       mHi: "Xin chào Diemle Hair, tôi muốn đặt lịch:", mS: "Dịch vụ", mSz: "Độ dài tóc", mD: "Ngày giờ", mN: "Tên", mC: "Liên hệ", mNote: "Ghi chú"},
-    en: {nav_prices: "Prices", nav_reviews: "Reviews", nav_visit: "Find us", book: "Book now", book_s: "Book",
+    en: {nav_work: "Our work", g_lab: "Our work", g_h: "Done at Diemle", g_p: "Guests' hair done at the salon: colour, balayage, highlights, perms and cuts.", ba_h: "Before and after", ba_p: "Dry, frizzy hair before and after recovery treatment and keratin at the salon.", bef: "Before", aft: "After",
+      nav_prices: "Prices", nav_reviews: "Reviews", nav_visit: "Find us", book: "Book now", book_s: "Book",
       h1a: "Colour", h1b: "Balayage", h1c: "Keratin",
       sub: "Hair salon in Hải Châu, Da Nang: colour, perms, cuts and keratin. Curly and Afro-textured hair welcome.",
       rev_n: "99 Google reviews", open: "Open now", until: "until 20:00", closed: "Closed now", opens: "opens at 8:00", cta_prices: "See prices",
@@ -406,7 +468,8 @@ footer a{text-decoration:none}
       m_h: "Send to the salon", m_p: "Your message is ready. Send it on WhatsApp, or on Zalo (the text is copied, just paste it). The salon will confirm the time.", m_zl: "Zalo", m_wa: "WhatsApp",
       need: "Please enter a date, your name and phone number.",
       mHi: "Hello Diemle Hair, I'd like to book:", mS: "Service", mSz: "Hair length", mD: "Date & time", mN: "Name", mC: "Contact", mNote: "Note"},
-    ko: {nav_prices: "가격표", nav_reviews: "후기", nav_visit: "위치", book: "예약하기", book_s: "예약",
+    ko: {nav_work: "작품", g_lab: "작품", g_h: "Diemle에서 완성한 헤어", g_p: "살롱에서 시술한 고객 헤어: 염색, 발레아쥬, 하이라이트, 펌, 커트.", ba_h: "시술 전과 후", ba_p: "푸석하고 엉킨 머리를 살롱에서 복구 케어와 케라틴으로 시술한 전후 모습입니다.", bef: "시술 전", aft: "시술 후",
+      nav_prices: "가격표", nav_reviews: "후기", nav_visit: "위치", book: "예약하기", book_s: "예약",
       h1a: "염색", h1b: "발레아쥬", h1c: "케라틴",
       sub: "다낭 하이쩌우의 헤어 살롱: 염색, 펌, 커트, 케라틴 케어. 곱슬머리와 아프로 헤어도 맡겨 주세요.",
       rev_n: "Google 리뷰 99개", open: "영업 중", until: "20:00까지", closed: "영업 종료", opens: "8:00 오픈", cta_prices: "가격 보기",
@@ -426,7 +489,8 @@ footer a{text-decoration:none}
       m_h: "살롱에 보내기", m_p: "메시지가 준비되었습니다. WhatsApp 또는 Zalo(텍스트 복사됨, 붙여넣기만 하세요)로 보내면 살롱이 시간을 확인해 드립니다.", m_zl: "Zalo", m_wa: "WhatsApp",
       need: "날짜, 이름, 전화번호를 입력해 주세요.",
       mHi: "안녕하세요 Diemle Hair, 예약하고 싶습니다:", mS: "서비스", mSz: "머리 길이", mD: "날짜/시간", mN: "이름", mC: "연락처", mNote: "메모"},
-    zh: {nav_prices: "价目表", nav_reviews: "评价", nav_visit: "地址", book: "预约", book_s: "预约",
+    zh: {nav_work: "作品", g_lab: "作品", g_h: "Diemle 的作品", g_p: "顾客在店里完成的发型：染发、Balayage、挑染、烫发和剪发。", ba_h: "前后对比", ba_p: "干枯毛躁的头发，在店里做修复护理和角蛋白前后的样子。", bef: "之前", aft: "之后",
+      nav_prices: "价目表", nav_reviews: "评价", nav_visit: "地址", book: "预约", book_s: "预约",
       h1a: "染发", h1b: "Balayage", h1c: "角蛋白护理",
       sub: "岘港海州郡的美发沙龙：染发、烫发、剪发和角蛋白护理。卷发、非洲卷发也可以放心交给我们。",
       rev_n: "99 条 Google 评价", open: "营业中", until: "至 20:00", closed: "已打烊", opens: "8:00 开门", cta_prices: "查看价格",
@@ -446,7 +510,8 @@ footer a{text-decoration:none}
       m_h: "发送给店家", m_p: "消息已准备好。通过 WhatsApp 或 Zalo（文字已复制，粘贴即可）发送，店家会确认时间。", m_zl: "Zalo", m_wa: "WhatsApp",
       need: "请填写日期、姓名和电话。",
       mHi: "您好 Diemle Hair，我想预约：", mS: "服务", mSz: "头发长度", mD: "日期时间", mN: "姓名", mC: "联系方式", mNote: "备注"},
-    ru: {nav_prices: "Цены", nav_reviews: "Отзывы", nav_visit: "Адрес", book: "Записаться", book_s: "Запись",
+    ru: {nav_work: "Работы", g_lab: "Работы", g_h: "Сделано в Diemle", g_p: "Волосы гостей, сделанные в салоне: окрашивание, балаяж, мелирование, завивка и стрижки.", ba_h: "До и после", ba_p: "Сухие, спутанные волосы до и после восстановления и кератина в салоне.", bef: "До", aft: "После",
+      nav_prices: "Цены", nav_reviews: "Отзывы", nav_visit: "Адрес", book: "Записаться", book_s: "Запись",
       h1a: "Цвет", h1b: "Балаяж", h1c: "Кератин",
       sub: "Салон в районе Хайчау, Дананг: окрашивание, завивка, стрижки и кератин. Работают и с кудрявыми, афро-волосами.",
       rev_n: "99 отзывов в Google", open: "Открыто", until: "до 20:00", closed: "Закрыто", opens: "откроется в 8:00", cta_prices: "Смотреть цены",
