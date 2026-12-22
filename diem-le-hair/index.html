@@ -96,12 +96,12 @@ h2{font-family:var(--f-d);font-weight:800;font-size:clamp(32px,4.6vw,56px);line-
 .ba-head h3{font-family:var(--f-d);font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.05;letter-spacing:-.01em;text-transform:uppercase}
 :lang(ko) .ba-head h3,:lang(zh) .ba-head h3{letter-spacing:0;line-height:1.2}
 .ba-head p{color:var(--mut);font-size:15px;max-width:44ch}
-.ba{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ba{columns:3;column-gap:16px}
 .ba-more,.gal-more{display:flex;margin:24px auto 0}
-.gal:not(.open) figure:nth-child(n+13),.ba:not(.open) figure:nth-child(n+10){display:none}
+.gal:not(.open) figure:nth-child(n+13),.ba:not(.open) figure:nth-child(n+13){display:none}
 .gal.open + .gal-more,.ba.open + .ba-more{display:none}
-.ba figure{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:var(--r);background:var(--paper)}
-.ba img{width:100%;height:100%;object-fit:cover}
+.ba figure{position:relative;overflow:hidden;border-radius:var(--r);background:var(--paper);break-inside:avoid;margin:0 0 16px}
+.ba img{display:block;width:100%;height:auto}
 .ba span{position:absolute;bottom:12px;background:var(--cream);font-family:var(--f-d);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;border-radius:var(--r)}
 :lang(ko) .ba span,:lang(zh) .ba span{letter-spacing:.04em}
 .ba .b{left:12px}.ba .a{left:calc(50% + 12px);background:var(--ink);color:var(--cream)}
@@ -265,7 +265,7 @@ footer a{text-decoration:none}
  .why li:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
  .why li:nth-child(n+3){border-top:1px solid var(--line)}
  .gal{grid-template-columns:repeat(3,1fr)}
- .ba{grid-template-columns:1fr 1fr}
+ .ba{columns:2}
  .ba:not(.open) figure:nth-child(n+9){display:none}
  .salon{grid-template-columns:1fr;margin-bottom:0}
  .salon .s1,.salon .s3{height:240px}
@@ -292,8 +292,11 @@ footer a{text-decoration:none}
  .why li+li{border-top:1px solid var(--line)}
  .revs{grid-template-columns:1fr}
  .gal{grid-template-columns:1fr 1fr;gap:8px}
- .ba{grid-template-columns:1fr;gap:12px}
- .ba:not(.open) figure:nth-child(n+5){display:none}
+ .ba{columns:2;column-gap:8px}
+ .ba figure{margin-bottom:8px}
+ .ba span{font-size:10px;padding:5px 7px;bottom:8px;letter-spacing:.08em}
+ .ba .b{left:8px}.ba .a{left:calc(50% + 8px)}
+ .ba:not(.open) figure:nth-child(n+7){display:none}
  .ba-more,.gal-more{display:flex;width:100%;margin-top:12px}
  .gal:not(.open) figure:nth-child(n+9){display:none}
  .ba.open + .ba-more{display:none}
@@ -441,6 +444,42 @@ footer a{text-decoration:none}
   <button class="btn ghost gal-more" type="button" id="gal-more" data-t="more">Xem thêm</button>
   <div class="ba-head rv-in"><h3 data-t="ba_h">Trước và sau</h3><p data-t="ba_p"></p></div>
   <div class="ba rv-in">
+    <figure><img src="img/ba-19.jpg" alt="Tóc xoăn rối trước và sau khi cắt layer, tạo sóng" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-20.jpg" alt="Tháo tóc tết, duỗi và uốn sóng tóc đen" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-21.jpg" alt="Tóc xoăn xù trước và sau khi duỗi, cắt layer" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-22.jpg" alt="Khách trước và sau khi làm tóc tại Diemle Hair Salon" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-23.jpg" alt="Tóc xù trước và sau khi duỗi, cắt ngang vai" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-24.jpg" alt="Tóc dài thẳng trước và sau khi cắt layer có mái" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-25.jpg" alt="Tóc khô trước và sau khi phục hồi, tạo sóng" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-26.jpg" alt="Khách trước và sau khi làm tóc tại Diemle Hair Salon" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-27.jpg" alt="Tóc ngắn trước và sau khi nối tóc đen dài" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-28.jpg" alt="Highlight trước và sau khi làm lại màu" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-29.jpg" alt="Tóc xoăn trước và sau khi duỗi, nhuộm tím" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-30.jpg" alt="Tóc ngắn trước và sau khi nối tóc dài uốn sóng" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-31.jpg" alt="Tóc ngang vai trước và sau khi cắt, tạo kiểu" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-32.jpg" alt="Tóc xoăn trước và sau khi duỗi keratin" width="800" height="1416" loading="lazy"></figure>
+    <figure><img src="img/ba-33.jpg" alt="Tóc xơ trước và sau khi phục hồi, nhuộm ombre" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-34.jpg" alt="Tóc xoăn khô trước và sau khi duỗi keratin" width="800" height="800" loading="lazy"></figure>
+    <figure><img src="img/ba-35.jpg" alt="Tóc nhuộm cũ trước và sau khi nhuộm đen, uốn sóng" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/ba-36.jpg" alt="Cắt tóc bob ngang cằm" width="720" height="960" loading="lazy"></figure>
+    <figure><img src="img/ba-37.jpg" alt="Trước và sau khi cắt layer, uốn sóng" width="800" height="800" loading="lazy"></figure>
+    <figure><img src="img/ba-38.jpg" alt="Trước và sau khi cắt layer có mái" width="800" height="800" loading="lazy"></figure>
+    <figure><img src="img/ba-39.jpg" alt="Trước và sau khi tạo kiểu tóc ngang vai" width="800" height="600" loading="lazy"></figure>
+    <figure><img src="img/ba-40.jpg" alt="Tóc vàng xơ trước và sau khi nhuộm bạch kim" width="800" height="800" loading="lazy"></figure>
+    <figure><img src="img/ba-41.jpg" alt="Che tóc bạc bằng highlight" width="736" height="946" loading="lazy"></figure>
+    <figure><img src="img/ba-42.jpg" alt="Uốn sóng tóc nâu khói" width="800" height="772" loading="lazy"></figure>
+    <figure><img src="img/ba-11.jpg" alt="Tóc xoăn rối trước và sau khi duỗi keratin" width="1000" height="1000" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-43.jpg" alt="Cắt tóc pixie ngắn" width="800" height="1072" loading="lazy"></figure>
+    <figure><img src="img/ba-44.jpg" alt="Highlight khói tóc ngắn" width="740" height="731" loading="lazy"></figure>
+    <figure><img src="img/ba-45.jpg" alt="Balayage vàng uốn sóng" width="800" height="1000" loading="lazy"></figure>
+    <figure><img src="img/ba-46.jpg" alt="Nhuộm cam đồng, cắt layer có mái" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-47.jpg" alt="Nhuộm đỏ rượu vang, cắt layer" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/ba-48.jpg" alt="Uốn sóng layer nâu đen" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/ba-49.jpg" alt="Cắt tóc ngang vai nâu" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-50.jpg" alt="Duỗi thẳng tóc đen dài" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-51.jpg" alt="Nhuộm nâu tóc dài" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-52.jpg" alt="Nhuộm nâu tóc ngang vai" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/ba-53.jpg" alt="Khách nam trước khi làm tóc" width="800" height="1422" loading="lazy"></figure>
     <figure><img src="img/ba-1.jpg" alt="Tóc vàng xơ trước và sau khi phục hồi" width="1080" height="1080" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
     <figure><img src="img/ba-2.jpg" alt="Tóc uốn hư trước và sau khi duỗi phục hồi" width="1200" height="1200" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
     <figure><img src="img/ba-3.jpg" alt="Tóc xoăn rối trước và sau keratin, nhuộm nâu lạnh" width="1200" height="1168" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
@@ -451,7 +490,6 @@ footer a{text-decoration:none}
     <figure><img src="img/ba-8.jpg" alt="Tóc uốn xoăn trước và sau khi duỗi, nhuộm xám khói" width="1080" height="1080" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
     <figure><img src="img/ba-9.jpg" alt="Tóc xoăn khô trước và sau khi duỗi phục hồi" width="1073" height="1001" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
     <figure><img src="img/ba-10.jpg" alt="Tóc đen khô trước và sau khi phục hồi bóng mượt" width="1000" height="1000" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
-    <figure><img src="img/ba-11.jpg" alt="Tóc xoăn rối trước và sau khi duỗi keratin" width="1000" height="1000" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
     <figure><img src="img/ba-12.jpg" alt="Tóc uốn hư trước và sau khi duỗi phục hồi" width="1000" height="1000" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
     <figure><img src="img/ba-13.jpg" alt="Tóc xoăn xù trước và sau khi duỗi, nhuộm nâu" width="564" height="564" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
     <figure><img src="img/ba-14.jpg" alt="Tóc xoăn tự nhiên trước và sau khi duỗi keratin" width="1000" height="1000" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
