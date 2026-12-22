@@ -97,7 +97,9 @@ h2{font-family:var(--f-d);font-weight:800;font-size:clamp(32px,4.6vw,56px);line-
 :lang(ko) .ba-head h3,:lang(zh) .ba-head h3{letter-spacing:0;line-height:1.2}
 .ba-head p{color:var(--mut);font-size:15px;max-width:44ch}
 .ba{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.ba-more{display:none}
+.ba-more,.gal-more{display:flex;margin:24px auto 0}
+.gal:not(.open) figure:nth-child(n+13),.ba:not(.open) figure:nth-child(n+10){display:none}
+.gal.open + .gal-more,.ba.open + .ba-more{display:none}
 .ba figure{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:var(--r);background:var(--paper)}
 .ba img{width:100%;height:100%;object-fit:cover}
 .ba span{position:absolute;bottom:12px;background:var(--cream);font-family:var(--f-d);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;border-radius:var(--r)}
@@ -264,7 +266,7 @@ footer a{text-decoration:none}
  .why li:nth-child(n+3){border-top:1px solid var(--line)}
  .gal{grid-template-columns:repeat(3,1fr)}
  .ba{grid-template-columns:1fr 1fr}
- .ba figure:nth-child(9){display:none}
+ .ba:not(.open) figure:nth-child(n+9){display:none}
  .salon{grid-template-columns:1fr;margin-bottom:0}
  .salon .s1,.salon .s3{height:240px}
  .about .wrap,.pickup .wrap,.faq .wrap{grid-template-columns:1fr;gap:40px}
@@ -291,9 +293,9 @@ footer a{text-decoration:none}
  .revs{grid-template-columns:1fr}
  .gal{grid-template-columns:1fr 1fr;gap:8px}
  .ba{grid-template-columns:1fr;gap:12px}
- .ba figure:nth-child(9){display:block}
  .ba:not(.open) figure:nth-child(n+5){display:none}
- .ba-more{display:flex;width:100%;margin-top:12px}
+ .ba-more,.gal-more{display:flex;width:100%;margin-top:12px}
+ .gal:not(.open) figure:nth-child(n+9){display:none}
  .ba.open + .ba-more{display:none}
  .ba-head{margin-top:48px}
  .salon{gap:8px}
@@ -390,19 +392,52 @@ footer a{text-decoration:none}
 <section class="work" id="work"><div class="wrap">
   <div class="phead rv-in"><div><div class="lab" data-t="g_lab">Tác phẩm</div><h2 data-t="g_h">Tóc làm tại Diemle</h2></div><p data-t="g_p"></p></div>
   <div class="gal rv-in">
+    <figure><img src="img/face-1.jpg" alt="Tóc layer uốn sóng nâu" width="800" height="1067" loading="lazy"></figure>
     <figure><img src="img/work-1.jpg" alt="Balayage nâu khói" width="800" height="1067" loading="lazy"></figure>
-    <figure><img src="img/work-2.jpg" alt="Highlight bạch kim" width="800" height="1067" loading="lazy"></figure>
-    <figure><img src="img/work-3.jpg" alt="Nhuộm đỏ rượu vang, uốn sóng" width="800" height="1422" loading="lazy"></figure>
-    <figure><img src="img/work-4.jpg" alt="Uốn sóng lơi nâu lạnh" width="735" height="1050" loading="lazy"></figure>
-    <figure><img src="img/work-5.jpg" alt="Cắt tóc layer dài" width="728" height="960" loading="lazy"></figure>
-    <figure><img src="img/work-6.jpg" alt="Highlight nâu mật ong" width="480" height="640" loading="lazy"></figure>
+    <figure><img src="img/face-2.jpg" alt="Nhuộm đỏ rượu vang tóc layer" width="800" height="1067" loading="lazy"></figure>
     <figure><img src="img/work-7.jpg" alt="Balayage tóc ngang vai" width="800" height="1000" loading="lazy"></figure>
+    <figure><img src="img/face-3.jpg" alt="Nhuộm đỏ cam uốn sóng lơi" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-2.jpg" alt="Highlight bạch kim" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/face-4.jpg" alt="Uốn cụp tóc đen dài" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-3.jpg" alt="Nhuộm đỏ rượu vang, uốn sóng" width="800" height="1422" loading="lazy"></figure>
+    <figure><img src="img/face-5.jpg" alt="Uốn sóng lơi tóc đen" width="800" height="1067" loading="lazy"></figure>
     <figure><img src="img/work-8.jpg" alt="Highlight khói tại Diemle Hair Salon" width="800" height="1067" loading="lazy"></figure>
-    <figure><img src="img/work-9.jpg" alt="Highlight nâu sáng tóc dài" width="480" height="640" loading="lazy"></figure>
+    <figure><img src="img/face-6.jpg" alt="Uốn layer nâu" width="800" height="1067" loading="lazy"></figure>
     <figure><img src="img/work-10.jpg" alt="Uốn xoăn sóng nước tóc đen" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/face-7.jpg" alt="Cắt layer uốn phồng nâu" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-4.jpg" alt="Uốn sóng lơi nâu lạnh" width="735" height="1050" loading="lazy"></figure>
+    <figure><img src="img/face-8.jpg" alt="Uốn sóng layer nâu" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-5.jpg" alt="Cắt tóc layer dài" width="728" height="960" loading="lazy"></figure>
+    <figure><img src="img/face-9.jpg" alt="Uốn xoăn bồng tóc đen" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-6.jpg" alt="Highlight nâu mật ong" width="480" height="640" loading="lazy"></figure>
+    <figure><img src="img/face-10.jpg" alt="Tóc đen thẳng dài mái thưa" width="800" height="1066" loading="lazy"></figure>
+    <figure><img src="img/work-9.jpg" alt="Highlight nâu sáng tóc dài" width="480" height="640" loading="lazy"></figure>
+    <figure><img src="img/face-11.jpg" alt="Cắt layer tóc đen dài" width="800" height="1066" loading="lazy"></figure>
     <figure><img src="img/work-11.jpg" alt="Highlight bạch kim tóc ngang vai" width="800" height="876" loading="lazy"></figure>
+    <figure><img src="img/face-12.jpg" alt="Nhuộm nâu tóc mái thưa" width="800" height="1066" loading="lazy"></figure>
     <figure><img src="img/work-12.jpg" alt="Highlight xanh dương ẩn" width="564" height="564" loading="lazy"></figure>
+    <figure><img src="img/face-13.jpg" alt="Highlight khói tóc uốn" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-13.jpg" alt="Balayage nâu khói uốn sóng lơi" width="800" height="1066" loading="lazy"></figure>
+    <figure><img src="img/face-14.jpg" alt="Cắt layer ngang vai nâu" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-14.jpg" alt="Ombre nâu sáng uốn sóng" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/face-15.jpg" alt="Uốn sóng nâu đen dài" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-15.jpg" alt="Uốn xoăn sóng nước tóc dài" width="722" height="963" loading="lazy"></figure>
+    <figure><img src="img/face-16.jpg" alt="Uốn layer nâu mái thưa" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-16.jpg" alt="Duỗi phục hồi tóc đen bóng" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/face-17.jpg" alt="Uốn sóng tóc đen dài" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-17.jpg" alt="Nhuộm đỏ cam uốn sóng" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/face-18.jpg" alt="Duỗi thẳng tóc đen dài" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-18.jpg" alt="Duỗi thẳng tóc đen" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/face-19.jpg" alt="Cắt layer dài nâu" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-19.jpg" alt="Balayage vàng sáng tóc dài" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/face-20.jpg" alt="Cắt layer tóc đen" width="800" height="1066" loading="lazy"></figure>
+    <figure><img src="img/work-20.jpg" alt="Highlight khói tóc layer ngang vai" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/face-21.jpg" alt="Cắt layer tóc đen" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/work-21.jpg" alt="Tóc nối Nano nhiều màu tại tiệm" width="800" height="1067" loading="lazy"></figure>
+    <figure><img src="img/face-22.jpg" alt="Tóc nâu thẳng mái thưa" width="800" height="1066" loading="lazy"></figure>
+    <figure><img src="img/work-22.jpg" alt="Highlight xám khói tóc thẳng" width="685" height="913" loading="lazy"></figure>
   </div>
+  <button class="btn ghost gal-more" type="button" id="gal-more" data-t="more">Xem thêm</button>
   <div class="ba-head rv-in"><h3 data-t="ba_h">Trước và sau</h3><p data-t="ba_p"></p></div>
   <div class="ba rv-in">
     <figure><img src="img/ba-1.jpg" alt="Tóc vàng xơ trước và sau khi phục hồi" width="1080" height="1080" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
@@ -414,6 +449,15 @@ footer a{text-decoration:none}
     <figure><img src="img/ba-7.jpg" alt="Tóc xoăn 4C trước và sau khi duỗi keratin" width="960" height="960" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
     <figure><img src="img/ba-8.jpg" alt="Tóc uốn xoăn trước và sau khi duỗi, nhuộm xám khói" width="1080" height="1080" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
     <figure><img src="img/ba-9.jpg" alt="Tóc xoăn khô trước và sau khi duỗi phục hồi" width="1073" height="1001" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-10.jpg" alt="Tóc đen khô trước và sau khi phục hồi bóng mượt" width="1000" height="1000" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-11.jpg" alt="Tóc xoăn rối trước và sau khi duỗi keratin" width="1000" height="1000" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-12.jpg" alt="Tóc uốn hư trước và sau khi duỗi phục hồi" width="1000" height="1000" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-13.jpg" alt="Tóc xoăn xù trước và sau khi duỗi, nhuộm nâu" width="564" height="564" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-14.jpg" alt="Tóc xoăn tự nhiên trước và sau khi duỗi keratin" width="1000" height="1000" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-15.jpg" alt="Tóc xoăn khô trước và sau khi duỗi thẳng" width="782" height="782" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-16.jpg" alt="Tóc uốn cháy trước và sau khi phục hồi, duỗi" width="1000" height="1000" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-17.jpg" alt="Tóc xoăn dài trước và sau khi duỗi keratin" width="1000" height="1000" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
+    <figure><img src="img/ba-18.jpg" alt="Tóc nâu xơ trước và sau khi duỗi phục hồi" width="749" height="749" loading="lazy"><span class="b" data-t="bef">Trước</span><span class="a" data-t="aft">Sau</span></figure>
   </div>
   <button class="btn ghost ba-more" type="button" id="ba-more" data-t="more">Xem thêm</button>
 </div></section>
@@ -775,6 +819,7 @@ footer a{text-decoration:none}
     return lines.join("\n");
   }
   $("#ba-more").addEventListener("click", function () { $(".ba").classList.add("open"); });
+  $("#gal-more").addEventListener("click", function () { $(".gal").classList.add("open"); });
   $("#f-svc").addEventListener("change", sizeVis);
   $("#bform").addEventListener("submit", function (e) {
     e.preventDefault();
