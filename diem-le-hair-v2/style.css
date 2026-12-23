@@ -16,7 +16,7 @@ h2{font-size:clamp(40px,6.6vw,104px);line-height:1.0}
 :lang(vi) h2{line-height:1.14}
 :lang(ko) h2,:lang(zh) h2{line-height:1.16;font-size:clamp(34px,5.4vw,84px)}
 section{padding:clamp(80px,11vw,176px) var(--g)}
-.lead{font-size:clamp(17px,1.35vw,21px);color:var(--mut);max-width:46ch}
+.lead{text-wrap:pretty;font-size:clamp(17px,1.35vw,21px);color:var(--mut);max-width:46ch}
 .btn{--b:var(--ink);--c:var(--white);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:2px;border:1px solid var(--b);background:var(--b);color:var(--c);font-weight:500;font-size:16px;line-height:1.2;white-space:nowrap;transition:color .45s}
 .btn::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--halo);transform:translateY(102%);transition:transform .55s var(--e)}
 .btn.line{background:transparent;color:var(--ink)}
