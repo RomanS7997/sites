@@ -70,10 +70,10 @@
   /* заголовки выходят по словам */
   if (!calm) $$("h2.rv1").forEach(function (h) { var n = 0; h.innerHTML = h.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w"><i style="transition-delay:' + (n++ * 70) + 'ms">' + w.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</i></span>"; }).join(" "); h.classList.add("wd"); });
   /* появление блоков */
-  var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold: .12, rootMargin: "0px 0px -6% 0px"});
+  var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold: .12, rootMargin: "99999px 0px -6% 0px"});
   $$(".rv1").forEach(function (e) { io.observe(e); });
   /* полностью закрытый обрезкой блок наблюдатель не видит, поэтому следим за родителем */
-  $$(".rvc").forEach(function (e) { new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { e.classList.add("in"); o.disconnect(); } }, {threshold: .12}).observe(e.parentNode); });
+  $$(".rvc").forEach(function (e) { new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { e.classList.add("in"); o.disconnect(); } }, {threshold: .12, rootMargin: "99999px 0px 0px 0px"}).observe(e.parentNode); });
   var wm = $(".wm"); if (wm) new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { wm.classList.add("in"); ob.disconnect(); } }, {threshold: .3}).observe(wm);
   /* движение от прокрутки */
   var par = $$("[data-par]"), tick = false, film = $(".film"), gal = $(".gal"), gr = $(".gr"), run = 0;
