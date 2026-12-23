@@ -16,33 +16,33 @@
   }
   /* открыто / закрыто по времени Дананга */
   (function () { var h = +new Intl.DateTimeFormat("en-GB", {hour: "2-digit", hour12: false, timeZone: "Asia/Ho_Chi_Minh"}).format(new Date()), o = h >= 8 && h < 20; $$("[data-open]").forEach(function (e) { e.innerHTML = '<i class="dot' + (o ? "" : " off") + '"></i>' + (o ? D.open : D.closed); }); })();
-  /* живые волосы */
-  var hero = $(".hero"), cv = $("#hair"), hair = null;
-  if (cv && window.Hair) {
-    var stage = $(".stage") || hero, keys = ["coil", "curl", "keratin", "ext"], first = hero.dataset.preset || "coil";
-    try {
-      hair = Hair(cv, {preset: first, still: calm, box: function (W, H) { return W < 861 ? [-W * .06, W * 1.06, -26, H * .56] : [W * .585, W * 1.07, -30, H * .92]; }});
-    } catch (e) { hair = null; }
-    if (!hair) { hd.classList.remove("hero-dark"); body.classList.add("nohair"); }
-    if (hair) {
-      new IntersectionObserver(function (en) { en[0].isIntersecting ? hair.play() : hair.stop(); }).observe(hero);
-      d.addEventListener("visibilitychange", function () { if (d.hidden) hair.stop(); else if (hero.getBoundingClientRect().bottom > 0) hair.play(); });
-      stage.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); hair.point(e.clientX - r.left, e.clientY - r.top, true); }, {passive: true});
-      ["pointerleave", "pointerup", "pointercancel"].forEach(function (n) { stage.addEventListener(n, function (e) { if (n === "pointerleave" || e.pointerType !== "mouse") hair.point(0, 0, false); }); });
-    }
-    var tex = $(".tex"), btn = $$(".tex button"), med = $$(".card>*"), cur = 0, tm;
-    var show = function (i, auto) {
-      if (i !== cur) { med.forEach(function (m, k) { m.classList.toggle("was", k === cur); m.classList.remove("on"); if (k !== i && k !== cur) m.classList.remove("was"); }); void hero.offsetWidth; med[i].classList.remove("was"); med[i].classList.add("on"); }
-      cur = i; btn.forEach(function (b, k) { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", k === i); });
-      med.forEach(function (m, k) { if (m.play) { if (k === i && !calm) { m.play().catch(function () {}); } else m.pause(); } });
-      if (hair) hair.set(keys[i]);
-      clearTimeout(tm); tex.classList.toggle("auto", !!auto);
-      if (auto && !calm) tm = setTimeout(function () { show((cur + 1) % 4, true); }, 6000);
-    };
-    if (btn.length) { btn.forEach(function (b, i) { b.addEventListener("click", function () { show(i, false); }); }); show(0, true); }
-    else med.forEach(function (m) { if (m.play && !calm) m.play().catch(function () {}); });
+  /* живые фото: волосы на снимке шевелятся */
+  var small = innerWidth < 861;
+  function liveOn(box) {
+    var cv = $("canvas", box), h = null;
+    try { h = window.LiveHair && LiveHair(cv, {still: calm, shots: JSON.parse(box.dataset.live).map(function (s) { return {src: D.media + "live-" + s.k + (small ? "-m" : "") + ".webp", mask: D.media + "mask-" + s.k + ".webp", f: s.f, fm: s.fm}; })}); } catch (e) { h = null; }
+    if (!h) return null;
+    var vis = false; new IntersectionObserver(function (en) { vis = en[0].isIntersecting; vis && !d.hidden ? h.play() : h.stop(); }, {rootMargin: "80px"}).observe(box);
+    d.addEventListener("visibilitychange", function () { !d.hidden && vis ? h.play() : h.stop(); });
+    box.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); h.point(e.clientX - r.left, e.clientY - r.top, true); }, {passive: true});
+    ["pointerleave", "pointerup", "pointercancel"].forEach(function (n) { box.addEventListener(n, function (e) { if (n === "pointerleave" || e.pointerType !== "mouse") h.point(0, 0, false); }); });
+    return h;
   }
-  /* расчёска: до и после */
+  var lv = $(".lv"), hair = lv && liveOn(lv), keys = lv ? JSON.parse(lv.dataset.live).map(function (s) { return s.k; }) : [];
+  var tex = $(".tex"), btn = $$(".tex button"), cur = 0, tm, seen = true;
+  if (btn.length) {
+    var show = function (i, auto) {
+      cur = i; btn.forEach(function (b, k) { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", k === i); });
+      if (hair) hair.set(i); else { var im = $("img", lv), so = $("source", lv); if (so) so.srcset = D.media + "live-" + keys[i] + "-m.webp"; im.src = D.media + "live-" + keys[i] + ".webp"; }
+      clearTimeout(tm); tex.classList.toggle("auto", !!auto);
+      if (auto && !calm) tm = setTimeout(function () { show(seen && !d.hidden ? (cur + 1) % 4 : cur, true); }, 7000);
+    };
+    btn.forEach(function (b, i) { b.addEventListener("click", function () { show(i, false); }); });
+    new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }).observe(lv);
+    show(0, true); if (hair) addEventListener("load", function () { setTimeout(hair.warm, 600); });
+  }
+  var fbox = $(".fi"); if (fbox) new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { ob.disconnect(); fbox.hair = liveOn(fbox); } }, {rootMargin: "900px"}).observe(fbox);
+  /* до и после */
   $$(".cmp").forEach(function (c) {
     var inp = $("input", c), a = $(".a", c), b = $(".b0", c), drag = false, touched = false, raf;
     var set = function (v) { v = Math.max(0, Math.min(100, v)); c.style.setProperty("--x", v + "%"); inp.value = v; };
@@ -62,7 +62,7 @@
       p.addEventListener("click", function () {
         $$(".pick button", box).forEach(function (q) { q.classList.toggle("on", q === p); q.setAttribute("aria-pressed", q === p); });
         var n = p.dataset.p, i1 = new Image(), i2 = new Image(), left = 2, go = function () { if (--left) return; b.src = i1.src; a.src = i2.src; demo(); };
-        i1.onload = i2.onload = go; i1.src = D.media + n + "-a.jpg"; i2.src = D.media + n + "-b.jpg"; if (cap) cap.textContent = $("span", p).textContent;
+        i1.onload = i2.onload = go; i1.src = D.media + n + "-a.webp"; i2.src = D.media + n + "-b.webp"; if (cap) cap.textContent = $("span", p).textContent;
       });
     });
   });
@@ -71,30 +71,26 @@
   var roll = function (el, to) { if (calm) { el.textContent = fmt(to); return; } var from = +el.dataset.v || to, t0; el.dataset.v = to; requestAnimationFrame(function f(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round((from + (to - from) * e) / 10) * 10); if (k < 1) requestAnimationFrame(f); }); };
   $$(".len button").forEach(function (b, i) { b.addEventListener("click", function () { $$(".len button").forEach(function (q) { q.classList.toggle("on", q === b); q.setAttribute("aria-pressed", q === b); }); $$("[data-sz]").forEach(function (e) { roll(e, +e.dataset.sz.split(",")[i]); }); var fs = $("#f-size"); if (fs) fs.value = ["M", "L", "XL"][i]; }); });
   $$(".row[data-s]").forEach(function (r) { r.addEventListener("click", function () { pickSvc(r.dataset.s); $("#book").scrollIntoView({behavior: calm ? "auto" : "smooth"}); }); });
+  /* заголовки выходят по словам */
+  if (!calm) $$("h2.rv1").forEach(function (h) { var n = 0; h.innerHTML = h.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w"><i style="transition-delay:' + (n++ * 70) + 'ms">' + w.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</i></span>"; }).join(" "); h.classList.add("wd"); });
   /* появление блоков */
   var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold: .12, rootMargin: "0px 0px -6% 0px"});
   $$(".rv1").forEach(function (e) { io.observe(e); });
   /* полностью закрытый обрезкой блок наблюдатель не видит, поэтому следим за родителем */
   $$(".rvc").forEach(function (e) { new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { e.classList.add("in"); o.disconnect(); } }, {threshold: .12}).observe(e.parentNode); });
-  var sg = $(".sign"); if (sg) new IntersectionObserver(function (en) { sg.classList.toggle("lit", en[0].isIntersecting); }, {threshold: .6}).observe(sg);
-  $$("video[data-lazy]").forEach(function (v) { new IntersectionObserver(function (en) { if (en[0].isIntersecting) { if (!v.src) v.src = v.dataset.lazy; if (!calm) v.play().catch(function () {}); } else v.pause(); }, {rootMargin: "200px"}).observe(v); });
+  var wm = $(".wm"); if (wm) new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { wm.classList.add("in"); ob.disconnect(); } }, {threshold: .3}).observe(wm);
   /* движение от прокрутки */
-  var rails = $$(".rail"), par = $$("[data-par]"), tick = false;
-  var film = $(".film"), sts = $$(".fv");
-  function filmMv(vh) {
-    var b = film.getBoundingClientRect(); if (b.bottom < 0 || b.top > vh) return;
-    var p = Math.max(0, Math.min(1, -b.top / (b.height - vh))), en = Math.max(0, Math.min(1, (vh - b.top) / vh)), wide = innerWidth > 860, cl = function (x) { return Math.max(0, Math.min(1, x)); }, sm = function (x) { x = cl(x); return x * x * (3 - 2 * x); };
-    sts.forEach(function (s, i) {
-      if (wide) { var k = sm((en * .35 + p * 1.5 - .1 - i * .06) / .75), z = 1 - k; s.style.setProperty("--a", (z * 20) + "%"); s.style.setProperty("--b", (z * 17) + "%"); s.style.setProperty("--y", (z * [14, -9, 22][i]) + "vh"); s.style.setProperty("--o", sm((p - .42 - i * .13) / .14)); }
-      else { var q = i ? sm((p - (i === 1 ? .14 : .52)) / .3) : 1; s.style.setProperty("--y", ((1 - q) * 100) + "%"); s.style.setProperty("--o", i ? sm((p - (i === 1 ? .34 : .72)) / .12) : sm(en * 2 - 1)); }
-    });
-  }
+  var par = $$("[data-par]"), tick = false, film = $(".film"), gal = $(".gal"), gr = $(".gr"), run = 0;
+  var cl = function (x) { return Math.max(0, Math.min(1, x)); }, sm = function (x) { x = cl(x); return x * x * (3 - 2 * x); };
+  function galSize() { if (!gal) return; var wide = innerWidth > 860 && !calm; gal.classList.toggle("pin", wide); run = wide ? Math.max(0, gr.scrollWidth - innerWidth) : 0; gal.style.height = wide ? (innerHeight + run) + "px" : ""; if (!wide) gr.style.transform = ""; }
   function mv() {
-    tick = false; var vh = innerHeight; if (film) filmMv(vh);
-    rails.forEach(function (r, i) { var b = r.parentNode.getBoundingClientRect(); if (b.bottom < -100 || b.top > vh + 100) return; var k = (vh - b.top) / (vh + b.height), sp = Math.max(0, r.scrollWidth - innerWidth) * .55; r.style.transform = "translate3d(" + (i % 2 ? -sp * (1 - k) : -sp * k).toFixed(1) + "px,0,0)"; });
-    par.forEach(function (p) { var b = p.parentNode.getBoundingClientRect(); if (b.bottom < 0 || b.top > vh) return; var k = (vh - b.top) / (vh + b.height); p.style.transform = "translate3d(0," + (-13.7 * k).toFixed(2) + "%,0)"; });
+    tick = false; var vh = innerHeight;
+    if (gal && run) { var g = gal.getBoundingClientRect(); if (g.bottom > -50 && g.top < vh + 50) gr.style.transform = "translate3d(" + (-run * cl(-g.top / run)).toFixed(1) + "px,0,0)"; }
+    if (film) { var f = film.getBoundingClientRect(); if (f.bottom > 0 && f.top < vh) { var p = cl(-f.top / (f.height - vh)), k = sm(cl((vh - f.top) / vh) * .35 + p * 2.1); film.style.setProperty("--z", 1 - k); $$("p span", film).forEach(function (x, i) { x.classList.toggle("on", p > .3 + i * .15); }); if (fbox.hair) fbox.hair.dim(.34 * sm((p - .2) / .3)); } }
+    par.forEach(function (x) { var b = x.parentNode.getBoundingClientRect(); if (b.bottom < 0 || b.top > vh) return; x.style.transform = "translate3d(0," + (-13.7 * (vh - b.top) / (vh + b.height)).toFixed(2) + "%,0)"; });
   }
-  if (!calm && (rails.length || par.length || film)) { addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(mv); } }, {passive: true}); addEventListener("resize", mv); mv(); }
+  galSize(); addEventListener("resize", function () { galSize(); mv(); }); addEventListener("load", function () { galSize(); mv(); });
+  if (!calm) { addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(mv); } }, {passive: true}); mv(); }
   /* отзывы: слова проявляются */
   var figs = $$(".rq figure"), rb = $$(".rv nav button");
   if (figs.length) {
@@ -111,7 +107,7 @@
     var GR = [["#160807", "#4a2a1c", "#d9a766"], ["#1b0b08", "#6b4128", "#f0cd93"], ["#0f0605", "#38201a", "#b98350"]].map(function (c) { var q = g.createLinearGradient(0, 0, 0, 400); q.addColorStop(0, c[0]); q.addColorStop(.45, c[1]); q.addColorStop(1, c[2]); return q; });
     var draw = function () {
       g.clearRect(0, 0, 900, 420); g.lineCap = "round";
-      for (var i = 0; i < 200; i++) { var fx = i * .6180339887 % 1, x = 16 + 868 * fx, on = Math.max(0, Math.min(1, cur - i)), r = S[i]; g.beginPath(); g.moveTo(x, -4); var L = 330 + 70 * r[0], h = on ? L * on : 26 + 14 * r[1]; for (var y = 0; y <= h; y += 14) g.lineTo(x + Math.sin(y / 62 + r[1] * 1.2) * 9 * (y / L), y); g.strokeStyle = on ? GR[i % 3] : "rgba(246,245,244,.2)"; g.lineWidth = on ? 4.4 : 1.4; g.stroke(); if (on) { g.strokeStyle = "rgba(255,238,205," + (.1 + .3 * r[1]) + ")"; g.lineWidth = 1; g.stroke(); } }
+      for (var i = 0; i < 200; i++) { var fx = i * .6180339887 % 1, x = 16 + 868 * fx, on = Math.max(0, Math.min(1, cur - i)), r = S[i]; g.beginPath(); g.moveTo(x, -4); var L = 330 + 70 * r[0], h = on ? L * on : 26 + 14 * r[1]; for (var y = 0; y <= h; y += 14) g.lineTo(x + Math.sin(y / 62 + r[1] * 1.2) * 9 * (y / L), y); g.strokeStyle = on ? GR[i % 3] : "rgba(23,17,14,.18)"; g.lineWidth = on ? 4.4 : 1.4; g.stroke(); if (on) { g.strokeStyle = "rgba(255,238,205," + (.1 + .3 * r[1]) + ")"; g.lineWidth = 1; g.stroke(); } }
     };
     var go = function () { cancelAnimationFrame(raf); if (calm) { cur = tgt; draw(); return; } raf = requestAnimationFrame(function f() { cur += (tgt - cur) * .16; if (Math.abs(tgt - cur) < .2) cur = tgt; draw(); if (cur !== tgt) raf = requestAnimationFrame(f); }); };
     var up = function () { tgt = +inp.value; $("#c-n").textContent = tgt; $("#c-s").textContent = fmt(tgt * one); go(); };
