@@ -41,8 +41,9 @@ section{padding:clamp(80px,11vw,176px) var(--g)}
 /* обложка */
 .hero{position:relative;height:100svh;min-height:640px;max-height:1500px;padding:0;overflow:clip;background:var(--white)}
 .lv{position:absolute;z-index:1;left:50%;right:0;top:0;bottom:116px;overflow:hidden;background:var(--plaster);touch-action:pan-y}
-:is(.lv,.fi) :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-:is(.lv,.fi) canvas{opacity:0;transition:opacity .7s}:is(.lv,.fi) canvas.ok{opacity:1}
+:is(.lv,.fi) img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op)}
+.lv .ly{clip-path:inset(0 0 100% 0)}.lv .ly.on{clip-path:inset(0);transition:clip-path 1.2s var(--e)}
+.fi::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dm,0)}
 .copy{position:absolute;z-index:3;left:var(--g);top:calc(50% - 20px);transform:translateY(-50%);width:calc(50% - var(--g) - 28px)}
 .hero h1{font-size:clamp(50px,min(6.2vw,14vh),126px);line-height:.98;font-weight:300}
 :lang(vi) .hero h1{line-height:1.1;font-size:clamp(44px,min(5.7vw,12.4vh),110px)}
@@ -297,6 +298,7 @@ h2.wd.rv1{opacity:1!important;transform:none!important}.w{display:inline-block;o
  .hd{height:64px;gap:8px}.logo{font-size:17px;letter-spacing:.08em}.hd .btn{padding:0 14px}.mb{margin-right:-10px}
  .hero-dark:not(.solid){background:var(--white)}.hero-dark:not(.solid) .btn{--b:var(--ink);--c:var(--white)}.hero-dark:not(.solid) .lg summary{border-color:var(--line)}
  .hero{height:auto;min-height:0;max-height:none;padding-top:64px;display:flex;flex-direction:column}
+ :is(.lv,.fi) img{object-position:var(--om)}
  .lv,.hero.sub .lv{position:relative;left:auto;bottom:auto;order:-1;height:calc(100svh - 64px - 392px);min-height:290px;max-height:620px}
  .copy,.hero.sub .copy{position:static;transform:none;width:auto;padding:22px var(--g) 26px}
  .hero h1{font-size:clamp(46px,14.2vw,72px)}

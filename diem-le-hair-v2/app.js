@@ -16,32 +16,28 @@
   }
   /* открыто / закрыто по времени Дананга */
   (function () { var h = +new Intl.DateTimeFormat("en-GB", {hour: "2-digit", hour12: false, timeZone: "Asia/Ho_Chi_Minh"}).format(new Date()), o = h >= 8 && h < 20; $$("[data-open]").forEach(function (e) { e.innerHTML = '<i class="dot' + (o ? "" : " off") + '"></i>' + (o ? D.open : D.closed); }); })();
-  /* живые фото: волосы на снимке шевелятся */
-  var small = innerWidth < 861;
-  function liveOn(box) {
-    var cv = $("canvas", box), h = null;
-    try { h = window.LiveHair && LiveHair(cv, {still: calm, shots: JSON.parse(box.dataset.live).map(function (s) { return {src: D.media + "live-" + s.k + (small ? "-m" : "") + ".webp", mask: D.media + "mask-" + s.k + ".webp", f: s.f, fm: s.fm}; })}); } catch (e) { h = null; }
-    if (!h) return null;
-    var vis = false; new IntersectionObserver(function (en) { vis = en[0].isIntersecting; vis && !d.hidden ? h.play() : h.stop(); }, {rootMargin: "80px"}).observe(box);
-    d.addEventListener("visibilitychange", function () { !d.hidden && vis ? h.play() : h.stop(); });
-    box.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); h.point(e.clientX - r.left, e.clientY - r.top, true); }, {passive: true});
-    ["pointerleave", "pointerup", "pointercancel"].forEach(function (n) { box.addEventListener(n, function (e) { if (n === "pointerleave" || e.pointerType !== "mouse") h.point(0, 0, false); }); });
-    return h;
+  /* обложка: фото неподвижные, новое открывается сверху вниз поверх старого */
+  var small = innerWidth < 861, lv = $(".lv"), keys = lv ? JSON.parse(lv.dataset.live) : [], tex = $(".tex"), btn = $$(".tex button"), cur = 0, tm, seen = true, turn = 0;
+  var url = function (i) { return D.media + "live-" + keys[i][0] + (small ? "-m" : "") + ".webp"; };
+  function swap(i) {
+    var my = ++turn, im = new Image(); im.alt = $("b", btn[i]).textContent; im.style.setProperty("--op", keys[i][1]); im.style.setProperty("--om", keys[i][2]); im.className = "ly"; im.src = url(i);
+    im.decode().then(function () {
+      if (my !== turn) return;
+      var old = $$("picture,img.ly", lv); lv.appendChild(im); im.getBoundingClientRect(); im.classList.add("on");
+      setTimeout(function () { old.forEach(function (o) { o.hidden = true; if (o.parentNode === lv && o.classList.contains("ly")) lv.removeChild(o); }); }, calm ? 0 : 1300);
+    }, function () {});
   }
-  var lv = $(".lv"), hair = lv && liveOn(lv), keys = lv ? JSON.parse(lv.dataset.live).map(function (s) { return s.k; }) : [];
-  var tex = $(".tex"), btn = $$(".tex button"), cur = 0, tm, seen = true;
   if (btn.length) {
     var show = function (i, auto) {
-      cur = i; btn.forEach(function (b, k) { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", k === i); });
-      if (hair) hair.set(i); else { var im = $("img", lv), so = $("source", lv); if (so) so.srcset = D.media + "live-" + keys[i] + "-m.webp"; im.src = D.media + "live-" + keys[i] + ".webp"; }
+      var was = cur; cur = i; btn.forEach(function (b, k) { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", k === i); });
+      if (was !== i) swap(i);
       clearTimeout(tm); tex.classList.toggle("auto", !!auto);
       if (auto && !calm) tm = setTimeout(function () { show(seen && !d.hidden ? (cur + 1) % 4 : cur, true); }, 7000);
     };
     btn.forEach(function (b, i) { b.addEventListener("click", function () { show(i, false); }); });
     new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }).observe(lv);
-    show(0, true); if (hair) addEventListener("load", function () { setTimeout(hair.warm, 600); });
+    show(0, true); addEventListener("load", function () { setTimeout(function () { [1, 2, 3].forEach(function (i) { new Image().src = url(i); }); }, 600); });
   }
-  var fbox = $(".fi"); if (fbox) new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { ob.disconnect(); fbox.hair = liveOn(fbox); } }, {rootMargin: "900px"}).observe(fbox);
   /* до и после */
   $$(".cmp").forEach(function (c) {
     var inp = $("input", c), a = $(".a", c), b = $(".b0", c), drag = false, touched = false, raf;
@@ -86,7 +82,7 @@
   function mv() {
     tick = false; var vh = innerHeight;
     if (gal && run) { var g = gal.getBoundingClientRect(); if (g.bottom > -50 && g.top < vh + 50) gr.style.transform = "translate3d(" + (-run * cl(-g.top / run)).toFixed(1) + "px,0,0)"; }
-    if (film) { var f = film.getBoundingClientRect(); if (f.bottom > 0 && f.top < vh) { var p = cl(-f.top / (f.height - vh)), k = sm(cl((vh - f.top) / vh) * .35 + p * 2.1); film.style.setProperty("--z", 1 - k); $$("p span", film).forEach(function (x, i) { x.classList.toggle("on", p > .3 + i * .15); }); if (fbox.hair) fbox.hair.dim(.34 * sm((p - .2) / .3)); } }
+    if (film) { var f = film.getBoundingClientRect(); if (f.bottom > 0 && f.top < vh) { var p = cl(-f.top / (f.height - vh)), k = sm(cl((vh - f.top) / vh) * .35 + p * 2.1); film.style.setProperty("--z", 1 - k); $$("p span", film).forEach(function (x, i) { x.classList.toggle("on", p > .3 + i * .15); }); film.style.setProperty("--dm", .34 * sm(cl((p - .2) / .3))); } }
     par.forEach(function (x) { var b = x.parentNode.getBoundingClientRect(); if (b.bottom < 0 || b.top > vh) return; x.style.transform = "translate3d(0," + (-13.7 * (vh - b.top) / (vh + b.height)).toFixed(2) + "%,0)"; });
   }
   galSize(); addEventListener("resize", function () { galSize(); mv(); }); addEventListener("load", function () { galSize(); mv(); });
