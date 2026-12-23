@@ -15,12 +15,12 @@
     mn.addEventListener("click", function (e) { if (e.target.closest("a,.x")) mn.close(); });
   }
   /* открыто / закрыто по времени Дананга */
-  (function () { var h = +new Intl.DateTimeFormat("en-GB", {hour: "2-digit", hour12: false, timeZone: "Asia/Ho_Chi_Minh"}).format(new Date()), o = h >= 8 && h < 20; $$("[data-open]").forEach(function (e) { e.innerHTML = '<i class="dot' + (o ? "" : " off") + '"></i>' + (o ? D.open : D.closed); }); })();
+  (function () { var n = new Date(Date.now() + 7 * 36e5), h = n.getUTCHours() * 60 + n.getUTCMinutes(), o = h >= D.hrs[0] && h < D.hrs[1]; $$("[data-open]").forEach(function (e) { e.innerHTML = '<i class="dot' + (o ? "" : " off") + '"></i>' + (o ? D.open : D.closed); }); })();
   /* обложка: фото неподвижные, новое открывается сверху вниз поверх старого */
   var small = innerWidth < 861, lv = $(".lv"), keys = lv ? JSON.parse(lv.dataset.live) : [], tex = $(".tex"), btn = $$(".tex button"), cur = 0, tm, seen = true, turn = 0;
-  var url = function (i) { return D.media + "live-" + keys[i][0] + (small ? "-m" : "") + ".webp"; };
+  var url = function (i) { return keys[i][small ? 1 : 0]; };
   function swap(i) {
-    var my = ++turn, im = new Image(); im.alt = $("b", btn[i]).textContent; im.style.setProperty("--op", keys[i][1]); im.style.setProperty("--om", keys[i][2]); im.className = "ly"; im.src = url(i);
+    var my = ++turn, im = new Image(); im.alt = $("b", btn[i]).textContent; im.style.setProperty("--op", keys[i][2]); im.style.setProperty("--om", keys[i][3]); im.className = "ly"; im.src = url(i);
     im.decode().then(function () {
       if (my !== turn) return;
       var old = $$("picture,img.ly", lv); lv.appendChild(im); im.getBoundingClientRect(); im.classList.add("on");
@@ -57,8 +57,8 @@
     $$(".pick button", box).forEach(function (p) {
       p.addEventListener("click", function () {
         $$(".pick button", box).forEach(function (q) { q.classList.toggle("on", q === p); q.setAttribute("aria-pressed", q === p); });
-        var n = p.dataset.p, i1 = new Image(), i2 = new Image(), left = 2, go = function () { if (--left) return; b.src = i1.src; a.src = i2.src; demo(); };
-        i1.onload = i2.onload = go; i1.src = D.media + n + "-a.webp"; i2.src = D.media + n + "-b.webp"; if (cap) cap.textContent = $("span", p).textContent;
+        var i1 = new Image(), i2 = new Image(), left = 2, go = function () { if (--left) return; b.src = i1.src; a.src = i2.src; b.style.objectPosition = p.dataset.ap; a.style.objectPosition = p.dataset.bp; demo(); };
+        i1.onload = i2.onload = go; i1.src = p.dataset.a; i2.src = p.dataset.b; if (cap) cap.textContent = $("span", p).textContent;
       });
     });
   });
@@ -90,7 +90,7 @@
   /* отзывы: слова проявляются */
   var figs = $$(".rq figure"), rb = $$(".rv nav button");
   if (figs.length) {
-    figs.forEach(function (f) { var q = $("q", f), n = 0; q.innerHTML = q.textContent.split(" ").map(function (w) { return '<i style="transition-delay:' + Math.min(1300, n++ * 34) + 'ms">' + w.replace(/</g, "&lt;") + "</i>"; }).join(" "); });
+    figs.forEach(function (f) { var q = $("q", f), n = 0; q.innerHTML = q.textContent.split(" ").map(function (w) { return '<i style="transition-delay:' + Math.min(1300, n++ * 34) + 'ms">' + w.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</i>"; }).join(" "); });
     var ro, sh = function (i) { figs.forEach(function (f, k) { f.classList.toggle("on", k === i); }); rb.forEach(function (b, k) { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", k === i); }); };
     rb.forEach(function (b, i) { b.addEventListener("click", function () { ro.disconnect(); sh(i); }); });
     ro = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { ro.disconnect(); sh(0); } }, {threshold: .4}); ro.observe($(".rq"));
@@ -113,7 +113,7 @@
   var all = $("#all");
   if (all) {
     var mas = $(".mas", all), tabs = $$("header button[data-g]", all);
-    var fill = function (g) { tabs.forEach(function (t) { t.classList.toggle("on", t.dataset.g === g); }); mas.innerHTML = D.gal[g].map(function (n) { return '<img loading="lazy" src="' + D.img + n[0] + '" width="' + n[1] + '" height="' + n[2] + '" alt="' + D.alt[g] + '">'; }).join(""); all.scrollTop = 0; };
+    var fill = function (g) { tabs.forEach(function (t) { t.classList.toggle("on", t.dataset.g === g); }); mas.innerHTML = D.gal[g].map(function (n) { return '<img loading="lazy" src="' + (n[0].charAt(0) === "/" ? "" : D.img) + n[0] + '" width="' + n[1] + '" height="' + n[2] + '" alt="' + D.alt[g] + '">'; }).join(""); all.scrollTop = 0; };
     tabs.forEach(function (t) { t.addEventListener("click", function () { fill(t.dataset.g); }); });
     $$("[data-all]").forEach(function (b) { b.addEventListener("click", function () { fill(b.dataset.all); all.showModal(); body.style.overflow = "hidden"; }); });
     $(".x", all).addEventListener("click", function () { all.close(); }); all.addEventListener("close", function () { body.style.overflow = ""; });
@@ -123,7 +123,7 @@
   function pickSvc(id) { if (svc) { svc.value = id; sizeOn(); } }
   function sizeOn() { var o = svc.selectedOptions[0]; $("#f-size-w").classList.toggle("hide", !(o && o.dataset.z)); }
   if (form) {
-    svc.addEventListener("change", sizeOn); sizeOn();
+    var t0 = Date.now(); svc.addEventListener("change", sizeOn); sizeOn();
     var dt = $("#f-date"), now = new Date(Date.now() + 7 * 36e5); dt.min = now.toISOString().slice(0, 10);
     form.addEventListener("submit", function (e) {
       e.preventDefault(); var bad = false;
@@ -132,8 +132,17 @@
       var z = !$("#f-size-w").classList.contains("hide"), v = function (i) { return $("#" + i).value.trim(); };
       var tx = [D.m.hi, D.m.s + ": " + svc.selectedOptions[0].textContent + (z ? " (" + v("f-size") + ")" : ""), D.m.d + ": " + v("f-date").split("-").reverse().join("/") + ", " + v("f-time"), D.m.n + ": " + v("f-name"), D.m.c + ": " + v("f-tel")];
       if (v("f-note")) tx.push(D.m.nt + ": " + v("f-note")); tx = tx.join("\n");
-      $("pre", dlg).textContent = tx; $("#s-wa").href = "https://wa.me/84395251456?text=" + encodeURIComponent(tx); $("#s-zl").onclick = function () { try { navigator.clipboard.writeText(tx); } catch (x) {} };
-      dlg.showModal();
+      /* без сервера (или если он не ответил) гость сам отправляет готовое сообщение в WhatsApp или Zalo */
+      var manual = function () { $("h3", dlg).textContent = D.m.h; $("p", dlg).textContent = D.m.p; $("pre", dlg).hidden = false; $("pre", dlg).textContent = tx; $("#s-wa").textContent = "WhatsApp"; $("#s-wa").href = "https://wa.me/" + D.wa + "?text=" + encodeURIComponent(tx); $("#s-zl").hidden = false; $("#s-zl").onclick = function () { try { navigator.clipboard.writeText(tx); } catch (x) {} }; dlg.showModal(); };
+      if (!D.api) return manual();
+      if (v("f-tel").replace(/\D/g, "").length < 7) { $("#f-tel").parentNode.classList.add("bad"); $(".err", form).textContent = D.sent.bad; return; }
+      var bt = $("button", form), was = bt.textContent, done = function () { bt.disabled = false; bt.textContent = was; }; bt.disabled = true; bt.textContent = D.sent.w;
+      var ac = new AbortController(), kill = setTimeout(function () { ac.abort(); }, 12000);
+      fetch("/api/book", {method: "POST", signal: ac.signal, headers: {"Content-Type": "application/json"}, body: JSON.stringify({name: v("f-name"), contact: v("f-tel"), service: svc.value, size: z ? v("f-size") : "", date: v("f-date"), time: v("f-time"), note: v("f-note"), lang: D.lang, website: $("#f-web").value, elapsed: Date.now() - t0})}).then(function (r) { return r.json(); }).then(function (r) {
+        clearTimeout(kill); done(); if (!r.ok) return manual();
+        $("h3", dlg).textContent = D.sent.h; $("p", dlg).textContent = D.sent.p; $("pre", dlg).hidden = true; $("#s-zl").hidden = true; $("#s-wa").textContent = D.sent.b; $("#s-wa").href = "https://wa.me/" + D.wa + "?text=" + encodeURIComponent(D.hair + " " + svc.selectedOptions[0].textContent);
+        dlg.showModal(); ["f-date", "f-note"].forEach(function (i) { $("#" + i).value = ""; });
+      }).catch(function () { clearTimeout(kill); done(); manual(); });
     });
     $(".x", dlg).addEventListener("click", function () { dlg.close(); });
     var h = new URLSearchParams(location.search).get("s"); if (h) pickSvc(h);
