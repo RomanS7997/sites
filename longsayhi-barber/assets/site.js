@@ -231,7 +231,7 @@
         service: opt && opt.value ? opt.textContent.trim() : "", service_vi: opt ? opt.dataset.vi || "" : "",
         date: byReception() ? "" : dateEl.value, time: byReception() ? "" : timeEl.value, people: people ? +people.value : 1,
         reception: byReception(), has_zalo: !!(zaloEl && zaloEl.checked), consent: !!(consentEl && consentEl.checked),
-        note: F.note.value.trim(), lang: D.lang, website: F.website.value, elapsed: Date.now() - t0
+        note: F.note.value.trim(), lang: D.lang, visit: window.siteVisit || "", website: F.website.value, elapsed: Date.now() - t0
       };
     }
     function waLink(p) {
@@ -244,7 +244,8 @@
         (p.service_vi ? "- Dịch vụ: " + p.service_vi + "\n" : "") +
         "- Thời gian: " + p.time + ", " + D.days_vi[wd] + " " + d[2] + "/" + d[1] + "\n" +
         (p.people > 1 ? "- Số khách: " + p.people + "\n" : "") +
-        "- Tên: " + p.name + "\n\nHi! I'd like to book" + (p.service ? " " + p.service : "") + " at " + p.time + " on " + d[2] + "/" + d[1] + ".";
+        "- Tên: " + p.name + "\n\nHi! I'd like to book" + (p.service ? " " + p.service : "") + " at " + p.time + " on " + d[2] + "/" + d[1] + "." +
+        (D.from ? "\n(Khách từ website " + D.from + ")" : "");
       return "https://wa.me/" + D.wa + "?text=" + encodeURIComponent(text);
     }
     function showDone(p) {
