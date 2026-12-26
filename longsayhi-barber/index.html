@@ -110,6 +110,9 @@
 .logo-main{white-space:nowrap;font-size:1.3rem;}
 /* 1252: часы под 7/7 в одну строку */
 @media (max-width:599px){.stats li:last-child .stat-small{letter-spacing:.02em;white-space:nowrap}}
+
+/* 26.12: диапазон «800 000 – 1 000 000» на узком телефоне в две строки, чтобы не касался названия */
+@media (max-width:420px){:lang(ru) .ml-prices span{white-space:normal;max-width:6.2em}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" as="image" href="img/hero-1600.webp?v=c73e0253" imagesrcset="img/hero-800.webp?v=670f2d25 800w, img/hero-1600.webp?v=c73e0253 1600w" imagesizes="(min-width: 960px) 40vw, 100vw">
