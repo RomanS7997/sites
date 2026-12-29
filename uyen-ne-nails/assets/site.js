@@ -33,16 +33,19 @@
 
   /* ---------- шапка и нижняя панель ---------- */
   var nav = $(".nav"), hero = $(".hero"), bar = $(".actionbar");
-  var fchat = $(".fchat"), priceList = $(".ml, .mt") ? $("#services") : null;
+  var fchat = $(".fchat"), priceBlocks = [$(".ml, .mt") ? $("#services") : null, $(".sig-prices")].filter(Boolean);
   function onScroll() {
     var y = window.scrollY;
     var heroH = hero ? hero.offsetHeight : 0;
     if (nav) nav.classList.toggle("scrolled", !hero || y > 40);
     if (bar) bar.classList.toggle("show", !hero || y > heroH * 0.55);
     // на телефоне круги мессенджеров не закрывают цены: пока читают прайс, их прячем (внизу остаётся панель кнопок)
-    if (fchat && priceList) {
-      var r = priceList.getBoundingClientRect(), h = window.innerHeight;
-      fchat.classList.toggle("off-prices", r.top < h * 0.85 && r.bottom > h * 0.6);
+    if (fchat && priceBlocks.length) {
+      var h = window.innerHeight;
+      fchat.classList.toggle("off-prices", priceBlocks.some(function (el) {
+        var r = el.getBoundingClientRect();
+        return r.top < h * 0.85 && r.bottom > h * 0.6;
+      }));
     }
   }
   window.addEventListener("scroll", onScroll, { passive: true });

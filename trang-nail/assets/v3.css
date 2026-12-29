@@ -591,7 +591,7 @@ html:not(.js) .panel+.panel{margin-top:72px}
   .mr-ask{margin-top:6px}
 }
 
-.sig-incl+.btn,.sig-desc+.btn{margin-top:36px}
+.sig-incl+.btn,.sig-desc+.btn,.sig-copy h2+.btn{margin-top:36px}
 
 /* ---------- тема t-mono (Ngọc Vũ: чёрно-белая вывеска, логотип с засечками) ---------- */
 .t-mono .band-img{object-position:70% 40%}
