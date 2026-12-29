@@ -114,6 +114,34 @@ section{padding:96px 0}
 .dish .vn{font-size:13px;font-style:italic;color:var(--clay);margin-bottom:6px}
 .dish p{font-size:14px;color:var(--mut);line-height:1.5}
 .dish .pr{font-size:12.5px;color:var(--mut);margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.dish .pr.has{font-size:16px;font-weight:500;color:var(--ink)}
+.card-menu{margin-top:72px;padding:52px 48px 40px;background:var(--paper);border:1px solid var(--line);outline:1px dashed rgba(43,119,181,.45);outline-offset:-12px}
+.card-menu>h2{font-size:clamp(30px,3.4vw,42px);text-align:center;margin-bottom:34px}
+#mlist{columns:3;column-gap:48px}
+.mc{break-inside:avoid;padding-bottom:30px}
+.mc summary{list-style:none;cursor:pointer}
+.mc summary::-webkit-details-marker{display:none}
+.mc h3{font-family:var(--f-h);font-weight:400;font-size:25px;line-height:1.2;color:var(--sea);margin-bottom:8px}
+:lang(ko) .mc h3,:lang(zh) .mc h3{font-family:var(--f-b);font-weight:500;font-size:20px}
+.mc ul{list-style:none}
+.mc li{display:flex;align-items:baseline;padding:7px 0;font-size:15px;line-height:1.35}
+.mc li span{flex:0 1 auto}
+.mc li i{display:block;font-size:13px;color:var(--clay);margin-top:1px}
+.mc li u{flex:1 1 18px;min-width:18px;margin:0 7px;border-bottom:1px dotted rgba(27,34,50,.35);text-decoration:none;transform:translateY(-3px)}
+.mc li b{flex:none;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (min-width:901px){.mc summary{pointer-events:none;cursor:default}}
+@media (max-width:1100px){#mlist{columns:2}.card-menu{padding:46px 36px 30px}}
+@media (max-width:900px){
+ #mlist{columns:1}
+ .card-menu{margin-top:44px;padding:36px 24px 22px}
+ .card-menu>h2{margin-bottom:14px}
+ .mc{padding:0;border-top:1px solid var(--line)}
+ .mc summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:12px;padding:8px 0}
+ .mc summary:after{content:"+";font:300 27px/1 var(--f-b);color:var(--sea);width:24px;text-align:center;flex:none}
+ .mc[open] summary:after{content:"–"}
+ .mc h3{margin:0;font-size:22px}
+ .mc ul{padding-bottom:16px}
+}
 /* beach */
 .beach{background:var(--navy);color:#eef1f7}
 .beach .kick{color:var(--moon)}
@@ -244,7 +272,7 @@ footer a{text-decoration:none}
     <h1>The Moon<span>Restaurant · An Bàng</span></h1>
     <p class="sub" data-t="sub">Family kitchen, fresh seafood and sunbeds on the sand</p>
     <div class="meta">
-      <span><span class="ms">star</span><b>4.8</b>&nbsp;·&nbsp;<span data-t="rev_n">261 Google reviews</span></span>
+      <span><span class="ms">star</span><b>4.8</b>&nbsp;·&nbsp;<span data-t="rev_n">264 Google reviews</span></span>
       <span><i class="dot" id="dot"></i><b id="open-t">Open now</b>&nbsp;<span id="open-s">until 22:00</span></span>
     </div>
     <div class="cta"><a class="btn" href="#book" data-t="book">Book a table</a><a class="btn ghost" href="#menu" data-t="cta_menu">See the menu</a></div>
@@ -280,8 +308,9 @@ footer a{text-decoration:none}
 
 <div class="bunting" aria-hidden="true"></div>
 <section class="menu" id="menu"><div class="wrap">
-  <div class="mhead rv-in"><div><div class="kick" data-t="menu_k">Menu</div><h2 class="serif" data-t="menu_h">Dishes guests order again</h2></div><p data-t="menu_note">Full menu and prices at the restaurant</p></div>
+  <div class="mhead rv-in"><div><div class="kick" data-t="menu_k">Menu</div><h2 class="serif" data-t="menu_h">Dishes guests order again</h2></div><p data-t="menu_note">Prices in Vietnamese dong, as on the restaurant’s menu</p></div>
   <ul class="dishes" id="dishes"></ul>
+  <div class="card-menu rv-in"><h2 class="serif" data-t="list_h">Menu with prices</h2><div id="mlist"></div></div>
 </div></section>
 
 <section class="beach" id="beach"><div class="wrap">
@@ -296,8 +325,8 @@ footer a{text-decoration:none}
 </div></section>
 
 <section id="reviews"><div class="wrap">
-  <div class="rhead rv-in"><div><div class="kick" data-t="rev_k">Reviews</div><h2 class="serif" data-t="rev_h">4.8 from 261 guests on Google</h2></div>
-    <div class="score"><b>4.8</b><div><span class="stars"><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span></span><small data-t="rev_n">261 Google reviews</small></div></div></div>
+  <div class="rhead rv-in"><div><div class="kick" data-t="rev_k">Reviews</div><h2 class="serif" data-t="rev_h">4.8 from 264 guests on Google</h2></div>
+    <div class="score"><b>4.8</b><div><span class="stars"><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span><span class="ms">star</span></span><small data-t="rev_n">264 Google reviews</small></div></div></div>
   <div class="revs rv-in" id="revs"></div>
   <a class="rlink" href="https://search.google.com/local/reviews?placeid=ChIJbWLxiwMNQjERU2N6P3ZHEwA" target="_blank" rel="noopener" data-t="rev_all">Read all reviews on Google</a>
 </div></section>
@@ -358,29 +387,100 @@ footer a{text-decoration:none}
   var WA = "84905025524", ZL = "0905025524";
   var LANGS = ["en", "de", "fr", "ko", "zh", "vi"];
   var LI = {en: 0, de: 1, fr: 2, ko: 3, zh: 4, vi: 5};
-  // Блюда: фото с Карт, названия из отзывов и по фото; цены хозяйка пришлёт (пока «цена в ресторане»)
-  // [фото, теги, [en, de, fr, ko, zh, vi] названия, [те же языки] описания]
+  // Блюда: фото с Карт, названия из отзывов и по фото; цены с меню на фото гостя в Картах (июль 2024); рыбы и кальмара на этих фото нет, там «цена в ресторане»
+  // [фото, теги, [en, de, fr, ko, zh, vi] названия, [те же языки] описания, цена в тысячах донгов]
   var D = [
     ["rolls", [], ["Fresh spring rolls", "Frische Sommerrollen", "Rouleaux de printemps frais", "월남쌈", "鲜春卷", "Gỏi cuốn"],
-      ["Rice paper, lettuce and herbs, with dipping sauce", "Reispapier, Salat und Kräuter, mit Dip", "Galette de riz, salade et herbes, avec sauce", "라이스페이퍼, 상추, 허브와 소스", "米纸卷生菜和香草，配蘸酱", "Bánh tráng, xà lách, rau thơm, chấm nước sốt"]],
-    ["fried", [], ["Crispy fried rolls", "Knusprige Frühlingsrollen", "Nems croustillants", "짜조 (튀긴 롤)", "炸春卷", "Chả giò"],
-      ["Golden and crispy, on banana leaf with chili sauce", "Goldbraun und knusprig, auf Bananenblatt mit Chilisauce", "Dorés et croustillants, sur feuille de bananier, sauce pimentée", "바나나잎 위에 칠리소스와 함께, 바삭하게", "金黄酥脆，铺在蕉叶上配辣椒酱", "Chiên giòn, dọn trên lá chuối với tương ớt"]],
+      ["Rice paper, lettuce and herbs, with dipping sauce", "Reispapier, Salat und Kräuter, mit Dip", "Galette de riz, salade et herbes, avec sauce", "라이스페이퍼, 상추, 허브와 소스", "米纸卷生菜和香草，配蘸酱", "Bánh tráng, xà lách, rau thơm, chấm nước sốt"], 75],
+    ["fried", [], ["Crispy cheese sticks", "Knusprige Käsesticks", "Bâtonnets de fromage croustillants", "치즈 스틱", "炸芝士条", "Phô mai chiên"],
+      ["Golden and crispy, on banana leaf with chili sauce", "Goldbraun und knusprig, auf Bananenblatt mit Chilisauce", "Dorés et croustillants, sur feuille de bananier, sauce pimentée", "바나나잎 위에 칠리소스와 함께, 바삭하게", "金黄酥脆，铺在蕉叶上配辣椒酱", "Chiên giòn, dọn trên lá chuối với tương ớt"], 80],
     ["plate", ["veg"], ["Banana blossom salad", "Bananenblütensalat", "Salade de fleur de bananier", "바나나꽃 샐러드", "芭蕉花沙拉", "Gỏi hoa chuối"],
-      ["Shredded banana blossom and herbs, vegetarian on request", "Geraspelte Bananenblüte und Kräuter, auf Wunsch vegetarisch", "Fleur de bananier émincée et herbes, végétarienne sur demande", "채 썬 바나나꽃과 허브, 요청 시 채식", "芭蕉花丝配香草，可按要求做素", "Hoa chuối bào và rau thơm, có thể làm chay"]],
+      ["Shredded banana blossom and herbs, vegetarian on request", "Geraspelte Bananenblüte und Kräuter, auf Wunsch vegetarisch", "Fleur de bananier émincée et herbes, végétarienne sur demande", "채 썬 바나나꽃과 허브, 요청 시 채식", "芭蕉花丝配香草，可按要求做素", "Hoa chuối bào và rau thơm, có thể làm chay"], 90],
     ["scallops", ["sea"], ["Grilled scallops with scallion oil", "Gegrillte Jakobsmuscheln mit Frühlingszwiebelöl", "Saint-Jacques grillées à l'huile de ciboule", "파기름 가리비구이", "葱油烤扇贝", "Sò điệp nướng mỡ hành"],
-      ["In the shell, with roasted peanuts", "In der Schale, mit gerösteten Erdnüssen", "Dans la coquille, avec cacahuètes grillées", "껍질째, 볶은 땅콩을 올려", "带壳烤，撒烤花生", "Nướng nguyên vỏ, rắc đậu phộng rang"]],
+      ["In the shell, with roasted peanuts", "In der Schale, mit gerösteten Erdnüssen", "Dans la coquille, avec cacahuètes grillées", "껍질째, 볶은 땅콩을 올려", "带壳烤，撒烤花生", "Nướng nguyên vỏ, rắc đậu phộng rang"], 120],
     ["fish", ["sea"], ["Fish grilled in banana leaf", "Fisch im Bananenblatt gegrillt", "Poisson grillé en feuille de bananier", "바나나잎 생선구이", "蕉叶烤鱼", "Cá nướng lá chuối"],
       ["Fish fillet with tomato sauce, peanuts and fresh greens", "Fischfilet mit Tomatensauce, Erdnüssen und frischem Grün", "Filet de poisson, sauce tomate, cacahuètes et salade", "토마토소스와 땅콩을 올린 생선살, 신선한 채소", "鱼柳配番茄酱、花生和新鲜蔬菜", "Phi lê cá sốt cà chua, đậu phộng và rau sống"]],
     ["squid", ["sea"], ["Grilled squid", "Gegrillter Tintenfisch", "Calamar grillé", "오징어구이", "烤鱿鱼", "Mực nướng"],
       ["With house sauce, cucumber and herbs", "Mit Haussauce, Gurke und Kräutern", "Sauce maison, concombre et herbes", "특제 소스, 오이와 허브", "配自制酱汁、黄瓜和香草", "Sốt nhà làm, ăn kèm dưa leo và rau thơm"]],
     ["noodles", ["veg"], ["Yellow noodles with tofu", "Gelbe Nudeln mit Tofu", "Nouilles jaunes au tofu", "두부 볶음면", "豆腐炒黄面", "Mì xào đậu hũ"],
-      ["Stir-fried with tofu, green beans and carrot", "Gebraten mit Tofu, grünen Bohnen und Karotte", "Sautées au tofu, haricots verts et carotte", "두부, 깍지콩, 당근과 함께 볶아", "与豆腐、四季豆和胡萝卜同炒", "Xào với đậu hũ, đậu que và cà rốt"]],
+      ["Stir-fried with tofu, green beans and carrot", "Gebraten mit Tofu, grünen Bohnen und Karotte", "Sautées au tofu, haricots verts et carotte", "두부, 깍지콩, 당근과 함께 볶아", "与豆腐、四季豆和胡萝卜同炒", "Xào với đậu hũ, đậu que và cà rốt"], 70],
     ["eggplant", ["veg"], ["Eggplant in soy sauce", "Aubergine in Sojasauce", "Aubergine à la sauce soja", "간장 가지볶음", "酱油茄子", "Cà tím sốt xì dầu"],
-      ["Soft eggplant with scallions and sesame", "Zarte Aubergine mit Frühlingszwiebeln und Sesam", "Aubergine fondante, ciboule et sésame", "부드러운 가지에 쪽파와 깨", "软糯茄子配葱花和芝麻", "Cà tím mềm, hành lá và mè"]],
+      ["Soft eggplant with scallions and sesame", "Zarte Aubergine mit Frühlingszwiebeln und Sesam", "Aubergine fondante, ciboule et sésame", "부드러운 가지에 쪽파와 깨", "软糯茄子配葱花和芝麻", "Cà tím mềm, hành lá và mè"], 70],
     ["fruit", ["veg"], ["Fresh fruit plate", "Frischer Obstteller", "Assiette de fruits frais", "생과일 플레이트", "鲜果拼盘", "Đĩa trái cây"],
-      ["Watermelon, dragon fruit, passion fruit, orange and pineapple", "Wassermelone, Drachenfrucht, Maracuja, Orange und Ananas", "Pastèque, fruit du dragon, fruit de la passion, orange et ananas", "수박, 용과, 패션프루트, 오렌지, 파인애플", "西瓜、火龙果、百香果、橙子和菠萝", "Dưa hấu, thanh long, chanh dây, cam và dứa"]],
+      ["Watermelon, dragon fruit, passion fruit, orange and pineapple", "Wassermelone, Drachenfrucht, Maracuja, Orange und Ananas", "Pastèque, fruit du dragon, fruit de la passion, orange et ananas", "수박, 용과, 패션프루트, 오렌지, 파인애플", "西瓜、火龙果、百香果、橙子和菠萝", "Dưa hấu, thanh long, chanh dây, cam và dứa"], 50],
     ["cocktail", [], ["Cocktails & smoothies", "Cocktails & Smoothies", "Cocktails et smoothies", "칵테일 & 스무디", "鸡尾酒与冰沙", "Cocktail & sinh tố"],
-      ["Cocktails, mocktails and smoothies, also served on the beach", "Cocktails, Mocktails und Smoothies, auch am Strand", "Cocktails, mocktails et smoothies, servis aussi sur la plage", "칵테일, 목테일, 스무디, 해변에서도 서빙", "鸡尾酒、无酒精鸡尾酒和冰沙，海滩上也能点", "Cocktail, mocktail và sinh tố, phục vụ cả ngoài biển"]]
+      ["Cocktails, mocktails and smoothies, also served on the beach", "Cocktails, Mocktails und Smoothies, auch am Strand", "Cocktails, mocktails et smoothies, servis aussi sur la plage", "칵테일, 목테일, 스무디, 해변에서도 서빙", "鸡尾酒、无酒精鸡尾酒和冰沙，海滩上也能点", "Cocktail, mocktail và sinh tố, phục vụ cả ngoài biển"], [55, 85]]
+  ];
+  // Меню с ценами: четыре фото книжки меню, которые гость выложил в Картах в июле 2024. Страниц с рыбой, кальмаром и мясом на фото нет: спросить хозяйку
+  // [[раздел: en, de, fr, ko, zh, vi], [[названия, цена в тысячах донгов], …]]
+  var M = [
+    [["Starters", "Vorspeisen", "Entrées", "전채", "前菜", "Khai vị"], [
+      [["White rose dumplings", "White-Rose-Teigtaschen", "Raviolis « rose blanche »", "화이트 로즈 만두", "白玫瑰饺", "Bông hồng trắng"], 75],
+      [["Crispy fried wontons", "Knusprige Wantans", "Wontons frits croustillants", "바삭한 완탕 튀김", "香脆炸云吞", "Hoành thánh chiên giòn"], 75],
+      [["Crispy cheese sticks", "Knusprige Käsesticks", "Bâtonnets de fromage croustillants", "치즈 스틱", "炸芝士条", "Phô mai chiên"], 80],
+      [["Garlic bread", "Knoblauchbrot", "Pain à l’ail", "마늘빵", "蒜香面包", "Bánh mì tỏi"], 50],
+      [["Hội An fried spring rolls", "Frittierte Frühlingsrollen Hội An", "Nems de Hội An", "호이안 짜조", "会安炸春卷", "Chả giò Hội An"], 75],
+      [["Fresh spring rolls", "Frische Sommerrollen", "Rouleaux de printemps frais", "월남쌈", "鲜春卷", "Gỏi cuốn tươi"], 75],
+      [["Vietnamese rice pancake", "Vietnamesischer Reispfannkuchen", "Crêpe de riz vietnamienne", "반쎄오", "越南煎饼", "Bánh xèo"], 80],
+      [["Chicken nuggets", "Chicken Nuggets", "Nuggets de poulet", "치킨 너겟", "炸鸡块", "Gà chiên giòn"], 85],
+      [["Fish and chips", "Fish and Chips", "Fish and chips", "피시 앤 칩스", "炸鱼薯条", "Cá và khoai tây chiên"], 90]]],
+    [["Salads", "Salate", "Salades", "샐러드", "沙拉", "Gỏi và salad"], [
+      [["Papaya salad", "Papayasalat", "Salade de papaye", "파파야 샐러드", "木瓜沙拉", "Gỏi đu đủ"], 80],
+      [["Green mango salad", "Salat aus grüner Mango", "Salade de mangue verte", "그린 망고 샐러드", "青芒果沙拉", "Gỏi xoài"], 80],
+      [["Banana blossom salad", "Bananenblütensalat", "Salade de fleur de bananier", "바나나꽃 샐러드", "芭蕉花沙拉", "Gỏi hoa chuối"], 90],
+      [["Avocado salad (in season)", "Avocadosalat (saisonal)", "Salade d’avocat (en saison)", "아보카도 샐러드 (제철)", "牛油果沙拉（时令）", "Salad bơ (theo mùa)"], 90],
+      [["Tuna salad", "Thunfischsalat", "Salade de thon", "참치 샐러드", "金枪鱼沙拉", "Salad cá ngừ"], 90]]],
+    [["Noodles, rice and soups", "Nudeln, Reis und Suppen", "Nouilles, riz et soupes", "면, 밥, 수프", "面、饭和汤", "Mì, cơm và súp"], [
+      [["Stir-fried noodles: beef, chicken, pork or seafood", "Gebratene Nudeln: Rind, Huhn, Schwein oder Meeresfrüchte", "Nouilles sautées : bœuf, poulet, porc ou fruits de mer", "볶음면: 소고기, 닭고기, 돼지고기 또는 해산물", "炒面：牛肉、鸡肉、猪肉或海鲜", "Mì xào bò, gà, heo hoặc hải sản"], 80],
+      [["Fried rice: beef, chicken, pork or seafood", "Gebratener Reis: Rind, Huhn, Schwein oder Meeresfrüchte", "Riz sauté : bœuf, poulet, porc ou fruits de mer", "볶음밥: 소고기, 닭고기, 돼지고기 또는 해산물", "炒饭：牛肉、鸡肉、猪肉或海鲜", "Cơm chiên bò, gà, heo hoặc hải sản"], 80],
+      [["Pineapple fried rice", "Gebratener Reis mit Ananas", "Riz sauté à l’ananas", "파인애플 볶음밥", "菠萝炒饭", "Cơm chiên thơm"], 85],
+      [["Broken rice", "Bruchreis", "Riz brisé", "껌땀 (부순 쌀밥)", "碎米饭", "Cơm tấm"], 95],
+      [["Cao lầu, the noodles of Hội An", "Cao lầu, die Nudeln aus Hội An", "Cao lầu, les nouilles de Hội An", "까오러우 (호이안 국수)", "高楼面（会安特色）", "Cao lầu"], 75],
+      [["Wonton soup", "Wantansuppe", "Soupe de wontons", "완탕 수프", "云吞汤", "Súp hoành thánh"], 80],
+      [["Phở noodle soup", "Phở, Nudelsuppe", "Phở, soupe de nouilles", "쌀국수 (퍼)", "越南河粉", "Phở"], 75],
+      [["Soup: seafood or vegetarian", "Suppe: Meeresfrüchte oder vegetarisch", "Soupe : fruits de mer ou végétarienne", "수프: 해산물 또는 채식", "汤：海鲜或素食", "Súp hải sản hoặc súp chay"], 65]]],
+    [["Seafood", "Meeresfrüchte", "Fruits de mer", "해산물", "海鲜", "Hải sản"], [
+      [["Crab in tamarind sauce", "Krabbe in Tamarindensauce", "Crabe sauce tamarin", "타마린드 소스 게볶음", "罗望子酱炒蟹", "Ghẹ rang me"], 135],
+      [["Grilled scallops with scallions and peanuts", "Gegrillte Jakobsmuscheln mit Frühlingszwiebeln und Erdnüssen", "Saint-Jacques grillées, ciboule et cacahuètes", "파와 땅콩을 올린 가리비구이", "葱花花生烤扇贝", "Điệp nướng mỡ hành, đậu phộng"], 120],
+      [["Prawn tempura", "Garnelen-Tempura", "Crevettes en tempura", "새우튀김", "炸虾天妇罗", "Tôm chiên giòn"], 100],
+      [["Grilled shrimp", "Gegrillte Garnelen", "Crevettes grillées", "새우구이", "烤虾", "Tôm nướng"], 130],
+      [["Shrimp with lemongrass and chili", "Garnelen mit Zitronengras und Chili", "Crevettes à la citronnelle et au piment", "레몬그라스 칠리 새우볶음", "香茅辣椒炒虾", "Tôm xào sả ớt"], 120],
+      [["Shrimp in tamarind sauce", "Garnelen in Tamarindensauce", "Crevettes sauce tamarin", "타마린드 소스 새우볶음", "罗望子酱炒虾", "Tôm rang me"], 120],
+      [["Sweet and sour shrimp", "Garnelen süßsauer", "Crevettes aigres-douces", "새콤달콤 새우볶음", "糖醋虾", "Tôm xào chua ngọt"], 120],
+      [["Sweet and sour clams", "Venusmuscheln süßsauer", "Palourdes aigres-douces", "새콤달콤 조개볶음", "糖醋蛤蜊", "Nghêu xào chua ngọt"], 90],
+      [["Clams with lemongrass and chili", "Venusmuscheln mit Zitronengras und Chili", "Palourdes à la citronnelle et au piment", "레몬그라스 칠리 조개볶음", "香茅辣椒炒蛤蜊", "Nghêu xào sả ớt"], 90]]],
+    [["Vegetarian", "Vegetarisch", "Végétarien", "채식", "素食", "Món chay"], [
+      [["Eggplant in soy sauce", "Aubergine in Sojasauce", "Aubergine à la sauce soja", "간장 가지볶음", "酱油茄子", "Cà tím sốt xì dầu"], 70],
+      [["Crispy eggplant", "Knusprige Aubergine", "Aubergine croustillante", "바삭한 가지튀김", "香脆炸茄子", "Cà tím chiên giòn"], 70],
+      [["Veggie spring rolls, fried or fresh", "Vegetarische Rollen, frittiert oder frisch", "Rouleaux végétariens, frits ou frais", "채식 롤 (튀김 또는 생)", "素春卷（炸或鲜）", "Chả giò chay hoặc gỏi cuốn chay"], 70],
+      [["Tofu in tomato sauce", "Tofu in Tomatensauce", "Tofu sauce tomate", "토마토소스 두부", "番茄酱豆腐", "Đậu khuôn sốt cà chua"], 70],
+      [["Tofu with lemongrass and chili", "Tofu mit Zitronengras und Chili", "Tofu à la citronnelle et au piment", "레몬그라스 칠리 두부볶음", "香茅辣椒豆腐", "Đậu khuôn xào sả ớt"], 70],
+      [["Tofu curry", "Tofu-Curry", "Curry de tofu", "두부 카레", "咖喱豆腐", "Cà ri đậu khuôn"], 70],
+      [["Fried rice with tofu", "Gebratener Reis mit Tofu", "Riz sauté au tofu", "두부 볶음밥", "豆腐炒饭", "Cơm chiên đậu khuôn"], 70],
+      [["Glass noodles with tofu", "Glasnudeln mit Tofu", "Vermicelles sautés au tofu", "두부 당면볶음", "豆腐炒粉丝", "Đậu khuôn xào miến"], 70],
+      [["Stir-fried noodles with tofu and vegetables", "Gebratene Nudeln mit Tofu und Gemüse", "Nouilles sautées au tofu et aux légumes", "두부 채소 볶음면", "豆腐蔬菜炒面", "Mì xào rau, đậu khuôn"], 70],
+      [["Fried rice with egg and garlic", "Gebratener Reis mit Ei und Knoblauch", "Riz sauté à l’œuf et à l’ail", "달걀 마늘 볶음밥", "蒜香蛋炒饭", "Cơm chiên tỏi trứng"], 70]]],
+    [["Side dishes", "Beilagen", "Accompagnements", "곁들임", "配菜", "Món ăn kèm"], [
+      [["Pak choi with mushrooms", "Pak Choi mit Pilzen", "Pak choï aux champignons", "버섯 청경채볶음", "蘑菇炒青菜", "Cải thìa xào nấm"], 55],
+      [["Morning glory with garlic", "Wasserspinat mit Knoblauch", "Liseron d’eau à l’ail", "마늘 공심채볶음", "蒜蓉空心菜", "Rau muống xào tỏi"], 55],
+      [["French fries", "Pommes frites", "Frites", "감자튀김", "炸薯条", "Khoai tây chiên"], 65],
+      [["Mixed vegetables", "Gemischtes Gemüse", "Légumes sautés", "모둠 채소볶음", "炒什锦蔬菜", "Rau xào thập cẩm"], 65],
+      [["Stir-fried green beans", "Gebratene grüne Bohnen", "Haricots verts sautés", "깍지콩볶음", "炒四季豆", "Đậu tây xào"], 45]]],
+    [["Pasta", "Pasta", "Pâtes", "파스타", "意面", "Mì Ý"], [
+      [["Spaghetti bolognese", "Spaghetti Bolognese", "Spaghettis bolognaise", "스파게티 볼로네제", "肉酱意面", "Mì Ý bò băm"], 90],
+      [["Spaghetti carbonara", "Spaghetti Carbonara", "Spaghettis carbonara", "스파게티 카르보나라", "奶油培根意面", "Mì Ý sốt kem"], 90],
+      [["Penne carbonara", "Penne Carbonara", "Penne carbonara", "펜네 카르보나라", "奶油培根通心粉", "Nui sốt kem"], 90]]],
+    [["Dessert", "Desserts", "Desserts", "디저트", "甜点", "Tráng miệng"], [
+      [["Pancake with banana, mango or pineapple", "Pfannkuchen mit Banane, Mango oder Ananas", "Crêpe à la banane, à la mangue ou à l’ananas", "바나나, 망고 또는 파인애플 팬케이크", "香蕉、芒果或菠萝煎饼", "Bánh chuối, xoài hoặc thơm"], 50],
+      [["Ice cream: strawberry, chocolate, vanilla or coconut", "Eis: Erdbeere, Schokolade, Vanille oder Kokos", "Glace : fraise, chocolat, vanille ou coco", "아이스크림: 딸기, 초콜릿, 바닐라 또는 코코넛", "冰淇淋：草莓、巧克力、香草或椰子", "Kem dâu, sô-cô-la, vani hoặc dừa"], 45],
+      [["Mixed fruit with yogurt", "Obstsalat mit Joghurt", "Fruits au yaourt", "요거트 과일 믹스", "酸奶水果", "Trái cây trộn sữa chua"], 50],
+      [["Seasonal fresh fruit", "Frisches Obst der Saison", "Fruits frais de saison", "제철 생과일", "时令鲜果", "Trái cây tươi theo mùa"], 50],
+      [["Caramelised banana", "Karamellisierte Banane", "Banane caramélisée", "캐러멜 바나나", "焦糖香蕉", "Chuối đốt"], 50]]],
+    [["Bar", "Bar", "Bar", "바", "酒水", "Quầy bar"], [
+      [["Cocktails: Mojito, Margarita, Piña Colada, Mai Tai and more", "Cocktails: Mojito, Margarita, Piña Colada, Mai Tai und mehr", "Cocktails : Mojito, Margarita, Piña Colada, Mai Tai et autres", "칵테일: 모히토, 마가리타, 피냐콜라다, 마이타이 등", "鸡尾酒：莫吉托、玛格丽特、椰林飘香、迈泰等", "Cocktail: Mojito, Margarita, Piña Colada, Mai Tai…"], 85],
+      [["Mocktails and banana smoothie", "Mocktails und Bananen-Smoothie", "Mocktails et smoothie à la banane", "목테일, 바나나 스무디", "无酒精鸡尾酒、香蕉冰沙", "Mocktail, sinh tố chuối"], 55],
+      [["Whisky", "Whisky", "Whisky", "위스키", "威士忌", "Whisky"], [60, 65]],
+      [["Rum, vodka, gin, tequila or liqueur", "Rum, Wodka, Gin, Tequila oder Likör", "Rhum, vodka, gin, tequila ou liqueur", "럼, 보드카, 진, 테킬라 또는 리큐어", "朗姆、伏特加、金酒、龙舌兰或利口酒", "Rum, vodka, gin, tequila hoặc rượu mùi"], 45]]]
   ];
   // Отзывы Google (оригинал, сокращено)
   var R = [
@@ -391,7 +491,7 @@ footer a{text-decoration:none}
   ];
   var T = {
     en: {nav_menu: "Menu", nav_beach: "Beach", nav_reviews: "Reviews", nav_visit: "Find us", book: "Book a table", book_s: "Book",
-      eyebrow: "An Bàng beach · Hội An", sub: "Family kitchen, fresh seafood and sunbeds on the sand", rev_n: "261 Google reviews",
+      eyebrow: "An Bàng beach · Hội An", sub: "Family kitchen, fresh seafood and sunbeds on the sand", rev_n: "264 Google reviews",
       open: "Open now", until: "until 22:00", closed: "Closed now", opens: "opens at 8:00", cta_menu: "See the menu",
       why1_t: "Family-run", why1_d: "Home-style Vietnamese cooking, made to order",
       why2_t: "Sunbeds on the beach", why2_d: "Order from your sunbed, we bring it from the kitchen",
@@ -401,10 +501,10 @@ footer a{text-decoration:none}
       about_p1: "The Moon is a family restaurant in An Bàng. Under the thatched roof: yellow walls, blue chairs, colourful flags overhead and a dog asleep on the cool tiles.",
       about_p2: "The kitchen cooks Vietnamese home food, fresh seafood and plenty of vegetarian dishes. The bar makes cocktails, mocktails and smoothies.",
       dog: "The house dog will probably say hello first",
-      menu_k: "Menu", menu_h: "Dishes guests order again", menu_note: "Full menu and prices at the restaurant", price: "Price at the restaurant", tag_sea: "Seafood", tag_veg: "Vegan option",
+      menu_k: "Menu", menu_h: "Dishes guests order again", menu_note: "Prices in Vietnamese dong, as on the restaurant’s menu", list_h: "Menu with prices", price: "Price at the restaurant", tag_sea: "Seafood", tag_veg: "Vegan option",
       beach_k: "The beach", beach_h: "A day on An Bàng beach",
       beach_p: "The Moon has its own sunbeds and umbrellas on An Bàng beach. Stay by the sea all day: order from your sunbed and the family brings food and drinks from the kitchen.",
-      beach_b: "Book sunbeds", rev_k: "Reviews", rev_h: "4.8 from 261 guests on Google", rev_all: "Read all reviews on Google", rev_g: "Google review",
+      beach_b: "Book sunbeds", rev_k: "Reviews", rev_h: "4.8 from 264 guests on Google", rev_all: "Read all reviews on Google", rev_g: "Google review",
       book_k: "Book", book_h: "Book a table or sunbeds", book_p: "Send a request in your language. The restaurant replies on WhatsApp or Zalo.",
       f_date: "Date", f_time: "Time", f_ppl: "Guests", f_where: "Where", w0: "Table", w1: "Sunbeds", f_name: "Name", f_tel: "Phone / WhatsApp",
       f_note: "Wishes (optional)", f_note_ph: "e.g. vegan, birthday, baby chair", f_send: "Send request", need: "Please fill in date, time, name and contact.",
@@ -413,7 +513,7 @@ footer a{text-decoration:none}
       call_t: "Phone", map_b: "Open in Google Maps", foot: "Family restaurant on An Bàng beach, Hội An", demo: "Preview version of the website",
       mHi: "Hello The Moon, I’d like to book:", mD: "Date & time", mP: "Guests", mW: "Where", mWv: ["Table in the restaurant", "Sunbeds on the beach"], mN: "Name", mC: "Contact", mNote: "Wishes"},
     de: {nav_menu: "Speisekarte", nav_beach: "Strand", nav_reviews: "Bewertungen", nav_visit: "Anfahrt", book: "Tisch reservieren", book_s: "Reservieren",
-      eyebrow: "Strand An Bàng · Hội An", sub: "Familienküche, frische Meeresfrüchte und Liegen im Sand", rev_n: "261 Google-Bewertungen",
+      eyebrow: "Strand An Bàng · Hội An", sub: "Familienküche, frische Meeresfrüchte und Liegen im Sand", rev_n: "264 Google-Bewertungen",
       open: "Jetzt geöffnet", until: "bis 22:00", closed: "Jetzt geschlossen", opens: "öffnet um 8:00", cta_menu: "Zur Speisekarte",
       why1_t: "Familienbetrieb", why1_d: "Vietnamesische Hausmannskost, frisch zubereitet",
       why2_t: "Liegen am Strand", why2_d: "Von der Liege bestellen, wir bringen es aus der Küche",
@@ -423,10 +523,10 @@ footer a{text-decoration:none}
       about_p1: "The Moon ist ein Familienrestaurant in An Bàng. Unter dem Strohdach: gelbe Wände, blaue Stühle, bunte Fähnchen unter der Decke und ein Hund, der auf den kühlen Fliesen schläft.",
       about_p2: "Die Küche kocht vietnamesische Hausmannskost, frische Meeresfrüchte und viele vegetarische Gerichte. An der Bar gibt es Cocktails, Mocktails und Smoothies.",
       dog: "Der Haushund sagt wahrscheinlich als Erster Hallo",
-      menu_k: "Speisekarte", menu_h: "Gerichte, die Gäste wieder bestellen", menu_note: "Komplette Karte und Preise im Restaurant", price: "Preis im Restaurant", tag_sea: "Meeresfrüchte", tag_veg: "Vegan möglich",
+      menu_k: "Speisekarte", menu_h: "Gerichte, die Gäste wieder bestellen", menu_note: "Preise in vietnamesischen Dong, wie auf der Karte im Restaurant", list_h: "Speisekarte mit Preisen", price: "Preis im Restaurant", tag_sea: "Meeresfrüchte", tag_veg: "Vegan möglich",
       beach_k: "Der Strand", beach_h: "Ein Tag am Strand von An Bàng",
       beach_p: "The Moon hat eigene Liegen und Sonnenschirme am Strand von An Bàng. Bleiben Sie den ganzen Tag am Meer: Sie bestellen von der Liege, die Familie bringt Essen und Getränke aus der Küche.",
-      beach_b: "Liegen reservieren", rev_k: "Bewertungen", rev_h: "4,8 von 261 Gästen auf Google", rev_all: "Alle Bewertungen auf Google", rev_g: "Google-Bewertung",
+      beach_b: "Liegen reservieren", rev_k: "Bewertungen", rev_h: "4,8 von 264 Gästen auf Google", rev_all: "Alle Bewertungen auf Google", rev_g: "Google-Bewertung",
       book_k: "Reservieren", book_h: "Tisch oder Liegen reservieren", book_p: "Senden Sie Ihre Anfrage in Ihrer Sprache. Das Restaurant antwortet per WhatsApp oder Zalo.",
       f_date: "Datum", f_time: "Uhrzeit", f_ppl: "Personen", f_where: "Platz", w0: "Tisch", w1: "Liegen", f_name: "Name", f_tel: "Telefon / WhatsApp",
       f_note: "Wünsche (optional)", f_note_ph: "z. B. vegan, Geburtstag, Kinderstuhl", f_send: "Anfrage senden", need: "Bitte Datum, Uhrzeit, Name und Kontakt angeben.",
@@ -435,7 +535,7 @@ footer a{text-decoration:none}
       call_t: "Telefon", map_b: "In Google Maps öffnen", foot: "Familienrestaurant am Strand von An Bàng, Hội An", demo: "Vorschauversion der Website",
       mHi: "Hallo The Moon, ich möchte reservieren:", mD: "Datum und Uhrzeit", mP: "Personen", mW: "Platz", mWv: ["Tisch im Restaurant", "Liegen am Strand"], mN: "Name", mC: "Kontakt", mNote: "Wünsche"},
     fr: {nav_menu: "Menu", nav_beach: "Plage", nav_reviews: "Avis", nav_visit: "Accès", book: "Réserver", book_s: "Réserver",
-      eyebrow: "Plage d’An Bàng · Hội An", sub: "Cuisine familiale, fruits de mer frais et transats sur le sable", rev_n: "261 avis Google",
+      eyebrow: "Plage d’An Bàng · Hội An", sub: "Cuisine familiale, fruits de mer frais et transats sur le sable", rev_n: "264 avis Google",
       open: "Ouvert", until: "jusqu’à 22h00", closed: "Fermé", opens: "ouvre à 8h00", cta_menu: "Voir le menu",
       why1_t: "Restaurant familial", why1_d: "Cuisine vietnamienne maison, préparée à la commande",
       why2_t: "Transats sur la plage", why2_d: "Commandez depuis votre transat, on vous l’apporte de la cuisine",
@@ -445,10 +545,10 @@ footer a{text-decoration:none}
       about_p1: "The Moon est un restaurant familial à An Bàng. Sous le toit de chaume : murs jaunes, chaises bleues, fanions colorés au plafond et un chien endormi sur le carrelage frais.",
       about_p2: "La cuisine prépare des plats vietnamiens maison, des fruits de mer frais et beaucoup de plats végétariens. Le bar sert cocktails, mocktails et smoothies.",
       dog: "Le chien de la maison viendra sûrement vous dire bonjour en premier",
-      menu_k: "Menu", menu_h: "Les plats que les clients recommandent", menu_note: "Menu complet et prix au restaurant", price: "Prix au restaurant", tag_sea: "Fruits de mer", tag_veg: "Option végane",
+      menu_k: "Menu", menu_h: "Les plats que les clients recommandent", menu_note: "Prix en dongs vietnamiens, comme sur la carte du restaurant", list_h: "La carte et les prix", price: "Prix au restaurant", tag_sea: "Fruits de mer", tag_veg: "Option végane",
       beach_k: "La plage", beach_h: "Une journée sur la plage d’An Bàng",
       beach_p: "The Moon a ses propres transats et parasols sur la plage d’An Bàng. Restez au bord de la mer toute la journée : commandez depuis votre transat, la famille vous apporte plats et boissons de la cuisine.",
-      beach_b: "Réserver des transats", rev_k: "Avis", rev_h: "4,8 sur 261 avis Google", rev_all: "Lire tous les avis sur Google", rev_g: "Avis Google",
+      beach_b: "Réserver des transats", rev_k: "Avis", rev_h: "4,8 sur 264 avis Google", rev_all: "Lire tous les avis sur Google", rev_g: "Avis Google",
       book_k: "Réserver", book_h: "Réserver une table ou des transats", book_p: "Envoyez votre demande dans votre langue. Le restaurant répond sur WhatsApp ou Zalo.",
       f_date: "Date", f_time: "Heure", f_ppl: "Personnes", f_where: "Place", w0: "Table", w1: "Transats", f_name: "Nom", f_tel: "Téléphone / WhatsApp",
       f_note: "Souhaits (facultatif)", f_note_ph: "ex. végan, anniversaire, chaise bébé", f_send: "Envoyer la demande", need: "Merci d’indiquer la date, l’heure, le nom et un contact.",
@@ -457,7 +557,7 @@ footer a{text-decoration:none}
       call_t: "Téléphone", map_b: "Ouvrir dans Google Maps", foot: "Restaurant familial sur la plage d’An Bàng, Hội An", demo: "Version d’aperçu du site",
       mHi: "Bonjour The Moon, je voudrais réserver :", mD: "Date et heure", mP: "Personnes", mW: "Place", mWv: ["Table au restaurant", "Transats sur la plage"], mN: "Nom", mC: "Contact", mNote: "Souhaits"},
     ko: {nav_menu: "메뉴", nav_beach: "해변", nav_reviews: "리뷰", nav_visit: "오시는 길", book: "예약하기", book_s: "예약",
-      eyebrow: "안방 해변 · 호이안", sub: "가족이 운영하는 식당, 신선한 해산물, 모래 위 선베드", rev_n: "구글 리뷰 261개",
+      eyebrow: "안방 해변 · 호이안", sub: "가족이 운영하는 식당, 신선한 해산물, 모래 위 선베드", rev_n: "구글 리뷰 264개",
       open: "영업 중", until: "22:00까지", closed: "영업 종료", opens: "8:00 오픈", cta_menu: "메뉴 보기",
       why1_t: "가족 운영", why1_d: "주문 즉시 만드는 베트남 가정식",
       why2_t: "해변 선베드", why2_d: "선베드에서 주문하면 주방에서 가져다 드려요",
@@ -467,10 +567,10 @@ footer a{text-decoration:none}
       about_p1: "The Moon은 안방에 있는 가족 식당입니다. 초가지붕 아래 노란 벽, 파란 의자, 천장 가득한 색색의 깃발, 시원한 타일 위에서 자는 강아지가 있어요.",
       about_p2: "주방에서는 베트남 가정식, 신선한 해산물, 다양한 채식 요리를 만듭니다. 바에서는 칵테일, 목테일, 스무디를 준비해요.",
       dog: "식당 강아지가 먼저 인사할지도 몰라요",
-      menu_k: "메뉴", menu_h: "손님들이 다시 찾는 메뉴", menu_note: "전체 메뉴와 가격은 식당에서 확인하세요", price: "가격은 매장 문의", tag_sea: "해산물", tag_veg: "비건 가능",
+      menu_k: "메뉴", menu_h: "손님들이 다시 찾는 메뉴", menu_note: "식당 메뉴판 가격이며 단위는 베트남 동입니다", list_h: "메뉴와 가격", price: "가격은 매장 문의", tag_sea: "해산물", tag_veg: "비건 가능",
       beach_k: "해변", beach_h: "안방 해변에서 보내는 하루",
       beach_p: "The Moon은 안방 해변에 전용 선베드와 파라솔이 있습니다. 하루 종일 바닷가에 머무르세요. 선베드에서 주문하면 가족들이 음식과 음료를 가져다 드립니다.",
-      beach_b: "선베드 예약", rev_k: "리뷰", rev_h: "구글 손님 261명 평균 4.8점", rev_all: "구글에서 모든 리뷰 보기", rev_g: "구글 리뷰",
+      beach_b: "선베드 예약", rev_k: "리뷰", rev_h: "구글 손님 264명 평균 4.8점", rev_all: "구글에서 모든 리뷰 보기", rev_g: "구글 리뷰",
       book_k: "예약", book_h: "테이블 또는 선베드 예약", book_p: "편한 언어로 요청을 보내세요. 식당이 WhatsApp 또는 Zalo로 답장합니다.",
       f_date: "날짜", f_time: "시간", f_ppl: "인원", f_where: "자리", w0: "테이블", w1: "선베드", f_name: "이름", f_tel: "전화 / WhatsApp",
       f_note: "요청 사항 (선택)", f_note_ph: "예: 비건, 생일, 유아 의자", f_send: "요청 보내기", need: "날짜, 시간, 이름, 연락처를 입력해 주세요.",
@@ -479,7 +579,7 @@ footer a{text-decoration:none}
       call_t: "전화", map_b: "구글 지도에서 열기", foot: "호이안 안방 해변의 가족 식당", demo: "웹사이트 미리보기 버전",
       mHi: "안녕하세요 The Moon, 예약하고 싶어요:", mD: "날짜와 시간", mP: "인원", mW: "자리", mWv: ["식당 테이블", "해변 선베드"], mN: "이름", mC: "연락처", mNote: "요청 사항"},
     zh: {nav_menu: "菜单", nav_beach: "海滩", nav_reviews: "评价", nav_visit: "交通", book: "预订", book_s: "预订",
-      eyebrow: "安邦海滩 · 会安", sub: "家庭厨房、新鲜海鲜，还有沙滩躺椅", rev_n: "261条谷歌评价",
+      eyebrow: "安邦海滩 · 会安", sub: "家庭厨房、新鲜海鲜，还有沙滩躺椅", rev_n: "264条谷歌评价",
       open: "营业中", until: "至22:00", closed: "已打烊", opens: "8:00开门", cta_menu: "查看菜单",
       why1_t: "家庭经营", why1_d: "越南家常菜，现点现做",
       why2_t: "海滩躺椅", why2_d: "在躺椅上点餐，我们从厨房送来",
@@ -489,10 +589,10 @@ footer a{text-decoration:none}
       about_p1: "The Moon是安邦的一家家庭餐厅。茅草屋顶下有黄色的墙、蓝色的椅子、挂满天花板的彩旗，还有一只睡在凉爽地砖上的狗。",
       about_p2: "厨房做越南家常菜、新鲜海鲜和许多素食菜肴。吧台调制鸡尾酒、无酒精鸡尾酒和冰沙。",
       dog: "店里的狗狗大概会第一个来打招呼",
-      menu_k: "菜单", menu_h: "客人会再点的菜", menu_note: "完整菜单和价格请到店查看", price: "价格请到店咨询", tag_sea: "海鲜", tag_veg: "可做纯素",
+      menu_k: "菜单", menu_h: "客人会再点的菜", menu_note: "价格与餐厅菜单一致，单位为越南盾", list_h: "菜单与价格", price: "价格请到店咨询", tag_sea: "海鲜", tag_veg: "可做纯素",
       beach_k: "海滩", beach_h: "在安邦海滩度过一天",
       beach_p: "The Moon在安邦海滩有自己的躺椅和遮阳伞。在海边待上一整天：在躺椅上点餐，家人会把饭菜和饮料从厨房送到你身边。",
-      beach_b: "预订躺椅", rev_k: "评价", rev_h: "谷歌261位客人评分4.8", rev_all: "在谷歌查看全部评价", rev_g: "谷歌评价",
+      beach_b: "预订躺椅", rev_k: "评价", rev_h: "谷歌264位客人评分4.8", rev_all: "在谷歌查看全部评价", rev_g: "谷歌评价",
       book_k: "预订", book_h: "预订餐桌或躺椅", book_p: "用你的语言发送预订请求，餐厅会通过WhatsApp或Zalo回复。",
       f_date: "日期", f_time: "时间", f_ppl: "人数", f_where: "位置", w0: "餐桌", w1: "躺椅", f_name: "姓名", f_tel: "电话 / WhatsApp",
       f_note: "备注（可选）", f_note_ph: "例如：纯素、生日、儿童椅", f_send: "发送请求", need: "请填写日期、时间、姓名和联系方式。",
@@ -501,7 +601,7 @@ footer a{text-decoration:none}
       call_t: "电话", map_b: "在谷歌地图中打开", foot: "会安安邦海滩的家庭餐厅", demo: "网站预览版",
       mHi: "你好 The Moon，我想预订：", mD: "日期和时间", mP: "人数", mW: "位置", mWv: ["餐厅餐桌", "海滩躺椅"], mN: "姓名", mC: "联系方式", mNote: "备注"},
     vi: {nav_menu: "Thực đơn", nav_beach: "Bãi biển", nav_reviews: "Đánh giá", nav_visit: "Đường đi", book: "Đặt bàn", book_s: "Đặt bàn",
-      eyebrow: "Biển An Bàng · Hội An", sub: "Bếp gia đình, hải sản tươi và ghế nằm trên cát", rev_n: "261 đánh giá Google",
+      eyebrow: "Biển An Bàng · Hội An", sub: "Bếp gia đình, hải sản tươi và ghế nằm trên cát", rev_n: "264 đánh giá Google",
       open: "Đang mở cửa", until: "đến 22:00", closed: "Đã đóng cửa", opens: "mở cửa lúc 8:00", cta_menu: "Xem thực đơn",
       why1_t: "Quán gia đình", why1_d: "Món Việt nấu kiểu nhà, khách gọi mới làm",
       why2_t: "Ghế nằm trên biển", why2_d: "Gọi món ngay tại ghế, quán mang ra từ bếp",
@@ -511,10 +611,10 @@ footer a{text-decoration:none}
       about_p1: "The Moon là quán ăn gia đình ở An Bàng. Dưới mái lá có tường vàng, ghế xanh dương, cờ màu treo kín trần và chú chó ngủ trên nền gạch mát.",
       about_p2: "Bếp nấu món Việt kiểu nhà, hải sản tươi và nhiều món chay. Quầy bar pha cocktail, mocktail và sinh tố.",
       dog: "Chú chó của quán chắc sẽ ra chào bạn trước",
-      menu_k: "Thực đơn", menu_h: "Những món khách hay gọi lại", menu_note: "Thực đơn đầy đủ và giá có tại quán", price: "Giá tại quán", tag_sea: "Hải sản", tag_veg: "Có món chay",
+      menu_k: "Thực đơn", menu_h: "Những món khách hay gọi lại", menu_note: "Giá theo thực đơn của quán", list_h: "Thực đơn có giá", price: "Giá tại quán", tag_sea: "Hải sản", tag_veg: "Có món chay",
       beach_k: "Bãi biển", beach_h: "Một ngày trên biển An Bàng",
       beach_p: "The Moon có ghế nằm và dù riêng trên bãi biển An Bàng. Ở bên biển cả ngày: gọi món ngay tại ghế, gia đình quán mang đồ ăn, thức uống từ bếp ra tận nơi.",
-      beach_b: "Đặt ghế nằm", rev_k: "Đánh giá", rev_h: "4,8 điểm từ 261 khách trên Google", rev_all: "Xem tất cả đánh giá trên Google", rev_g: "Đánh giá Google",
+      beach_b: "Đặt ghế nằm", rev_k: "Đánh giá", rev_h: "4,8 điểm từ 264 khách trên Google", rev_all: "Xem tất cả đánh giá trên Google", rev_g: "Đánh giá Google",
       book_k: "Đặt chỗ", book_h: "Đặt bàn hoặc ghế nằm", book_p: "Gửi yêu cầu bằng ngôn ngữ của bạn, quán trả lời qua WhatsApp hoặc Zalo.",
       f_date: "Ngày", f_time: "Giờ", f_ppl: "Số khách", f_where: "Chỗ ngồi", w0: "Bàn", w1: "Ghế nằm", f_name: "Tên", f_tel: "Điện thoại / WhatsApp",
       f_note: "Ghi chú (không bắt buộc)", f_note_ph: "VD: ăn chay, sinh nhật, ghế em bé", f_send: "Gửi yêu cầu", need: "Vui lòng điền ngày, giờ, tên và số liên hệ.",
@@ -528,12 +628,25 @@ footer a{text-decoration:none}
   function t(k, l) { var X = T[l || lang]; return (X && X[k] != null) ? X[k] : T.en[k]; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
 
+  function money(p) {   // 75 -> 75,000 ₫ (en, ko, zh), 75.000 ₫ (vi, de), 75 000 ₫ (fr); [55, 85] -> диапазон
+    var s = lang === "vi" || lang === "de" ? "." : lang === "fr" ? "\u202f" : ",";
+    return (Array.isArray(p) ? p : [p]).map(function (x) { return x + s + "000"; }).join("–") + "\u00a0₫";
+  }
+  function renderMenu() {
+    var i = LI[lang], box = $("#mlist"), was = $$("details", box).map(function (d) { return d.open; }), wide = window.matchMedia("(min-width:901px)").matches;
+    box.innerHTML = M.map(function (c, k) {
+      return '<details class="mc"' + (wide || (was.length ? was[k] : k === 0) ? " open" : "") + "><summary><h3>" + esc(c[0][i]) + "</h3></summary><ul>" + c[1].map(function (m) {
+        var vn = lang !== "vi" && k < M.length - 1 && m[0][i].indexOf(m[0][5]) !== 0 ? '<i lang="vi">' + esc(m[0][5]) + "</i>" : "";
+        return "<li><span>" + esc(m[0][i]) + vn + '</span><u aria-hidden="true"></u><b>' + money(m[1]) + "</b></li>";
+      }).join("") + "</ul></details>";
+    }).join("");
+  }
   function renderDishes() {
     var i = LI[lang];
     $("#dishes").innerHTML = D.map(function (d) {
       var tags = d[1].map(function (g) { return '<span class="tag ' + g + '"><span class="ms">' + (g === "veg" ? "eco" : "phishing") + "</span>" + esc(t(g === "veg" ? "tag_veg" : "tag_sea")) + "</span>"; }).join("");
       var vn = lang !== "vi" && d[0] !== "cocktail" ? '<div class="vn">' + esc(d[2][5]) + "</div>" : "";
-      return '<li class="dish rv-in vis"><img src="img/d_' + d[0] + '.jpg" alt="' + esc(d[2][i]) + '" loading="lazy" width="600" height="600"><div class="tags">' + tags + "</div><h3>" + esc(d[2][i]) + "</h3>" + vn + "<p>" + esc(d[3][i]) + '</p><div class="pr">' + esc(t("price")) + "</div></li>";
+      return '<li class="dish rv-in vis"><img src="img/d_' + d[0] + '.jpg" alt="' + esc(d[2][i]) + '" loading="lazy" width="600" height="600"><div class="tags">' + tags + "</div><h3>" + esc(d[2][i]) + "</h3>" + vn + "<p>" + esc(d[3][i]) + "</p>" + (d[4] ? '<div class="pr has">' + money(d[4]) : '<div class="pr">' + esc(t("price"))) + "</div></li>";
     }).join("");
   }
   function renderReviews() {
@@ -552,7 +665,7 @@ footer a{text-decoration:none}
     $("#lang-cur").textContent = lang.toUpperCase();
     $$("#lang li button").forEach(function (b) { if (b.dataset.l === lang) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
     $$("[data-t]").forEach(function (el) { var v = t(el.dataset.t); if (v != null && typeof v === "string") el.textContent = v; });
-    renderDishes(); fillForm(); openState();
+    renderDishes(); renderMenu(); fillForm(); openState();
     try { var u = new URL(location.href); if (lang === "en") u.searchParams.delete("lang"); else u.searchParams.set("lang", lang); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) {}
   }
   function vnNow() { var n = new Date(); return new Date(n.getTime() + (n.getTimezoneOffset() + 420) * 60000); }
