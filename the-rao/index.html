@@ -39,7 +39,7 @@ h2{font-size:clamp(29px,3.2vw,50px);line-height:1.18;letter-spacing:-.01em}
 .logo{display:flex;align-items:center;gap:13px;margin-right:auto;text-decoration:none;color:inherit}
 .logo svg:first-child{width:48px;height:48px}.logo svg:last-child{width:132px;height:24px}
 .hd nav{display:flex;gap:30px}.hd nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}.hd nav a:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
-.hd select{height:44px;background:var(--wood);border:0;border-bottom:1px solid rgba(246,239,230,.45);padding:0 2px;cursor:pointer}
+.hd select{height:44px;background:var(--wood) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f6efe6' stroke-width='1.6'/%3E%3C/svg%3E") right 2px center/12px 8px no-repeat;border:0;border-bottom:1px solid rgba(246,239,230,.45);padding:0 22px 0 2px;cursor:pointer;-webkit-appearance:none;appearance:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hd .btn{min-height:46px;padding:6px 22px}
 /* обложка */
 .hero .im{height:calc(100svh - var(--hd) - 262px);min-height:400px;max-height:1000px;background:var(--stone)}
@@ -106,7 +106,7 @@ cite{font-style:normal;display:block;margin-top:12px;color:var(--rust)}q cite{di
 form{display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:22px 24px}
 label{display:block;min-width:0}label span{display:block;font-size:15.5px;color:#e2c5b6}
 form input,form select,form textarea{width:100%;height:50px;background:transparent;border:0;border-bottom:1px solid rgba(246,239,230,.55);padding:0;color:#fff;outline-offset:6px;color-scheme:dark}
-form select option{color:#1c1210;background:#fff}form textarea{height:84px;padding:12px 0;resize:vertical;display:block}form ::placeholder{color:#c99f8d;opacity:1}
+form select{background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f6efe6' stroke-width='1.6'/%3E%3C/svg%3E") right 2px center/12px 8px no-repeat;padding-right:22px;-webkit-appearance:none;appearance:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}form select option{color:#1c1210;background:#fff}form textarea{height:84px;padding:12px 0;resize:vertical;display:block}form ::placeholder{color:#c99f8d;opacity:1}
 .wide{grid-column:1/-1}.act{display:flex;gap:14px;flex-wrap:wrap;padding-top:6px}.act .btn{flex:1 1 200px}
 .btn.pa{background:var(--paper);color:var(--wood)}.btn.pa:hover{background:#fff}
 #hint{min-height:26px;color:#ffdcae}
